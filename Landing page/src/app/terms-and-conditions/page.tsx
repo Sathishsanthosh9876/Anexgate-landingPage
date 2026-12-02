@@ -1,0 +1,63 @@
+import React from 'react';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Navigation from '@/components/Navigation';
+import Footer from '@/components/Footer';
+import { COMPANY_INFO } from '@/data/ecosystem';
+
+export const metadata: Metadata = {
+  title: 'Terms & Conditions | AnexGATE',
+  description: 'Website usage terms and technical notice for AnexGATE.',
+};
+
+export default function TermsPage() {
+  return (
+    <>
+      <Navigation />
+      <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-14 pb-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#38BDF8]">Legal &amp; Governance</span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">Terms &amp; Conditions</h1>
+          <p className="text-xs font-mono text-slate-400">
+            Notice for review: Standard website usage terms pending final legal counsel confirmation by{' '}
+            {COMPANY_INFO.parentCompany}.
+          </p>
+
+          <div className="p-6 sm:p-8 rounded-2xl cyber-card space-y-5 text-sm text-slate-300 leading-relaxed">
+            <section className="space-y-2">
+              <h2 className="text-lg font-bold text-white">1. Technical Specifications &amp; Datasheets</h2>
+              <p>
+                Hardware model portfolios listed on this website summarize publicly referenced AnexGATE product lines.
+                Final sizing, throughput benchmarks, and procurement compliance documents should always be confirmed
+                against official written datasheets issued by AnexGATE Sales Engineering.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-lg font-bold text-white">2. Learning Lab &amp; Simulator</h2>
+              <p>
+                The AnexGATE Learning Lab device teardowns, educational PCB reference visuals, and browser topology
+                simulator are provided strictly for academic study and conceptual architecture illustration.
+              </p>
+            </section>
+
+            <section className="space-y-2">
+              <h2 className="text-lg font-bold text-white">3. Group Entities</h2>
+              <p>
+                Sister brands linked from this website (SSSPL, AnexSECURE, AnexTECH, AnexVM) operate independently
+                within their respective legal entities and domains.
+              </p>
+            </section>
+
+            <div className="pt-2">
+              <Link href="/" className="text-xs font-mono text-[#38BDF8] hover:underline">
+                ← Return to AnexGATE Home
+              </Link>
+            </div>
+          </div>
+        </div>
+      </main>
+      <Footer />
+    </>
+  );
+}

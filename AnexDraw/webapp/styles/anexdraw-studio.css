@@ -1,0 +1,655 @@
+/* AnexDRAW Student & Networking Studio UI (Apple Liquid Glass) */
+#anex-studio-dock,
+#anex-studio-panel,
+#anex-hud-banner,
+#anex-minimap-wrap,
+#anex-autosave-toast,
+#anex-studio-toast {
+	font-family: inherit;
+	box-sizing: border-box;
+	user-select: none;
+}
+
+#anex-studio-dock {
+	position: fixed;
+	z-index: 9998;
+	display: none;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 9px;
+	border-radius: 16px;
+	border: 1px solid rgba(255, 255, 255, 0.20);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(14, 24, 44, 0.78) 38%, rgba(5, 8, 15, 0.92) 100%);
+	backdrop-filter: blur(34px) saturate(215%) brightness(1.06);
+	-webkit-backdrop-filter: blur(34px) saturate(215%) brightness(1.06);
+	box-shadow: 0 18px 44px rgba(0, 0, 0, 0.68), 0 0 22px rgba(10, 156, 255, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(0, 240, 255, 0.12);
+	color: #E2E8F0;
+	white-space: nowrap;
+	max-width: calc(100vw - 480px);
+	overflow-x: auto;
+}
+
+#anex-studio-dock::-webkit-scrollbar {
+	height: 0;
+}
+
+.anex-dock-group {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 2px;
+	border-radius: 9px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.anex-dock-sep {
+	width: 1px;
+	height: 20px;
+	background: rgba(255, 255, 255, 0.12);
+	margin: 0 2px;
+	flex-shrink: 0;
+}
+
+.anex-pill-btn {
+	height: 26px;
+	padding: 0 10px;
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: 8px;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 100%);
+	color: #E2E8F0;
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+	transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+	white-space: nowrap;
+}
+
+.anex-pill-btn:hover {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(10, 156, 255, 0.28) 100%);
+	color: #FFFFFF;
+	border-color: rgba(0, 240, 255, 0.50);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 0 14px rgba(0, 240, 255, 0.22);
+	transform: translateY(-0.5px);
+}
+
+.anex-pill-btn.active {
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(10, 156, 255, 0.45) 48%, rgba(15, 58, 138, 0.72) 100%);
+	border-color: rgba(0, 240, 255, 0.68);
+	color: #FFFFFF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 16px rgba(0, 240, 255, 0.32);
+}
+
+.anex-pill-btn.accent-emerald.active {
+	background: linear-gradient(135deg, rgba(16, 185, 129, 0.32) 0%, rgba(6, 95, 70, 0.42) 100%);
+	border-color: rgba(16, 185, 129, 0.65);
+}
+
+.anex-pill-btn.accent-amber.active {
+	background: linear-gradient(135deg, rgba(245, 158, 11, 0.32) 0%, rgba(146, 64, 14, 0.42) 100%);
+	border-color: rgba(245, 158, 11, 0.65);
+}
+
+.anex-pill-select {
+	height: 26px;
+	padding: 0 6px;
+	border-radius: 7px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(5, 7, 11, 0.72) !important;
+	color: #E2E8F0 !important;
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+	outline: none;
+}
+
+/* Lab Tools Floating Drawer */
+#anex-studio-panel {
+	position: fixed;
+	z-index: 10010;
+	width: 416px;
+	max-width: calc(100vw - 40px);
+	max-height: min(520px, calc(100vh - 170px));
+	display: none;
+	flex-direction: column;
+	border-radius: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.20);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(14, 22, 42, 0.84) 24%, rgba(5, 8, 15, 0.95) 100%);
+	backdrop-filter: blur(36px) saturate(215%) brightness(1.06);
+	-webkit-backdrop-filter: blur(36px) saturate(215%) brightness(1.06);
+	box-shadow: 0 26px 72px rgba(0, 0, 0, 0.76), 0 0 28px rgba(10, 156, 255, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+	color: #E2E8F0;
+	overflow: hidden;
+}
+
+.anex-panel-hdr {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 10px 12px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 58, 138, 0.22) 100%);
+}
+
+.anex-panel-title {
+	font-size: 12.5px;
+	font-weight: 700;
+	color: #FFFFFF;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.anex-icon-close {
+	width: 22px;
+	height: 22px;
+	border-radius: 6px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	background: rgba(255, 255, 255, 0.08);
+	color: #E2E8F0;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	line-height: 1;
+	padding: 0;
+}
+
+.anex-tabs {
+	display: flex;
+	gap: 4px;
+	padding: 8px 10px;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	background: rgba(5, 7, 11, 0.4);
+	overflow-x: auto;
+}
+
+.anex-tab-btn {
+	flex: 1 0 auto;
+	height: 27px;
+	padding: 0 10px;
+	border-radius: 8px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: #94A3B8;
+	font-family: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.15s ease;
+}
+
+.anex-tab-btn.active {
+	background: linear-gradient(135deg, rgba(10, 156, 255, 0.26) 0%, rgba(15, 58, 138, 0.45) 100%);
+	border-color: rgba(0, 240, 255, 0.45);
+	color: #FFFFFF;
+}
+
+.anex-panel-body {
+	padding: 12px;
+	overflow-y: auto;
+	flex: 1 1 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	user-select: text;
+}
+
+.anex-panel-body::-webkit-scrollbar {
+	width: 6px;
+}
+
+.anex-panel-body::-webkit-scrollbar-thumb {
+	background: rgba(148, 163, 184, 0.28);
+	border-radius: 999px;
+}
+
+.anex-card {
+	padding: 11px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(11, 18, 34, 0.72) 100%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 6px 18px rgba(0, 0, 0, 0.35);
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.anex-label {
+	font-size: 10.5px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: #0A9CFF;
+}
+
+.anex-row {
+	display: flex;
+	gap: 6px;
+	align-items: center;
+}
+
+.anex-input,
+.anex-textarea {
+	width: 100%;
+	padding: 6px 9px;
+	border-radius: 8px;
+	border: 1px solid rgba(255, 255, 255, 0.14) !important;
+	background: rgba(5, 7, 11, 0.78) !important;
+	color: #E2E8F0 !important;
+	font-family: inherit;
+	font-size: 12px;
+	outline: none;
+	box-sizing: border-box;
+}
+
+.anex-textarea {
+	min-height: 76px;
+	resize: vertical;
+	line-height: 1.4;
+}
+
+.anex-btn {
+	height: 30px;
+	padding: 0 12px;
+	border-radius: 9px;
+	border: 1px solid rgba(0, 240, 255, 0.52);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(10, 156, 255, 0.52) 45%, rgba(15, 58, 138, 0.90) 100%);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 4px 14px rgba(10, 156, 255, 0.26);
+	color: #FFFFFF;
+	font-family: inherit;
+	font-size: 11.5px;
+	font-weight: 600;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 5px;
+	transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+	white-space: nowrap;
+}
+
+.anex-btn:hover {
+	border-color: #00F0FF;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 6px 20px rgba(0, 240, 255, 0.38);
+	transform: translateY(-0.5px);
+}
+
+.anex-btn.secondary {
+	border-color: rgba(255, 255, 255, 0.14);
+	background: rgba(255, 255, 255, 0.07);
+	color: #E2E8F0;
+}
+
+.anex-grid-2 {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+}
+
+.anex-kv {
+	padding: 6px 8px;
+	border-radius: 7px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	font-size: 11px;
+}
+
+.anex-kv span {
+	display: block;
+	font-size: 9.5px;
+	color: #94A3B8;
+	margin-bottom: 2px;
+}
+
+.anex-kv strong {
+	color: #00F0FF;
+	font-family: monospace;
+	font-size: 11.5px;
+}
+
+.anex-chip-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 5px;
+}
+
+.anex-chip {
+	padding: 4px 8px;
+	border-radius: 7px;
+	border: 1px solid rgba(0, 240, 255, 0.24);
+	background: rgba(10, 156, 255, 0.10);
+	color: #E2E8F0;
+	font-size: 10.5px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.anex-chip:hover {
+	background: rgba(10, 156, 255, 0.24);
+	border-color: #00F0FF;
+}
+
+.anex-saved-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 7px 9px;
+	border-radius: 8px;
+	background: rgba(255, 255, 255, 0.04);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	font-size: 11.5px;
+}
+
+.anex-saved-meta {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.anex-saved-meta small {
+	display: block;
+	color: #94A3B8;
+	font-size: 10px;
+}
+
+/* HUD Banner for Walkthrough / Quiz */
+#anex-hud-banner {
+	position: fixed;
+	z-index: 9999;
+	display: none;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(0, 240, 255, 0.45);
+	background: linear-gradient(180deg, rgba(15, 23, 42, 0.90) 0%, rgba(5, 7, 11, 0.94) 100%);
+	backdrop-filter: blur(24px);
+	-webkit-backdrop-filter: blur(24px);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+	color: #FFFFFF;
+	font-size: 12px;
+	max-width: min(540px, calc(100vw - 480px));
+}
+
+#anex-hud-text {
+	font-weight: 600;
+	color: #E2E8F0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 240px;
+}
+
+/* Minimap & Zoom Floating Card */
+#anex-minimap-wrap {
+	position: fixed;
+	z-index: 9997;
+	display: none;
+	flex-direction: column;
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.19);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(14, 22, 42, 0.82) 45%, rgba(5, 8, 15, 0.93) 100%);
+	backdrop-filter: blur(30px) saturate(210%) brightness(1.06);
+	-webkit-backdrop-filter: blur(30px) saturate(210%) brightness(1.06);
+	box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 18px rgba(10, 156, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+	overflow: hidden;
+	color: #E2E8F0;
+}
+
+#anex-minimap-canvas {
+	width: 168px;
+	height: 102px;
+	background: rgba(5, 7, 11, 0.92);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	position: relative;
+	overflow: hidden;
+}
+
+#anex-minimap-canvas svg {
+	background: transparent !important;
+}
+
+.anex-zoom-bar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 3px;
+	padding: 4px 6px;
+}
+
+/* Auto-save recovery & status toast */
+#anex-autosave-toast {
+	position: fixed;
+	z-index: 10020;
+	top: 106px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: none;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(16, 185, 129, 0.5);
+	background: rgba(9, 13, 22, 0.94);
+	backdrop-filter: blur(20px);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+	color: #E2E8F0;
+	font-size: 12px;
+}
+
+#anex-studio-toast {
+	position: fixed;
+	z-index: 10030;
+	bottom: 92px;
+	left: 50%;
+	transform: translateX(-50%);
+	display: none;
+	padding: 7px 14px;
+	border-radius: 10px;
+	border: 1px solid rgba(0, 240, 255, 0.45);
+	background: rgba(9, 13, 22, 0.94);
+	backdrop-filter: blur(18px);
+	color: #FFFFFF;
+	font-size: 12px;
+	font-weight: 600;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+/* Top-Right Menubar Print Button (next to Share) */
+.anex-topbar-print-btn {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 6px !important;
+	height: 28px !important;
+	padding: 0 11px !important;
+	margin-right: 6px !important;
+	font-size: 11.5px !important;
+	font-weight: 600 !important;
+	vertical-align: middle !important;
+}
+
+/* Print & Printer Setup Modal */
+#anex-print-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 10040;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(2, 4, 9, 0.68);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+}
+
+#anex-print-modal {
+	width: 820px;
+	max-width: 96vw;
+	max-height: 90vh;
+	display: flex;
+	flex-direction: column;
+	border-radius: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.22);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(14, 22, 42, 0.88) 22%, rgba(5, 8, 15, 0.97) 100%);
+	backdrop-filter: blur(36px) saturate(215%);
+	-webkit-backdrop-filter: blur(36px) saturate(215%);
+	box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8), 0 0 30px rgba(10, 156, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+	color: #E2E8F0;
+	overflow: hidden;
+}
+
+.anex-print-body {
+	display: grid;
+	grid-template-columns: 1.05fr 0.95fr;
+	gap: 14px;
+	padding: 14px;
+	overflow-y: auto;
+}
+
+@media (max-width: 720px) {
+	.anex-print-body {
+		grid-template-columns: 1fr;
+	}
+}
+
+.anex-print-col,
+.anex-print-preview-col {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	min-width: 0;
+}
+
+#anex-printer-list {
+	max-height: 176px;
+	overflow-y: auto;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 6px;
+	border-radius: 10px;
+	border: 1px solid rgba(255, 255, 255, 0.10);
+	background: rgba(4, 7, 14, 0.72);
+}
+
+.anex-printer-item {
+	width: 100%;
+	text-align: left;
+	padding: 8px 10px;
+	border-radius: 9px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(12, 18, 34, 0.7) 100%);
+	color: #E2E8F0;
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	transition: all 0.15s ease;
+}
+
+.anex-printer-item:hover {
+	border-color: rgba(0, 240, 255, 0.45);
+	background: rgba(10, 156, 255, 0.14);
+}
+
+.anex-printer-item.active {
+	border-color: #00F0FF;
+	background: linear-gradient(180deg, rgba(0, 240, 255, 0.18) 0%, rgba(15, 58, 138, 0.48) 100%);
+	box-shadow: 0 0 14px rgba(0, 240, 255, 0.22);
+}
+
+.anex-printer-name {
+	font-size: 12px;
+	font-weight: 700;
+	color: #FFFFFF;
+}
+
+.anex-printer-meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.anex-pbadge {
+	padding: 1px 6px;
+	border-radius: 5px;
+	font-size: 9.5px;
+	font-weight: 700;
+	background: rgba(255, 255, 255, 0.10);
+	color: #CBD5E1;
+}
+
+.anex-pbadge.default {
+	background: rgba(16, 185, 129, 0.24);
+	color: #34D399;
+}
+
+.anex-pbadge.color {
+	background: rgba(10, 156, 255, 0.24);
+	color: #00F0FF;
+}
+
+.anex-printer-papers {
+	font-size: 10px;
+	color: #94A3B8;
+}
+
+.anex-field {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.anex-field span {
+	font-size: 10px;
+	color: #94A3B8;
+	font-weight: 600;
+}
+
+.anex-print-stage {
+	flex: 1 1 auto;
+	min-height: 230px;
+	padding: 14px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.12);
+	background: rgba(4, 7, 14, 0.85);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+#anex-print-sheet {
+	width: 100%;
+	max-width: 310px;
+	border-radius: 4px;
+	padding: 8px;
+	box-sizing: border-box;
+	box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+}
+
+.anex-print-sheet-meta {
+	font-size: 10.5px;
+	color: #94A3B8;
+	text-align: center;
+}
+
+.anex-print-status {
+	min-height: 16px;
+	font-size: 11px;
+	font-weight: 600;
+}
