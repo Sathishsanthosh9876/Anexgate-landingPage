@@ -1,9 +1,52 @@
 # AnexGATE Platform Monorepo
 
-Unified workspace housing both flagship AnexGATE web applications:
+Unified repository containing the **AnexGATE** corporate cybersecurity & networking web platform alongside **AnexDRAW**, a standalone enterprise network diagramming and learning studio.
 
-1. **`Landing page/`** — Official AnexGATE corporate platform & interactive Learning Lab built with Next.js 13 App Router, TypeScript, Tailwind CSS, Three.js / React Three Fiber, GSAP, and Lenis (default port `3000`).
-2. **`AnexDraw/`** — Standalone NestJS + TypeScript network diagramming studio with Cyber Dark themes, 35+ network/department samples, CIDR/Topology tools, Swagger docs (`/docs`), and server diagram storage (`/api/diagrams`) (default port `4000`).
+> Engineered for **AnexGATE** ([anexgate.com](https://anexgate.com/)) under **Smile Security & Surveillance Pvt. Ltd. (SSSPL)**.
+
+---
+
+## Applications Overview
+
+| Application | Directory | Tech Stack | Default Port | Purpose |
+|---|---|---|---|---|
+| **AnexGATE Web Platform** | [`Landing page/`](./Landing%20page/) | Next.js 13 (App Router), React 18, TypeScript (Strict), Tailwind CSS, Three.js / React Three Fiber, GSAP, Lenis, Lucide React | `3000` | Official enterprise corporate site, verified product/solution/industry catalog, SSSPL ecosystem hub & interactive **Learning Lab** |
+| **AnexDRAW Studio** | [`AnexDraw/`](./AnexDraw/) | NestJS 10, TypeScript 5, Express, Swagger OpenAPI, Vanilla JS Canvas Studio, Vitest | `4000` | Dark-first network & architecture diagramming platform with 197 templates, animated packet flow, walkthrough/quiz modes, CIDR/topology tools, diagram storage API & print spooling |
+
+---
+
+## Core Features
+
+### 1. AnexGATE Enterprise Website & Learning Lab (`Landing page/`)
+- **8-Item Enterprise Navigation & Mega-Menus:** `Home`, `Products`, `Solutions`, `Industries`, `Learning Lab`, `Resources`, `About AnexGATE`, `Work With Us`, plus `Talk to Our Experts` CTA, keyboard `Escape`/ARIA support, and responsive mobile drawer.
+- **Interactive 3D Homepage Experience:**
+  - Lazy-loaded **Three.js / `@react-three/fiber`** 3D network security topology hero (`"Secure Every Connection. Empower Every Network."`) with graceful SVG/reduced-motion fallback under `768px`.
+  - Interactive **Core Capabilities** pipeline switcher, filterable **Product Portfolio**, **9-Industry** live sector selector, 4-state **Network Intelligence Visualizer**, **SSSPL Group Ecosystem** (`SSSPL`, `AnexSECURE`, `AnexTECH`, `AnexVM`), and GSAP ScrollTrigger transitions.
+- **Verified Product Portfolio (`/products/[slug]`):**
+  - **Unified Security Gateway (USG / AG Series):** `AG25` through `AG5000 Plus`
+  - **ACE SD-WAN Router Series:** `ACE Classic`, `Pro`, `Advanced`, `Pro Gigabit`, LTE SIM & `AWP` variants
+  - **VPN Concentrators:** `VPN 10` through `VPN 500`
+  - **Cloud & Access Modules:** `AnexConnect` NMS, `AnexHub` (Zero-Touch Deployment), `AnexShield` (Web Security), `AnexSPOT` (Captive Portal AAA), plus Industrial OT/SCADA Defense.
+- **13 Verified Solutions (`/solutions/[slug]`) & 9 Industry Verticals (`/industries/[slug]`):**
+  - Secure Branch Connectivity, SD-WAN, UTM, Secure Remote Access, VPN Connectivity, SASE, Zero-Touch Deployment, Centralised Network Management, IoT/OT/SCADA Security, Hospitality Guest Wi-Fi, Network Monitoring, AI-Powered DLP, Malware Analysis.
+  - Banking & Finance, Education, Healthcare, Hospitality, Retail, Manufacturing & OT, Government, Logistics & Warehousing, Enterprise & Corporate.
+- **Interactive AnexGATE Learning Lab (`/learning-lab`):**
+  - **Device & Educational PCB Explorer:** 15 core networking devices paired with an illustrative rotatable/zoomable 15-component PCB schematic (CPU, RAM, Flash, Switch ASIC, Ethernet PHY, Magnetics, RJ45, SFP, PMIC, Inductors, Capacitors, Resistors, RF/SMA, Heat Sink, UART/Debug).
+  - **Browser Network Topology Simulator:** Drag-and-drop nodes, wire port links, edit IPs/CIDR/gateways/zones, load troubleshooting challenges, and run live BFS/subnet/firewall packet trace diagnostics.
+  - **Practical Labs & Learning Paths:** Live IPv4 subnetting calculator, Switch VLAN isolation workbench, Firewall rule-precedence validator, 12 curriculum categories, and 6 structured paths with `localStorage` quiz tracking.
+- **SEO & Governance:** Dynamic `sitemap.xml`, `robots.txt`, JSON-LD `Organization` schema, Privacy Policy, Terms & Conditions, and Error Boundaries.
+
+### 2. AnexDRAW Studio (`AnexDraw/`)
+- **Liquid Glass Cyber Dark Theme & Flow Studio:**
+  - Edge flow speed (`Slow`, `Normal`, `Fast`), animation styles (`Dash`, `Dot`, `Ring`), and clean line-label cutouts without white box artifacts.
+  - **Dark Style Toggle:** Converts selected/light shapes to Cyber Dark and flips dynamically to **`↩ Restore Original`** to revert cells back to their exact prior style.
+  - **Student & Engineering Utilities (`AnexStudio`):** Step-by-Step Packet Walkthrough, Quiz Mode (`? [n]` click-to-reveal + score tracker), IPv4 CIDR/Ports calculator, Quick Text-to-Topology generator, collapsible `mxOutline` Minimap, `localStorage` autosave/recovery, and Dark PNG/SVG export.
+- **197 Categorized Templates (`#anexdraw-practice-menu`):**
+  - 7 smart builders (`Blank`, `Draw From Text`, `Mermaid`, `PlantUML`, `CSV`, `SQL`, `Auto Topology`), 12 cross-domain department workflows (AI/ML, Cyber SOC, IoT/MQTT, VLSI RTL-to-GDSII, ROS2, Web3, EV BMS, Healthcare FHIR, LMS/Exam, FinTech UPI, WMS, HR ATS), 23 networking `.anexdraw` topologies, and 155 built-in templates—complete with a floating hover preview card.
+- **Print & Server Persistence APIs:**
+  - `GET/POST/DELETE /api/diagrams` for persisting & sharing diagrams (`/?diagram=<id>`) into `DIAGRAMS_DATA_DIR`.
+  - `GET /api/printers` & `POST /api/printers/print` for Windows printer discovery/direct spooling alongside cross-platform Browser/PDF print preview.
+  - Interactive Swagger / OpenAPI docs available at `/docs` and `/docs-json`.
 
 ---
 
@@ -11,27 +54,72 @@ Unified workspace housing both flagship AnexGATE web applications:
 
 ```text
 AnexGATE/
-├── Landing page/           # Next.js corporate platform + Learning Lab (port 3000)
+├── Landing page/                         # Next.js 13 Platform & Learning Lab (port 3000)
+│   ├── src/
+│   │   ├── app/                          # App Router pages, sitemap, error boundaries, policies
+│   │   ├── components/                   # Navigation, Hero 3D, Learning Lab, Studio UI
+│   │   └── data/                         # Verified products, solutions, industries, ecosystem & lab datasets
+│   ├── public/                           # Logos, robots.txt & static embeddable assets
+│   ├── ANEXGATE_BRAND_RESEARCH.md        # Fact-checked brand & group ecosystem audit
+│   ├── COMPETITOR_ANALYSIS.md            # Enterprise UX benchmark vs global vendors
+│   ├── ANIMATION_AND_UI_LICENSES.md      # OSS & commercial license audit
+│   ├── DESIGN_SYSTEM.md                  # Color tokens, typography & motion rules
+│   ├── WEBSITE_INFORMATION_ARCHITECTURE.md
+│   ├── RESPONSIVE_AND_QA_REPORT.md       # 9-viewport Chromium CDP verification report
 │   ├── Dockerfile
 │   ├── .dockerignore
-│   ├── .env.example
-│   └── ...
-├── AnexDraw/               # NestJS + webapp diagramming studio (port 4000)
+│   └── .env.example
+├── AnexDraw/                             # Standalone NestJS + Webapp Studio (port 4000)
+│   ├── src/                              # NestJS controllers, services, auth & print/diagram APIs
+│   ├── webapp/                           # Frontend editor, samples (.anexdraw), templates & custom JS modules
+│   ├── tests/                            # Vitest + Supertest suite (16 passing tests)
+│   ├── docs/                             # API & architecture documentation
 │   ├── Dockerfile
 │   ├── .dockerignore
-│   ├── .env.example
-│   └── ...
-├── docker-compose.yml      # Multi-service orchestrator for both apps
-├── .env.example            # Host port overrides for Compose
-├── .gitignore              # Monorepo ignore rules (node_modules, .next, dist, .env, data)
+│   └── .env.example
+├── docker-compose.yml                    # Production multi-container setup
+├── .env.example                          # Compose host port configuration
+├── .gitignore                            # Excludes node_modules, .next, dist, .env, runtime data/
 └── README.md
+```
+
+---
+
+## Branching & Deployment Strategy
+
+This repository uses a strict 3-branch deployment flow:
+
+| Branch | Role | Deployment Target |
+|---|---|---|
+| **`dev`** | Feature Development | Active development branches & new UI/API features |
+| **`test`** | Local & Staging Verification | Local Docker testing & QA verification prior to release |
+| **`main`** | Production Release | Production builds & live deployments |
+
+### Promoting Changes Across Branches
+
+```bash
+# 1. Start feature work on dev
+git checkout dev
+git pull origin dev
+# ... commit changes on dev ...
+git push origin dev
+
+# 2. Merge dev -> test for local Docker / QA verification
+git checkout test
+git merge dev
+git push origin test
+
+# 3. Promote verified test -> main for production deployment
+git checkout main
+git merge test
+git push origin main
 ```
 
 ---
 
 ## Quick Start With Docker Compose
 
-Run both services in production containers with persistent storage for saved AnexDRAW diagrams:
+Run both applications cleanly in production containers:
 
 ```bash
 cp .env.example .env
@@ -42,19 +130,24 @@ docker compose up --build -d
 - **AnexDRAW Studio:** `http://localhost:4000`
 - **AnexDRAW Swagger API Docs:** `http://localhost:4000/docs`
 
-> Note: Direct Windows OS printer spooling (`/api/printers/print`) requires a Windows host running `AnexDraw` natively; inside Linux containers, `AnexDRAW` returns an empty system printer list cleanly and uses Browser / PDF print.
-
-To stop containers:
+Stop containers:
 
 ```bash
 docker compose down
 ```
 
+> **Platform Note on Printing:** Direct Windows printer discovery & spooling (`GET /api/printers`, `POST /api/printers/print`) uses Windows `.NET PrintDocument` when running natively on Windows. Inside Linux Docker containers, `AnexDRAW` safely returns an empty system printer list and uses Browser / PDF Print preview.
+
 ---
 
 ## Local Development (Without Docker)
 
-### 1. AnexGATE Landing Page (`http://localhost:3000`)
+### Prerequisites
+- **Node.js** `20+`
+- **npm** `10+`
+- **Git**
+
+### 1. Run `Landing page/` (`http://localhost:3000`)
 
 ```bash
 cd "Landing page"
@@ -62,7 +155,7 @@ npm install
 npm run dev
 ```
 
-Production verification:
+Verify TypeScript & production build:
 
 ```bash
 npx tsc --noEmit
@@ -70,7 +163,7 @@ npm run build
 npm run start
 ```
 
-### 2. AnexDRAW Studio (`http://localhost:4000`)
+### 2. Run `AnexDraw/` (`http://localhost:4000`)
 
 ```bash
 cd AnexDraw
@@ -80,7 +173,7 @@ npm run build
 npm start
 ```
 
-Run tests:
+Run automated Vitest suite (`tests/netlab.test.ts` & `tests/server.test.ts`):
 
 ```bash
 npm test
@@ -88,19 +181,19 @@ npm test
 
 ---
 
-## Branching & Deployment Workflow
+## Key Environment Variables
 
-- **`main`** — Production deployment branch
-- **`test`** — Local & staging deployment verification branch
-- **`dev`** — Active feature development branch (`git checkout dev` for new work)
+- **Root (`docker-compose.yml`):** `LANDING_PORT` (`3000`), `ANEXDRAW_PORT` (`4000`)
+- **`AnexDraw/.env`:** `PORT` (`4000`), `WEBAPP_DIR` (`./webapp`), `DIAGRAMS_DATA_DIR` (defaults to `./data/diagrams`), `ENABLE_DRAWIO_PROXY` (`1`)
+- **`Landing page/.env.local`:** `PORT` (`3000`), `NEXT_PUBLIC_ANEXDRAW_URL` (`http://localhost:4000`)
+
+Never commit `.env`, runtime `AnexDraw/data/`, or build outputs (`node_modules/`, `.next/`, `dist/`)—all are excluded via [`.gitignore`](./.gitignore).
 
 ---
 
-## Pushing & Working Across Branches
+## Contact & Corporate Ecosystem
 
-From `AnexGATE/`:
-
-```bash
-git checkout dev
-# develop features -> commit -> merge into test for local deployment -> merge into main for production
-```
+- **AnexGATE Headquarters:** Fourth Floor, AK Arcade, Katha No. 347, Old Madras Road, Bhattarahalli, K.R. Puram, Bengaluru – 560049, India
+- **Delhi Branch:** B-7/A, Guru Ram Das Nagar, Laxmi Nagar, Delhi – 110092, India
+- **Sales:** `+91 90667 64493` (`sales@anexgate.com`) | **Support:** `+91 99864 64197` (`info@anexgate.com`)
+- **Group Brands:** [AnexGATE](https://anexgate.com/) · [SSSPL](https://sssl.co.in/) · [AnexSECURE](https://anexsecure.com/) · [AnexTECH](https://anextech.co.in/) · [AnexVM](https://anexvm.co.in/)
