@@ -3,7 +3,7 @@ name: CI & Deploy AnexGATE to Server
 on:
   push:
     branches:
-      - main
+      - test
 
 jobs:
   landing-page-checks:
@@ -68,7 +68,7 @@ jobs:
       - name: Pull & Restart Docker on Server
         run: |
           cd ~/landing-page
-          git fetch origin main
-          git reset --hard origin/main
+          git fetch origin test
+          git reset --hard origin/test
           docker compose up -d --build --force-recreate --renew-anon-volumes
           docker image prune -f
