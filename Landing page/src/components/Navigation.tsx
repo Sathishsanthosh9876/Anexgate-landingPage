@@ -86,10 +86,10 @@ export default function Navigation() {
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
+      className={`sticky top-0 z-50 w-full transition-all duration-200 ${
         scrolled
-          ? 'bg-[#05070B]/95 backdrop-blur-md border-b border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.72)]'
-          : 'bg-[#05070B]/75 backdrop-blur-md border-b border-white/5'
+          ? 'bg-white/88 backdrop-blur-xl saturate-150 border-b border-slate-200/80 shadow-[0_12px_34px_-10px_rgba(15,23,42,0.12),inset_0_1px_0_rgba(255,255,255,1)]'
+          : 'bg-white/72 backdrop-blur-xl saturate-150 border-b border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.95)]'
       }`}
     >
       <a
@@ -102,23 +102,23 @@ export default function Navigation() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-5 xl:px-8 h-[76px] flex items-center justify-between gap-2 xl:gap-3">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2 shrink-0 group">
-          <div className="relative w-9 h-9 p-[1.5px] rounded-xl bg-gradient-to-br from-[#0A9CFF] via-[#8B5CF6] to-[#E11D48] shadow-[0_0_16px_rgba(10,156,255,0.28)]">
-            <div className="w-full h-full bg-[#05070B] rounded-[10px] flex items-center justify-center p-1">
+          <div className="relative w-9 h-9 p-[1.5px] rounded-xl bg-gradient-to-br from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] shadow-[0_6px_16px_rgba(10,156,255,0.24)]">
+            <div className="w-full h-full bg-white rounded-[10px] flex items-center justify-center p-1">
               <Image
                 src="/anexgate-symbol.png"
                 alt="AnexGATE logo mark"
                 width={26}
                 height={26}
-                className="object-contain brightness-110 group-hover:scale-105 transition-transform"
+                className="object-contain group-hover:scale-105 transition-transform"
                 priority
               />
             </div>
           </div>
           <div className="flex flex-col leading-none">
-            <span className="text-lg xl:text-xl font-extrabold tracking-tight text-white">
+            <span className="text-lg xl:text-xl font-extrabold tracking-tight text-slate-900">
               Anex<span className="text-gradient-tricolor">GATE</span>
             </span>
-            <span className="hidden xl:block text-[9px] font-mono tracking-[0.14em] text-[#38BDF8] uppercase mt-0.5">
+            <span className="hidden xl:block text-[9px] font-mono tracking-[0.14em] text-[#0284C7] font-semibold uppercase mt-0.5">
               Security &amp; SD-WAN
             </span>
           </div>
@@ -127,7 +127,7 @@ export default function Navigation() {
         {/* Desktop 8-Item Enterprise Navigation */}
         <nav
           aria-label="Main navigation"
-          className="hidden lg:flex items-center gap-0 xl:gap-1 text-slate-200"
+          className="hidden lg:flex items-center gap-0 xl:gap-1 text-slate-700"
         >
           {MAIN_NAVIGATION.map((group) => {
             const hasItems = Boolean(group.items && group.items.length > 0);
@@ -148,7 +148,7 @@ export default function Navigation() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => setOpenDropdown(null)}
-                      className="inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-lg whitespace-nowrap text-[11px] xl:text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/5 transition-colors"
+                      className="inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-lg whitespace-nowrap text-[11px] xl:text-xs font-semibold text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/80 transition-colors"
                     >
                       <span>{group.label}</span>
                     </a>
@@ -158,8 +158,8 @@ export default function Navigation() {
                       onClick={() => setOpenDropdown(null)}
                       className={`inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-lg whitespace-nowrap text-[11px] xl:text-xs font-semibold transition-colors ${
                         isOpen
-                          ? 'text-[#38BDF8] bg-white/10'
-                          : 'text-slate-200 hover:text-white hover:bg-white/5'
+                          ? 'text-[#0284C7] bg-sky-50 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)]'
+                          : 'text-slate-700 hover:text-[#0284C7] hover:bg-sky-50/80'
                       }`}
                     >
                       <span>{group.label}</span>
@@ -172,11 +172,11 @@ export default function Navigation() {
                       aria-expanded={isOpen}
                       aria-haspopup="true"
                       onClick={() => setOpenDropdown(isOpen ? null : group.label)}
-                      className="p-1 -ml-1 rounded text-slate-400 hover:text-[#38BDF8] transition-colors"
+                      className="p-1 -ml-1 rounded text-slate-500 hover:text-[#0284C7] transition-colors"
                     >
                       <ChevronDown
                         className={`w-3 h-3 transition-transform duration-200 ${
-                          isOpen ? 'rotate-180 text-[#38BDF8]' : ''
+                          isOpen ? 'rotate-180 text-[#0284C7]' : ''
                         }`}
                       />
                     </button>
@@ -189,17 +189,17 @@ export default function Navigation() {
                       alignRight ? 'right-0' : 'left-0'
                     } ${group.items!.length > 4 ? 'w-[540px]' : 'w-[360px]'}`}
                   >
-                    <div className="relative rounded-2xl bg-[#0A101F] border border-white/15 p-4 shadow-[0_24px_60px_rgba(0,0,0,0.92),0_0_24px_rgba(10,156,255,0.18)] overflow-hidden">
-                      <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#0A9CFF] via-[#8B5CF6] to-[#E11D48]" />
-                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-white/10 px-1">
-                        <span className="text-[11px] font-mono uppercase tracking-widest text-[#38BDF8] font-semibold flex items-center gap-2">
+                    <div className="relative rounded-2xl bg-white/95 backdrop-blur-2xl border border-white p-4 shadow-[0_24px_60px_rgba(15,23,42,0.16),0_0_24px_rgba(10,156,255,0.12),inset_0_1px_0_rgba(255,255,255,1)] overflow-hidden">
+                      <div className="absolute inset-x-0 top-0 h-[2.5px] bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48]" />
+                      <div className="flex items-center justify-between pb-2.5 mb-3 border-b border-slate-200/80 px-1">
+                        <span className="text-[11px] font-mono uppercase tracking-widest text-[#0284C7] font-semibold flex items-center gap-2">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
                           {group.label}
                         </span>
                         <Link
                           href={group.href}
                           onClick={() => setOpenDropdown(null)}
-                          className="text-[11px] font-mono text-slate-300 hover:text-[#38BDF8] transition-colors"
+                          className="text-[11px] font-mono text-slate-600 hover:text-[#0284C7] transition-colors"
                         >
                           View All →
                         </Link>
@@ -217,18 +217,18 @@ export default function Navigation() {
                             onMouseEnter={() => router.prefetch(item.href)}
                             onFocus={() => router.prefetch(item.href)}
                             onClick={() => setOpenDropdown(null)}
-                            className="p-3 rounded-xl bg-[#10182B] hover:bg-[#17233C] border border-white/10 hover:border-[#0A9CFF]/60 transition-colors group/sub flex flex-col justify-between"
+                            className="p-3 rounded-xl bg-gradient-to-b from-white to-slate-50/90 hover:from-sky-50/80 hover:to-blue-50/60 border border-slate-200/80 hover:border-[#0A9CFF]/55 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_2px_8px_rgba(15,23,42,0.04)] transition-all group/sub flex flex-col justify-between"
                           >
                             <div className="flex items-center justify-between gap-2 mb-1">
-                              <span className="text-xs font-bold text-white group-hover/sub:text-[#38BDF8] transition-colors">
+                              <span className="text-xs font-bold text-slate-900 group-hover/sub:text-[#0284C7] transition-colors">
                                 {item.label}
                               </span>
-                              <span className="text-[#38BDF8] text-xs opacity-70 group-hover/sub:opacity-100 transition-opacity">
+                              <span className="text-[#0284C7] text-xs opacity-75 group-hover/sub:opacity-100 transition-opacity">
                                 ↗
                               </span>
                             </div>
                             {item.description && (
-                              <p className="text-[11px] text-slate-300 leading-relaxed">
+                              <p className="text-[11px] text-slate-600 leading-relaxed">
                                 {item.description}
                               </p>
                             )}
@@ -247,7 +247,7 @@ export default function Navigation() {
         <div className="flex items-center gap-2.5 shrink-0">
           <Link
             href="/work-with-us"
-            className="hidden sm:inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white text-[11px] xl:text-xs font-bold tracking-wide hover:brightness-110 transition-all shadow-[0_0_20px_rgba(10,156,255,0.28)] whitespace-nowrap"
+            className="hidden sm:inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white text-[11px] xl:text-xs font-bold tracking-wide hover:brightness-110 transition-all glossy-btn-primary whitespace-nowrap"
           >
             <PhoneCall className="w-3.5 h-3.5 shrink-0" />
             <span>Collaborate With Us</span>
@@ -256,7 +256,7 @@ export default function Navigation() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden p-2 text-slate-200 hover:text-white rounded-lg bg-white/5 border border-white/10"
+            className="lg:hidden p-2 text-slate-700 hover:text-slate-900 rounded-lg bg-white/80 border border-slate-200 shadow-sm"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -270,29 +270,29 @@ export default function Navigation() {
         <nav
           aria-label="Mobile navigation"
           data-lenis-prevent
-          className="lg:hidden bg-[#070B14]/98 backdrop-blur-md border-t border-white/10 px-5 py-5 space-y-3 max-h-[82vh] overflow-y-auto shadow-2xl"
+          className="lg:hidden bg-white/95 backdrop-blur-xl border-t border-slate-200/80 px-5 py-5 space-y-3 max-h-[82vh] overflow-y-auto shadow-2xl"
         >
           {MAIN_NAVIGATION.map((group) => (
-            <div key={group.label} className="border-b border-white/10 pb-3">
+            <div key={group.label} className="border-b border-slate-200/80 pb-3">
               {group.external ? (
                 <a
                   href={group.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between text-sm font-bold text-white hover:text-[#38BDF8]"
+                  className="flex items-center justify-between text-sm font-bold text-slate-900 hover:text-[#0284C7]"
                 >
                   <span>{group.label}</span>
-                  <span className="text-xs text-[#38BDF8]">↗</span>
+                  <span className="text-xs text-[#0284C7]">↗</span>
                 </a>
               ) : (
                 <Link
                   href={group.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between text-sm font-bold text-white hover:text-[#38BDF8]"
+                  className="flex items-center justify-between text-sm font-bold text-slate-900 hover:text-[#0284C7]"
                 >
                   <span>{group.label}</span>
-                  <span className="text-xs text-[#38BDF8]">↗</span>
+                  <span className="text-xs text-[#0284C7]">↗</span>
                 </Link>
               )}
               {group.items && (
@@ -302,7 +302,7 @@ export default function Navigation() {
                       key={sub.href}
                       href={sub.href}
                       onClick={() => setMobileOpen(false)}
-                      className="text-xs text-slate-300 hover:text-[#38BDF8] py-1"
+                      className="text-xs text-slate-600 hover:text-[#0284C7] py-1"
                     >
                       {sub.label}
                     </Link>
@@ -315,7 +315,7 @@ export default function Navigation() {
           <Link
             href="/work-with-us"
             onClick={() => setMobileOpen(false)}
-            className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white text-xs font-bold flex items-center justify-center gap-2"
+            className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white text-xs font-bold flex items-center justify-center gap-2 glossy-btn-primary"
           >
             <Shield className="w-4 h-4" />
             <span>Collaborate With Us</span>

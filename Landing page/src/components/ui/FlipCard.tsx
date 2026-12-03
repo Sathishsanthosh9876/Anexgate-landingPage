@@ -37,15 +37,15 @@ export default function FlipCard({
       <div className={`anex-flip-inner ${flipped ? 'is-flipped' : ''}`}>
         {/* Front Face */}
         <div
-          className="anex-flip-face rounded-2xl bg-[#090F1D] border border-white/10 p-5 flex flex-col justify-between overflow-hidden shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)]"
-          style={{ borderTop: `2px solid ${accentColor}` }}
+          className="anex-flip-face rounded-2xl glossy-surface p-5 flex flex-col justify-between overflow-hidden shadow-[0_16px_38px_-14px_rgba(15,23,42,0.12),inset_0_1.5px_0_rgba(255,255,255,1)]"
+          style={{ borderTop: `3px solid ${accentColor}` }}
         >
           {front}
         </div>
 
         {/* Back Face */}
         <div
-          className="anex-flip-face anex-flip-back rounded-2xl bg-[#0A1326] border p-5 flex flex-col justify-between overflow-hidden shadow-[0_22px_50px_-12px_rgba(10,156,255,0.28)]"
+          className="anex-flip-face anex-flip-back rounded-2xl bg-gradient-to-br from-white/95 via-sky-50/90 to-indigo-50/90 backdrop-blur-xl border p-5 flex flex-col justify-between overflow-hidden shadow-[0_20px_44px_-12px_rgba(10,156,255,0.22),inset_0_1.5px_0_rgba(255,255,255,1)]"
           style={{ borderColor: accentColor }}
           onClick={(e) => {
             if ((e.target as HTMLElement).closest('a')) {

@@ -86,47 +86,47 @@ interface ValidationIssue {
 const renderExactShapeSvg = (label: string, stroke: string) => {
   switch (label) {
     case 'Circle':
-      return <circle cx="50" cy="50" r="44" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <circle cx="50" cy="50" r="44" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Ellipse':
-      return <ellipse cx="50" cy="50" rx="46" ry="32" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <ellipse cx="50" cy="50" rx="46" ry="32" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Diamond':
-      return <polygon points="50,6 94,50 50,94 6,50" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <polygon points="50,6 94,50 50,94 6,50" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Triangle':
-      return <polygon points="10,8 92,50 10,92" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <polygon points="10,8 92,50 10,92" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Hexagon':
-      return <polygon points="24,10 76,10 95,50 76,90 24,90 5,50" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <polygon points="24,10 76,10 95,50 76,90 24,90 5,50" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Parallelogram':
-      return <polygon points="22,14 94,14 78,86 6,86" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <polygon points="22,14 94,14 78,86 6,86" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Cylinder':
       return (
         <>
-          <path d="M14,22 L14,78 A36,12 0 0,0 86,78 L86,22 Z" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />
-          <ellipse cx="50" cy="22" rx="36" ry="12" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />
+          <path d="M14,22 L14,78 A36,12 0 0,0 86,78 L86,22 Z" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
+          <ellipse cx="50" cy="22" rx="36" ry="12" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
         </>
       );
     case 'Cloud':
-      return <path d="M24,72 A16,16 0 0,1 20,42 A20,20 0 0,1 58,34 A16,16 0 0,1 78,66 Z" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <path d="M24,72 A16,16 0 0,1 20,42 A20,20 0 0,1 58,34 A16,16 0 0,1 78,66 Z" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Document':
-      return <path d="M10,12 L90,12 L90,76 Q70,66 50,76 Q30,86 10,76 Z" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <path d="M10,12 L90,12 L90,76 Q70,66 50,76 Q30,86 10,76 Z" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Cube':
       return (
         <>
-          <rect x="10" y="24" width="64" height="64" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />
+          <rect x="10" y="24" width="64" height="64" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
           <path d="M10,24 L26,10 L90,10 L74,24 M90,10 L90,74 L74,88" fill="none" stroke={stroke} strokeWidth="2.5" />
         </>
       );
     case 'Step':
-      return <polygon points="10,16 74,16 92,50 74,84 10,84 28,50" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <polygon points="10,16 74,16 92,50 74,84 10,84 28,50" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Trapezoid':
-      return <polygon points="22,16 78,16 92,84 8,84" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <polygon points="22,16 78,16 92,84 8,84" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Note':
-      return <path d="M18,8 L68,8 L84,24 L84,92 L18,92 Z M68,8 L68,24 L84,24" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <path d="M18,8 L68,8 L84,24 L84,92 L18,92 Z M68,8 L68,24 L84,24" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Callout':
-      return <path d="M8,14 L92,14 L92,68 L54,68 L36,88 L36,68 L8,68 Z" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <path d="M8,14 L92,14 L92,68 L54,68 L36,88 L36,68 L8,68 Z" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Actor':
       return (
         <>
-          <circle cx="50" cy="18" r="10" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />
+          <circle cx="50" cy="18" r="10" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
           <line x1="50" y1="28" x2="50" y2="62" stroke={stroke} strokeWidth="2.5" />
           <line x1="26" y1="40" x2="74" y2="40" stroke={stroke} strokeWidth="2.5" />
           <line x1="50" y1="62" x2="30" y2="90" stroke={stroke} strokeWidth="2.5" />
@@ -145,11 +145,11 @@ const renderExactShapeSvg = (label: string, stroke: string) => {
         </>
       );
     case 'Rounded Rectangle':
-      return <rect x="6" y="14" width="88" height="72" rx="14" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <rect x="6" y="14" width="88" height="72" rx="14" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
     case 'Process':
       return (
         <>
-          <rect x="6" y="14" width="88" height="72" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />
+          <rect x="6" y="14" width="88" height="72" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
           <line x1="20" y1="14" x2="20" y2="86" stroke={stroke} strokeWidth="2.5" />
           <line x1="80" y1="14" x2="80" y2="86" stroke={stroke} strokeWidth="2.5" />
         </>
@@ -157,12 +157,12 @@ const renderExactShapeSvg = (label: string, stroke: string) => {
     case 'Container':
       return (
         <>
-          <rect x="6" y="10" width="88" height="80" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />
+          <rect x="6" y="10" width="88" height="80" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />
           <line x1="6" y1="30" x2="94" y2="30" stroke={stroke} strokeWidth="2.5" />
         </>
       );
     default:
-      return <rect x="6" y="14" width="88" height="72" fill="#1e1e1e" stroke={stroke} strokeWidth="2.5" />;
+      return <rect x="6" y="14" width="88" height="72" fill="#FFFFFF" stroke={stroke} strokeWidth="2.5" />;
   }
 };
 
@@ -181,7 +181,7 @@ export default function DrawMapStudio() {
     anchorId: string;
   } | null>(null);
 
-  const [strokeColor, setStrokeColor] = useState<string>('#00F0FF');
+  const [strokeColor, setStrokeColor] = useState<string>('#0284C7');
   const [cableType, setCableType] = useState<NodeConnection['cableType']>('ethernet');
   const [showGrid, setShowGrid] = useState<boolean>(true);
 
@@ -281,7 +281,7 @@ export default function DrawMapStudio() {
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
     ctx.lineWidth = activeTool === 'eraser' ? 24 : 2.5;
-    ctx.strokeStyle = activeTool === 'eraser' ? '#070A12' : strokeColor;
+    ctx.strokeStyle = activeTool === 'eraser' ? '#F7FAFF' : strokeColor;
 
     ctx.lineTo(pos.x, pos.y);
     ctx.stroke();
@@ -302,12 +302,12 @@ export default function DrawMapStudio() {
   // Add draw.io Appliance Stencil
   const addAppliance = (dev: CanvasItem['deviceType']) => {
     const conf: Record<string, { label: string; sub: string; ip: string; stroke: string; color: string; zone: CanvasItem['zone'] }> = {
-      firewall: { label: 'AnexGATE USG Firewall', sub: 'Next-Gen UTM Appliance', ip: '192.168.1.1', stroke: '#E11D48', color: 'rgba(225, 29, 72, 0.15)', zone: 'DMZ' },
-      router: { label: 'AnexGATE ACE Router', sub: 'Intelligent SD-WAN Gateway', ip: '192.168.20.1', stroke: '#0A9CFF', color: 'rgba(10, 156, 255, 0.15)', zone: 'WAN' },
-      plc: { label: 'AnexGATE OT-Shield', sub: 'Industrial SCADA Defender', ip: '10.0.4.1', stroke: '#8B5CF6', color: 'rgba(139, 92, 246, 0.15)', zone: 'OT' },
-      switch: { label: 'AnexGATE Switch', sub: 'Industrial L3 Managed Switch', ip: '192.168.1.2', stroke: '#00F0FF', color: 'rgba(0, 240, 255, 0.12)', zone: 'LAN' },
-      server: { label: 'SCADA Historian Server', sub: 'Factory Production DB', ip: '10.0.4.20', stroke: '#10B981', color: 'rgba(16, 185, 129, 0.15)', zone: 'OT' },
-      pc: { label: 'Client Workstation', sub: 'Engineering Station', ip: '192.168.1.105', stroke: '#64748B', color: 'rgba(255, 255, 255, 0.05)', zone: 'LAN' },
+      firewall: { label: 'AnexGATE USG Firewall', sub: 'Next-Gen UTM Appliance', ip: '192.168.1.1', stroke: '#E11D48', color: 'rgba(255, 241, 244, 0.94)', zone: 'DMZ' },
+      router: { label: 'AnexGATE ACE Router', sub: 'Intelligent SD-WAN Gateway', ip: '192.168.20.1', stroke: '#0A9CFF', color: 'rgba(240, 248, 255, 0.94)', zone: 'WAN' },
+      plc: { label: 'AnexGATE OT-Shield', sub: 'Industrial SCADA Defender', ip: '10.0.4.1', stroke: '#7C3AED', color: 'rgba(245, 243, 255, 0.94)', zone: 'OT' },
+      switch: { label: 'AnexGATE Switch', sub: 'Industrial L3 Managed Switch', ip: '192.168.1.2', stroke: '#0284C7', color: 'rgba(240, 249, 255, 0.94)', zone: 'LAN' },
+      server: { label: 'SCADA Historian Server', sub: 'Factory Production DB', ip: '10.0.4.20', stroke: '#059669', color: 'rgba(236, 253, 245, 0.94)', zone: 'OT' },
+      pc: { label: 'Client Workstation', sub: 'Engineering Station', ip: '192.168.1.105', stroke: '#64748B', color: 'rgba(255, 255, 255, 0.94)', zone: 'LAN' },
     };
 
     const c = conf[dev || 'pc'];
@@ -518,47 +518,47 @@ export default function DrawMapStudio() {
       case 'router':
         return <RouterIcon className="w-5 h-5 text-[#0A9CFF]" />;
       case 'plc':
-        return <Cpu className="w-5 h-5 text-[#8B5CF6]" />;
+        return <Cpu className="w-5 h-5 text-[#7C3AED]" />;
       case 'switch':
-        return <Server className="w-5 h-5 text-[#00F0FF]" />;
+        return <Server className="w-5 h-5 text-[#0284C7]" />;
       case 'server':
-        return <Server className="w-5 h-5 text-[#10B981]" />;
+        return <Server className="w-5 h-5 text-[#059669]" />;
       case 'pc':
       default:
-        return <Laptop className="w-5 h-5 text-slate-300" />;
+        return <Laptop className="w-5 h-5 text-slate-600" />;
     }
   };
 
   return (
     <>
       <Navigation />
-      <main className="min-h-screen bg-[#1e1e1e] text-slate-100 flex flex-col select-none overflow-hidden">
-        {/* Draw.io Style Studio Header */}
-        <header className="h-14 bg-[#252526] border-b border-[#3c3c3c] px-4 sm:px-6 flex items-center justify-between z-20">
+      <main className="min-h-screen bg-[#F4F8FD] text-slate-900 flex flex-col select-none overflow-hidden">
+        {/* Draw.io Style Light Glossy Studio Header */}
+        <header className="h-14 bg-white/88 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-6 flex items-center justify-between z-20 shadow-[0_6px_20px_rgba(15,23,42,0.06),inset_0_1px_0_rgba(255,255,255,1)]">
           <div className="flex items-center gap-4">
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00F0FF] animate-pulse" />
-                <h1 className="text-xs font-bold text-white tracking-wide flex items-center gap-1.5">
-                  <span>Untitled Diagram.drawio</span>
-                  <span className="text-[10px] font-mono font-normal text-slate-400">ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â· AnexGATE Studio</span>
+                <span className="w-2 h-2 rounded-full bg-[#0A9CFF] animate-pulse" />
+                <h1 className="text-xs font-bold text-slate-900 tracking-wide flex items-center gap-1.5">
+                  <span>Untitled Diagram.anexdraw</span>
+                  <span className="text-[10px] font-mono font-normal text-slate-500">· AnexGATE Studio</span>
                 </h1>
               </div>
-              <div className="hidden md:flex items-center gap-3 text-[11px] text-slate-400 mt-0.5 pl-4">
-                <span className="hover:text-white cursor-pointer">File</span>
-                <span className="hover:text-white cursor-pointer">Edit</span>
-                <span className="hover:text-white cursor-pointer">View</span>
-                <span className="hover:text-white cursor-pointer">Arrange</span>
-                <span className="hover:text-white cursor-pointer">Extras</span>
-                <span className="hover:text-white cursor-pointer">Help</span>
+              <div className="hidden md:flex items-center gap-3 text-[11px] text-slate-600 mt-0.5 pl-4">
+                <span className="hover:text-[#0284C7] cursor-pointer">File</span>
+                <span className="hover:text-[#0284C7] cursor-pointer">Edit</span>
+                <span className="hover:text-[#0284C7] cursor-pointer">View</span>
+                <span className="hover:text-[#0284C7] cursor-pointer">Arrange</span>
+                <span className="hover:text-[#0284C7] cursor-pointer">Extras</span>
+                <span className="hover:text-[#0284C7] cursor-pointer">Help</span>
               </div>
             </div>
 
-            <span className="text-slate-800">|</span>
+            <span className="text-slate-300">|</span>
 
             {/* Cable Selector */}
-            <div className="hidden lg:flex items-center gap-1 text-[11px] font-mono text-slate-400">
-              <span className="text-slate-600 text-[10px]">CABLE:</span>
+            <div className="hidden lg:flex items-center gap-1 text-[11px] font-mono text-slate-600">
+              <span className="text-slate-500 text-[10px]">CABLE:</span>
               {(['ethernet', 'fiber', 'wan', 'ot-bus'] as const).map((t) => (
                 <button
                   key={t}
@@ -566,8 +566,8 @@ export default function DrawMapStudio() {
                   onClick={() => setCableType(t)}
                   className={`px-2 py-0.5 rounded text-[9px] font-mono uppercase transition-all ${
                     cableType === t
-                      ? 'bg-[#00F0FF]/20 text-[#00F0FF] border border-[#00F0FF]/40 font-bold'
-                      : 'text-slate-400 hover:text-white'
+                      ? 'bg-sky-50 text-[#0284C7] border border-sky-300 font-bold shadow-sm'
+                      : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
                   {t}
@@ -582,7 +582,7 @@ export default function DrawMapStudio() {
             <button
               type="button"
               onClick={runTopologyAudit}
-              className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#10B981] to-[#0A9CFF] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:opacity-95 transition-opacity shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+              className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#059669] to-[#0A9CFF] text-white text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 hover:brightness-110 transition-all shadow-[0_6px_16px_rgba(16,185,129,0.28)]"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Validate &amp; Check Rules</span>
@@ -593,8 +593,8 @@ export default function DrawMapStudio() {
               onClick={() => setShowGrid(!showGrid)}
               className={`p-2 rounded-lg border text-xs flex items-center gap-1.5 transition-colors ${
                 showGrid
-                  ? 'bg-[#00F0FF]/10 text-[#00F0FF] border-[#00F0FF]/30'
-                  : 'bg-white/5 text-slate-400 border-white/10'
+                  ? 'bg-sky-50 text-[#0284C7] border-sky-300 font-semibold'
+                  : 'glossy-pill text-slate-600'
               }`}
               title="Toggle Grid Lines"
             >
@@ -605,7 +605,7 @@ export default function DrawMapStudio() {
             <button
               type="button"
               onClick={clearInk}
-              className="p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-400 text-xs flex items-center gap-1.5 transition-colors"
+              className="p-2 rounded-lg glossy-pill text-slate-700 text-xs flex items-center gap-1.5 transition-colors"
               title="Clear Freehand Drawing"
             >
               <RotateCcw className="w-4 h-4" />
@@ -615,7 +615,7 @@ export default function DrawMapStudio() {
             <button
               type="button"
               onClick={exportCanvasPNG}
-              className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#0A9CFF] via-[#8B5CF6] to-[#E11D48] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 hover:opacity-95 transition-all shadow-[0_0_20px_rgba(10,156,255,0.4)]"
+              className="px-4 py-2 rounded-lg bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 hover:brightness-110 transition-all glossy-btn-primary"
             >
               <Download className="w-4 h-4" />
               <span>Export PNG</span>
@@ -628,32 +628,32 @@ export default function DrawMapStudio() {
           {/* ============================================================ */}
           {/* 1. LEFT TOOLBOX & APPLIANCE STENCILS */}
           {/* ============================================================ */}
-          <aside className="w-64 bg-[#252526] border-r border-[#3c3c3c] flex flex-col z-20 select-none overflow-y-auto text-slate-200">
+          <aside className="w-64 bg-white/85 backdrop-blur-xl border-r border-slate-200/80 flex flex-col z-20 select-none overflow-y-auto text-slate-800">
             {/* Search Box */}
-            <div className="p-2.5 border-b border-[#3c3c3c]">
+            <div className="p-2.5 border-b border-slate-200/80">
               <input
                 type="text"
                 placeholder="Type / to search"
-                className="w-full px-3 py-1.5 rounded bg-[#1e1e1e] border border-[#3c3c3c] text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-[#0A9CFF]"
+                className="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#0A9CFF] shadow-inner"
               />
             </div>
 
             {/* Scratchpad */}
-            <div className="p-3 border-b border-[#3c3c3c]">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-300 mb-2">
-                <span>? Scratchpad</span>
-                <span className="text-slate-500 text-[11px]">? + ? ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â</span>
+            <div className="p-3 border-b border-slate-200/80">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
+                <span>Scratchpad</span>
+                <span className="text-slate-400 text-[11px]">+</span>
               </div>
-              <div className="border border-dashed border-slate-600 rounded-md py-3 text-center text-[11px] text-slate-400">
+              <div className="border border-dashed border-slate-300 rounded-md py-3 text-center text-[11px] text-slate-500 bg-slate-50/70">
                 Drag elements here
               </div>
             </div>
 
             {/* In This Diagram */}
-            <div className="p-3 border-b border-[#3c3c3c]">
-              <div className="flex items-center justify-between text-xs font-semibold text-slate-300 mb-2">
-                <span>? In This Diagram</span>
-                <span className="text-slate-500 text-[11px]">ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â</span>
+            <div className="p-3 border-b border-slate-200/80">
+              <div className="flex items-center justify-between text-xs font-semibold text-slate-700 mb-2">
+                <span>Quick Primitives</span>
+                <span className="text-slate-400 text-[11px]">+</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
@@ -672,7 +672,7 @@ export default function DrawMapStudio() {
                         ip: '10.0.0.1',
                         subnet: '/24',
                         borderColor: '#0A9CFF',
-                        fillColor: '#1e1e1e',
+                        fillColor: '#FFFFFF',
                         color: '#0A9CFF',
                         strokeColor: '#0A9CFF',
                         strokeWidth: 2,
@@ -680,7 +680,7 @@ export default function DrawMapStudio() {
                       } as CanvasItem,
                     ])
                   }
-                  className="w-8 h-8 border border-slate-400 hover:border-[#00F0FF] rounded-sm flex items-center justify-center"
+                  className="w-8 h-8 border border-slate-400 hover:border-[#0284C7] bg-white rounded-sm flex items-center justify-center shadow-sm"
                   title="Rectangle"
                 />
                 <button
@@ -698,16 +698,16 @@ export default function DrawMapStudio() {
                         label: 'Node',
                         ip: '10.0.0.2',
                         subnet: '/24',
-                        borderColor: '#00F0FF',
-                        fillColor: '#1e1e1e',
-                        color: '#00F0FF',
-                        strokeColor: '#00F0FF',
+                        borderColor: '#0284C7',
+                        fillColor: '#FFFFFF',
+                        color: '#0284C7',
+                        strokeColor: '#0284C7',
                         strokeWidth: 2,
                         zone: 'WAN',
                       } as CanvasItem,
                     ])
                   }
-                  className="w-8 h-8 border border-slate-400 hover:border-[#00F0FF] rounded-full flex items-center justify-center"
+                  className="w-8 h-8 border border-slate-400 hover:border-[#0284C7] bg-white rounded-full flex items-center justify-center shadow-sm"
                   title="Circle"
                 />
                 <button
@@ -716,17 +716,17 @@ export default function DrawMapStudio() {
                     setActiveTool('connect');
                     setConnectingStart(null);
                   }}
-                  className="w-8 h-8 border border-transparent hover:border-[#00F0FF] rounded flex items-center justify-center text-slate-300 text-xs"
+                  className="w-8 h-8 border border-slate-200 hover:border-[#0284C7] bg-white rounded flex items-center justify-center text-slate-700 text-xs shadow-sm"
                   title="Connector"
                 >
-                  ?
+                  <Link2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
 
             {/* General Shapes (Expanded - Full diagrams.net General Grid) */}
-            <div className="p-3 border-b border-[#3c3c3c]">
-              <div className="text-xs font-semibold text-slate-200 mb-2.5">▾ General</div>
+            <div className="p-3 border-b border-slate-200/80">
+              <div className="text-xs font-semibold text-slate-800 mb-2.5">▾ General</div>
               <div className="grid grid-cols-5 gap-1.5">
                 {[
                   { label: 'Rectangle', shapeType: 'rectangle' as const, svg: <rect x="4" y="8" width="24" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" /> },
@@ -773,17 +773,17 @@ export default function DrawMapStudio() {
                           label: shape.label,
                           ip: '10.0.0.10',
                           subnet: '/24',
-                          borderColor: '#00F0FF',
-                          fillColor: '#1e1e1e',
-                          color: '#00F0FF',
-                          strokeColor: '#00F0FF',
+                          borderColor: '#0284C7',
+                          fillColor: '#FFFFFF',
+                          color: '#0284C7',
+                          strokeColor: '#0284C7',
                           strokeWidth: 2,
                           zone: 'LAN',
                         } as CanvasItem,
                       ]);
                       setSelectedItemId(newId);
                     }}
-                    className="h-9 rounded bg-[#1e1e1e] border border-[#3c3c3c] hover:border-[#00F0FF] text-slate-200 flex items-center justify-center transition-colors p-1"
+                    className="h-9 rounded-lg bg-white border border-slate-200 hover:border-[#0A9CFF] text-slate-700 flex items-center justify-center transition-colors p-1 shadow-sm"
                     title={shape.label}
                   >
                     <svg viewBox="0 0 32 32" className="w-6 h-6">
@@ -798,9 +798,9 @@ export default function DrawMapStudio() {
             {['Misc', 'Advanced', 'Basic', 'Arrows', 'Flowchart', 'Entity Relation', 'UML'].map((cat) => (
               <div
                 key={cat}
-                className="px-3 py-2 border-b border-[#3c3c3c] text-xs text-slate-300 hover:bg-[#2d2d30] cursor-pointer flex items-center gap-2"
+                className="px-3 py-2 border-b border-slate-200/80 text-xs text-slate-600 hover:bg-sky-50/70 cursor-pointer flex items-center gap-2"
               >
-                <span className="text-[10px] text-slate-500">?</span>
+                <span className="text-[10px] text-slate-400">▸</span>
                 <span>{cat}</span>
               </div>
             ))}
@@ -810,7 +810,7 @@ export default function DrawMapStudio() {
               <button
                 type="button"
                 onClick={() => setActiveTool('select')}
-                className="w-full py-2 rounded bg-[#007acc] hover:bg-[#0062a3] text-white text-xs font-semibold transition-colors"
+                className="w-full py-2 rounded-lg bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white text-xs font-semibold transition-all shadow-sm"
               >
                 + More Shapes
               </button>
@@ -824,12 +824,12 @@ export default function DrawMapStudio() {
             ref={containerRef}
             onMouseMove={handleContainerMouseMove}
             onMouseUp={handleContainerMouseUp}
-            className={`flex-1 relative overflow-hidden bg-[#070A12] ${
+            className={`flex-1 relative overflow-hidden bg-[#F7FAFF] ${
               activeTool === 'pen' || activeTool === 'eraser' ? 'cursor-crosshair' : 'cursor-default'
             }`}
             style={{
               backgroundImage: showGrid
-                ? 'radial-gradient(circle, rgba(10, 156, 255, 0.16) 1.2px, transparent 1.2px), linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px)'
+                ? 'radial-gradient(circle, rgba(2, 132, 199, 0.16) 1.2px, transparent 1.2px), linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px)'
                 : 'none',
               backgroundSize: '24px 24px, 24px 24px, 24px 24px',
             }}
@@ -903,11 +903,11 @@ export default function DrawMapStudio() {
                     <text
                       x={(srcPos.x + tgtPos.x) / 2}
                       y={(srcPos.y + tgtPos.y) / 2 - 6}
-                      fill="#94A3B8"
+                      fill="#475569"
                       fontSize="9"
                       fontFamily="monospace"
                       textAnchor="middle"
-                      className="bg-black/80 px-1"
+                      className="px-1"
                     >
                       {conn.protocol}
                     </text>
@@ -936,13 +936,13 @@ export default function DrawMapStudio() {
                     className={`absolute pointer-events-auto select-none group ${
                       isShape
                         ? 'flex items-center justify-center'
-                        : 'rounded-xl p-3 border-2 backdrop-blur-md transition-shadow shadow-2xl'
+                        : 'rounded-xl p-3 border-2 backdrop-blur-md transition-shadow shadow-lg'
                     } ${
                       isSelected
-                        ? 'ring-2 ring-white ring-offset-2 ring-offset-[#070A12] shadow-[0_0_30px_rgba(0,240,255,0.4)]'
+                        ? 'ring-2 ring-[#0A9CFF] ring-offset-2 ring-offset-[#F7FAFF] shadow-[0_10px_28px_rgba(10,156,255,0.28)]'
                         : isShape
                         ? ''
-                        : 'hover:border-white/50'
+                        : 'hover:shadow-xl'
                     }`}
                   >
                     {isShape && (
@@ -972,10 +972,10 @@ export default function DrawMapStudio() {
                             left: `${anchor.xRatio * 100}%`,
                             transform: 'translate(-50%, -50%)',
                           }}
-                          className={`absolute w-2 h-2 rounded-full border border-black/80 transition-all z-40 ${
+                          className={`absolute w-2 h-2 rounded-full border border-white transition-all z-40 ${
                             isConnectingThis
                               ? 'bg-amber-400 scale-150 animate-ping shadow-[0_0_8px_rgba(251,191,36,1)]'
-                              : 'bg-[#10B981] opacity-0 group-hover:opacity-90 hover:!opacity-100 hover:scale-150 hover:bg-[#00F0FF] shadow-[0_0_6px_rgba(16,185,129,0.9)]'
+                              : 'bg-[#10B981] opacity-0 group-hover:opacity-90 hover:!opacity-100 hover:scale-150 hover:bg-[#0A9CFF] shadow-[0_0_6px_rgba(16,185,129,0.7)]'
                           }`}
                           title={`Anchor Point: ${anchor.id.toUpperCase()}`}
                         />
@@ -983,24 +983,24 @@ export default function DrawMapStudio() {
                     })}
 
                     {/* Appliance Header */}
-                    <div className="flex items-center gap-2 mb-1">
-                      <div className="p-1.5 rounded-lg bg-black/40 border border-white/10">
+                    <div className="flex items-center gap-2 mb-1 relative z-10">
+                      <div className="p-1.5 rounded-lg bg-white/80 border border-slate-200/80 shadow-sm">
                         {getDeviceIcon(item.deviceType)}
                       </div>
                       <div className="overflow-hidden">
-                        <strong className="block text-xs font-bold text-white truncate">
+                        <strong className="block text-xs font-bold text-slate-900 truncate">
                           {item.label}
                         </strong>
-                        <span className="block text-[9px] font-mono text-slate-300 truncate">
+                        <span className="block text-[9px] font-mono text-slate-600 truncate">
                           {item.subLabel}
                         </span>
                       </div>
                     </div>
 
                     {/* IP & Port Footnote */}
-                    <div className="flex items-center justify-between pt-2 border-t border-white/10 text-[8px] font-mono text-slate-400">
+                    <div className="flex items-center justify-between pt-2 border-t border-slate-200/80 text-[8px] font-mono text-slate-500 relative z-10">
                       <span>IP: {item.ip}</span>
-                      <span className="text-[#00F0FF] font-bold">{item.zone}</span>
+                      <span className="text-[#0284C7] font-bold">{item.zone}</span>
                     </div>
                   </div>
                 );
@@ -1009,8 +1009,8 @@ export default function DrawMapStudio() {
 
             {/* Connecting Wire Active Status Pill */}
             {connectingStart && (
-              <div className="absolute top-4 left-6 z-30 flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-500/20 border border-amber-500/50 text-amber-300 text-xs font-mono backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+              <div className="absolute top-4 left-6 z-30 flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-xs font-mono backdrop-blur-md shadow-sm">
+                <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
                 <span>SELECT TARGET ANCHOR POINT ON DESTINATION APPLIANCE...</span>
               </div>
             )}
@@ -1019,8 +1019,8 @@ export default function DrawMapStudio() {
           {/* ============================================================ */}
           {/* 3. RIGHT PROPERTY INSPECTOR */}
           {/* ============================================================ */}
-          <aside className="w-72 bg-[#05070B] border-l border-white/10 p-5 flex flex-col z-20 select-none overflow-y-auto">
-            <div className="flex items-center gap-2 text-xs font-mono tracking-widest uppercase text-[#00F0FF] mb-4">
+          <aside className="w-72 bg-white/85 backdrop-blur-xl border-l border-slate-200/80 p-5 flex flex-col z-20 select-none overflow-y-auto">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold tracking-widest uppercase text-[#0284C7] mb-4">
               <Sliders className="w-4 h-4" /> Node Inspector
             </div>
 
@@ -1028,7 +1028,7 @@ export default function DrawMapStudio() {
               <div className="space-y-4 text-xs">
                 {/* Node Title */}
                 <div>
-                  <label className="text-slate-400 block text-[10px] font-mono uppercase mb-1">
+                  <label className="text-slate-500 block text-[10px] font-mono uppercase mb-1">
                     Device Label
                   </label>
                   <input
@@ -1038,13 +1038,13 @@ export default function DrawMapStudio() {
                       const val = e.target.value;
                       setItems(items.map((i) => (i.id === selectedItem.id ? { ...i, label: val } : i)));
                     }}
-                    className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#00F0FF]"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs focus:outline-none focus:border-[#0A9CFF]"
                   />
                 </div>
 
                 {/* Subtitle / Function */}
                 <div>
-                  <label className="text-slate-400 block text-[10px] font-mono uppercase mb-1">
+                  <label className="text-slate-500 block text-[10px] font-mono uppercase mb-1">
                     Function Description
                   </label>
                   <input
@@ -1054,13 +1054,13 @@ export default function DrawMapStudio() {
                       const val = e.target.value;
                       setItems(items.map((i) => (i.id === selectedItem.id ? { ...i, subLabel: val } : i)));
                     }}
-                    className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#00F0FF]"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs focus:outline-none focus:border-[#0A9CFF]"
                   />
                 </div>
 
                 {/* IP Address */}
                 <div>
-                  <label className="text-slate-400 block text-[10px] font-mono uppercase mb-1">
+                  <label className="text-slate-500 block text-[10px] font-mono uppercase mb-1">
                     IP Address
                   </label>
                   <input
@@ -1070,13 +1070,13 @@ export default function DrawMapStudio() {
                       const val = e.target.value;
                       setItems(items.map((i) => (i.id === selectedItem.id ? { ...i, ip: val } : i)));
                     }}
-                    className="w-full px-3 py-2 rounded-lg bg-white/5 border border-white/10 text-white text-xs font-mono focus:outline-none focus:border-[#00F0FF]"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs font-mono focus:outline-none focus:border-[#0A9CFF]"
                   />
                 </div>
 
                 {/* Security Zone */}
                 <div>
-                  <label className="text-slate-400 block text-[10px] font-mono uppercase mb-1">
+                  <label className="text-slate-500 block text-[10px] font-mono uppercase mb-1">
                     IEC 62443 Security Zone
                   </label>
                   <select
@@ -1085,7 +1085,7 @@ export default function DrawMapStudio() {
                       const val = e.target.value as CanvasItem['zone'];
                       setItems(items.map((i) => (i.id === selectedItem.id ? { ...i, zone: val } : i)));
                     }}
-                    className="w-full px-3 py-2 rounded-lg bg-[#090D16] border border-white/10 text-white text-xs focus:outline-none focus:border-[#00F0FF]"
+                    className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900 text-xs focus:outline-none focus:border-[#0A9CFF]"
                   >
                     <option value="LAN">LAN (Enterprise / Client Zone)</option>
                     <option value="WAN">WAN (Public / SD-WAN Links)</option>
@@ -1096,11 +1096,11 @@ export default function DrawMapStudio() {
 
                 {/* Accent Color Glow */}
                 <div>
-                  <label className="text-slate-400 block text-[10px] font-mono uppercase mb-1.5">
+                  <label className="text-slate-500 block text-[10px] font-mono uppercase mb-1.5">
                     Accent Border Glow
                   </label>
                   <div className="flex items-center gap-2">
-                    {['#E11D48', '#0A9CFF', '#8B5CF6', '#00F0FF', '#10B981', '#64748B'].map((color) => (
+                    {['#E11D48', '#0A9CFF', '#7C3AED', '#0284C7', '#059669', '#64748B'].map((color) => (
                       <button
                         key={color}
                         type="button"
@@ -1110,15 +1110,15 @@ export default function DrawMapStudio() {
                         style={{ backgroundColor: color }}
                         className={`w-5 h-5 rounded-full border ${
                           selectedItem.strokeColor === color
-                            ? 'scale-125 border-white shadow-[0_0_8px_rgba(255,255,255,0.8)]'
-                            : 'border-black/50 opacity-70 hover:opacity-100'
+                            ? 'scale-125 border-slate-900 shadow-md'
+                            : 'border-white/70 opacity-75 hover:opacity-100'
                         }`}
                       />
                     ))}
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-white/10">
+                <div className="pt-3 border-t border-slate-200/80">
                   <button
                     type="button"
                     onClick={() => {
@@ -1132,14 +1132,14 @@ export default function DrawMapStudio() {
                       );
                       setSelectedItemId(null);
                     }}
-                    className="w-full py-2.5 rounded-lg bg-red-950/40 hover:bg-red-900/60 border border-red-500/30 text-red-300 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
+                    className="w-full py-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-semibold text-xs flex items-center justify-center gap-2 transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" /> Delete Appliance &amp; Cables
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="p-4 rounded-xl bg-white/5 border border-white/5 text-center text-xs text-slate-400">
+              <div className="p-4 rounded-xl glossy-inset text-center text-xs text-slate-600">
                 Click any appliance to inspect its IP, zone, and port configurations.
               </div>
             )}
@@ -1150,19 +1150,19 @@ export default function DrawMapStudio() {
         {/* VALIDATION AUDIT MODAL (The Requested "Check Option") */}
         {/* ============================================================ */}
         {showValidation && validationReport && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in duration-200">
-            <div className="max-w-2xl w-full rounded-2xl bg-[#090D16] border border-white/15 p-6 shadow-2xl">
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
+          <div className="fixed inset-0 z-50 bg-slate-900/35 backdrop-blur-md flex items-center justify-center p-6 animate-in fade-in duration-200">
+            <div className="max-w-2xl w-full rounded-2xl glossy-surface p-6 shadow-2xl">
+              <div className="flex items-center justify-between pb-4 border-b border-slate-200/80 mb-5">
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-5 h-5 text-[#10B981]" />
-                  <h2 className="text-lg font-bold text-white">Topology Architecture &amp; Security Audit</h2>
+                  <CheckCircle2 className="w-5 h-5 text-[#059669]" />
+                  <h2 className="text-lg font-bold text-slate-900">Topology Architecture &amp; Security Audit</h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowValidation(false)}
-                  className="px-3 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-mono text-slate-300"
+                  className="px-3 py-1 rounded glossy-pill text-xs font-mono text-slate-700"
                 >
-                  ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã¢â‚¬Â¦ÃƒÂ¢Ã¢â€šÂ¬Ã…â€œÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€šÃ‚Â¢ Close
+                  ✕ Close
                 </button>
               </div>
 
@@ -1172,32 +1172,32 @@ export default function DrawMapStudio() {
                     key={idx}
                     className={`p-3.5 rounded-xl border flex items-start gap-3 ${
                       issue.type === 'error'
-                        ? 'bg-red-950/30 border-red-500/40 text-red-200'
+                        ? 'bg-rose-50 border-rose-200 text-rose-900'
                         : issue.type === 'warning'
-                        ? 'bg-amber-950/30 border-amber-500/40 text-amber-200'
-                        : 'bg-emerald-950/30 border-emerald-500/40 text-emerald-200'
+                        ? 'bg-amber-50 border-amber-200 text-amber-900'
+                        : 'bg-emerald-50 border-emerald-200 text-emerald-900'
                     }`}
                   >
                     {issue.type === 'error' ? (
-                      <AlertTriangle className="w-4 h-4 text-[#EF4444] shrink-0 mt-0.5" />
+                      <AlertTriangle className="w-4 h-4 text-[#E11D48] shrink-0 mt-0.5" />
                     ) : issue.type === 'warning' ? (
-                      <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                     ) : (
-                      <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                     )}
                     <div>
-                      <strong className="block text-xs font-bold text-white mb-0.5">{issue.title}</strong>
+                      <strong className="block text-xs font-bold text-slate-900 mb-0.5">{issue.title}</strong>
                       <p className="text-[11px] opacity-90 leading-relaxed">{issue.message}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-200/80">
                 <button
                   type="button"
                   onClick={() => setShowValidation(false)}
-                  className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-semibold"
+                  className="px-5 py-2.5 rounded-lg glossy-pill text-slate-800 text-xs font-semibold"
                 >
                   Return to Studio
                 </button>
@@ -1207,7 +1207,7 @@ export default function DrawMapStudio() {
                     setShowValidation(false);
                     exportCanvasPNG();
                   }}
-                  className="px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#0A9CFF] to-[#8B5CF6] text-white text-xs font-bold uppercase tracking-wider"
+                  className="px-5 py-2.5 rounded-lg bg-gradient-to-r from-[#0A9CFF] to-[#7C3AED] text-white text-xs font-bold uppercase tracking-wider glossy-btn-primary"
                 >
                   Export Validated Diagram PNG
                 </button>

@@ -47,11 +47,11 @@ function getAccentHex(accent: ProductItem['accent']) {
     case 'red':
       return '#E11D48';
     case 'purple':
-      return '#8B5CF6';
+      return '#7C3AED';
     case 'green':
-      return '#10B981';
+      return '#059669';
     default:
-      return '#0A9CFF';
+      return '#0284C7';
   }
 }
 
@@ -61,43 +61,43 @@ export default function ProductsContent() {
     selectedFamily === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.family === selectedFamily);
 
   return (
-    <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-12 pb-24">
+    <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-12 pb-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] bg-[#0A9CFF]/10 border border-[#0A9CFF]/30 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             <Layers className="w-3.5 h-3.5" />
             <span>AnexGATE Product Portfolio · Flip Cards</span>
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-4">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">
             Every Layer, <span className="text-gradient-tricolor">Working As One.</span>
           </h1>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
             Explore indigenous Unified Security Gateways (USG), ACE SD-WAN routers, VPN Concentrators, cloud
             management utilities, captive portal AAA, and OT isolation architectures.
           </p>
         </div>
 
         {/* Portfolio Reference Infographic Bar */}
-        <div className="mb-8 p-4 sm:p-5 rounded-2xl bg-[#070B14] border border-white/10">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-3">
+        <div className="mb-8 p-4 sm:p-5 rounded-2xl glossy-surface">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-3">
             Full Stack Architecture Flow · Edge → Core → Cloud
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-[#0B1324] border-l-2 border-l-[#38BDF8]">
-              <strong className="text-white block">1. Branch &amp; Access Edge</strong>
-              <span className="text-slate-300 text-[11px]">ACE SD-WAN + AnexSPOT Guest AAA</span>
+            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#0284C7]">
+              <strong className="text-slate-900 block">1. Branch &amp; Access Edge</strong>
+              <span className="text-slate-600 text-[11px]">ACE SD-WAN + AnexSPOT Guest AAA</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0B1324] border-l-2 border-l-[#E11D48]">
-              <strong className="text-white block">2. Perimeter &amp; OT Shield</strong>
-              <span className="text-slate-300 text-[11px]">Unified Security Gateway (AG25–AG5000+)</span>
+            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#E11D48]">
+              <strong className="text-slate-900 block">2. Perimeter &amp; OT Shield</strong>
+              <span className="text-slate-600 text-[11px]">Unified Security Gateway (AG25–AG5000+)</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0B1324] border-l-2 border-l-[#8B5CF6]">
-              <strong className="text-white block">3. Encrypted Mesh Hub</strong>
-              <span className="text-slate-300 text-[11px]">VPN Concentrators (VPN 10–500)</span>
+            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#7C3AED]">
+              <strong className="text-slate-900 block">3. Encrypted Mesh Hub</strong>
+              <span className="text-slate-600 text-[11px]">VPN Concentrators (VPN 10–500)</span>
             </div>
-            <div className="p-3 rounded-xl bg-[#0B1324] border-l-2 border-l-[#10B981]">
-              <strong className="text-white block">4. Central Orchestration</strong>
-              <span className="text-slate-300 text-[11px]">AnexConnect NMS · AnexHub · AnexShield</span>
+            <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#059669]">
+              <strong className="text-slate-900 block">4. Central Orchestration</strong>
+              <span className="text-slate-600 text-[11px]">AnexConnect NMS · AnexHub · AnexShield</span>
             </div>
           </div>
         </div>
@@ -111,10 +111,10 @@ export default function ProductsContent() {
                 key={family}
                 type="button"
                 onClick={() => setSelectedFamily(family)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+                className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${
                   active
-                    ? 'bg-[#0A9CFF] text-[#05070B] border-[#38BDF8]'
-                    : 'bg-white/[0.04] text-slate-300 border-white/10 hover:text-white'
+                    ? 'bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] text-white border-[#0A9CFF] glossy-btn-primary'
+                    : 'glossy-pill text-slate-700 hover:text-slate-900'
                 }`}
               >
                 {family}
@@ -136,16 +136,16 @@ export default function ProductsContent() {
                   <>
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-4">
-                        <div className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center" style={{ color: accentHex }}>
+                        <div className="w-10 h-10 rounded-xl glossy-inset flex items-center justify-center" style={{ color: accentHex }}>
                           {getProductIcon(prod.slug)}
                         </div>
-                        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full border border-white/10 text-slate-300">
+                        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full glossy-pill text-slate-600 font-semibold">
                           {prod.family}
                         </span>
                       </div>
 
-                      <h2 className="text-lg font-bold text-white mb-2">{prod.name}</h2>
-                      <p className="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-3">
+                      <h2 className="text-lg font-bold text-slate-900 mb-2">{prod.name}</h2>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
                         {prod.tagline}
                       </p>
                     </div>
@@ -155,13 +155,13 @@ export default function ProductsContent() {
                         {prod.models.slice(0, 3).map((m) => (
                           <span
                             key={m}
-                            className="text-[10px] font-mono text-slate-300 bg-[#070B14] border border-white/10 px-2 py-0.5 rounded"
+                            className="text-[10px] font-mono text-slate-700 bg-sky-50 border border-sky-200/70 px-2 py-0.5 rounded"
                           >
                             {m}
                           </span>
                         ))}
                       </div>
-                      <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#38BDF8]">
+                      <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono font-semibold text-[#0284C7]">
                         <span>Flip for specs &amp; architecture</span>
                         <RotateCw className="w-3.5 h-3.5" />
                       </div>
@@ -171,14 +171,14 @@ export default function ProductsContent() {
                 back={
                   <>
                     <div className="space-y-3">
-                      <div className="flex items-center justify-between pb-2 border-b border-white/10">
-                        <span className="text-sm font-bold text-white truncate">{prod.shortName}</span>
-                        <span className="text-[10px] font-mono" style={{ color: accentHex }}>CAPABILITIES</span>
+                      <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
+                        <span className="text-sm font-bold text-slate-900 truncate">{prod.shortName}</span>
+                        <span className="text-[10px] font-mono font-bold" style={{ color: accentHex }}>CAPABILITIES</span>
                       </div>
                       <ul className="space-y-2">
                         {prod.capabilities.slice(0, 4).map((cap) => (
-                          <li key={cap} className="flex items-start gap-2 text-xs text-slate-200 leading-snug">
-                            <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
+                          <li key={cap} className="flex items-start gap-2 text-xs text-slate-700 leading-snug">
+                            <CheckCircle2 className="w-3.5 h-3.5 text-[#059669] shrink-0 mt-0.5" />
                             <span className="line-clamp-2">{cap}</span>
                           </li>
                         ))}
@@ -186,7 +186,7 @@ export default function ProductsContent() {
                     </div>
                     <Link
                       href={`/products/${prod.slug}`}
-                      className="w-full py-2.5 px-4 rounded-xl bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                      className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all glossy-btn-primary"
                     >
                       <span>Explore Product Details</span>
                       <ArrowRight className="w-4 h-4" />

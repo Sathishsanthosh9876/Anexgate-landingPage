@@ -36,16 +36,16 @@ export default function WorkWithUsContent() {
   };
 
   return (
-    <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-10 pb-16">
+    <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-10 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] bg-[#0A9CFF]/10 border border-[#0A9CFF]/30 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             Collaborate With Us
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-4">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">
             Collaborate With Our <span className="text-gradient-tricolor">Architecture &amp; Engineering Team</span>
           </h1>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
             Partner directly with our Bengaluru and Delhi teams across AnexGATE, SSSPL, AnexSECURE, AnexTECH, and
             AnexVM for appliance sizing, multi-WAN deployments, official datasheets, or strategic channel initiatives.
           </p>
@@ -54,26 +54,26 @@ export default function WorkWithUsContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Interactive Collaboration Brief Composer */}
           <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl cyber-card">
-            <h2 className="text-xl font-bold text-white mb-2">Start Your Conversation</h2>
-            <p className="text-xs text-slate-400 mb-6">
+            <h2 className="text-xl font-bold text-slate-900 mb-2">Start Your Conversation</h2>
+            <p className="text-xs text-slate-500 mb-6">
               Outline your environment below to compose a structured brief for our pre-sales architects.
             </p>
 
             {submitted ? (
-              <div className="p-6 rounded-xl bg-[#070B14] border border-[#10B981]/50 space-y-4">
-                <div className="flex items-center gap-2.5 text-[#10B981] font-bold text-base">
+              <div className="p-6 rounded-xl bg-emerald-50/80 border border-emerald-300 space-y-4">
+                <div className="flex items-center gap-2.5 text-[#059669] font-bold text-base">
                   <CheckCircle2 className="w-5 h-5" />
                   <span>Collaboration Brief Ready</span>
                 </div>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                   Since this static portal operates without external form relay trackers, send your prepared brief
-                  directly to <strong className="text-white">{COMPANY_INFO.salesEmail}</strong> or copy it below.
+                  directly to <strong className="text-slate-900">{COMPANY_INFO.salesEmail}</strong> or copy it below.
                 </p>
 
                 <div className="flex flex-wrap gap-3 pt-2">
                   <a
                     href={mailtoHref}
-                    className="px-5 py-2.5 rounded-xl bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] font-bold text-xs inline-flex items-center gap-2 transition-colors"
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white font-bold text-xs inline-flex items-center gap-2 transition-all glossy-btn-primary"
                   >
                     <Mail className="w-4 h-4" />
                     <span>Send via Email ({COMPANY_INFO.salesEmail})</span>
@@ -81,7 +81,7 @@ export default function WorkWithUsContent() {
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white inline-flex items-center gap-2"
+                    className="px-4 py-2.5 rounded-xl glossy-pill text-xs font-semibold text-slate-800 inline-flex items-center gap-2 hover:border-[#0A9CFF]/50"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>{copied ? 'Copied Brief!' : 'Copy Brief Text'}</span>
@@ -89,7 +89,7 @@ export default function WorkWithUsContent() {
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
-                    className="px-4 py-2.5 rounded-xl bg-transparent border border-white/10 text-xs text-slate-300 hover:text-white"
+                    className="px-4 py-2.5 rounded-xl bg-white/60 border border-slate-200 text-xs text-slate-600 hover:text-slate-900"
                   >
                     Revise Details
                   </button>
@@ -99,7 +99,7 @@ export default function WorkWithUsContent() {
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="enquiry-name" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    <label htmlFor="enquiry-name" className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -109,11 +109,11 @@ export default function WorkWithUsContent() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your full name"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-[#070B14] border border-white/15 text-white placeholder:text-slate-500"
+                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 placeholder:text-slate-400 shadow-inner focus:border-[#0A9CFF]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="enquiry-email" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    <label htmlFor="enquiry-email" className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Work Email *
                     </label>
                     <input
@@ -123,14 +123,14 @@ export default function WorkWithUsContent() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@organization.com"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-[#070B14] border border-white/15 text-white placeholder:text-slate-500"
+                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 placeholder:text-slate-400 shadow-inner focus:border-[#0A9CFF]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="enquiry-org" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    <label htmlFor="enquiry-org" className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Organization *
                     </label>
                     <input
@@ -140,11 +140,11 @@ export default function WorkWithUsContent() {
                       value={organization}
                       onChange={(e) => setOrganization(e.target.value)}
                       placeholder="Organization or Institution"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-[#070B14] border border-white/15 text-white placeholder:text-slate-500"
+                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 placeholder:text-slate-400 shadow-inner focus:border-[#0A9CFF]"
                     />
                   </div>
                   <div>
-                    <label htmlFor="enquiry-phone" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                    <label htmlFor="enquiry-phone" className="block text-xs font-semibold text-slate-700 mb-1.5">
                       Phone Number
                     </label>
                     <input
@@ -153,20 +153,20 @@ export default function WorkWithUsContent() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 9XXXX XXXXX"
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-[#070B14] border border-white/15 text-white placeholder:text-slate-500"
+                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 placeholder:text-slate-400 shadow-inner focus:border-[#0A9CFF]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="enquiry-interest" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="enquiry-interest" className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Collaboration Focus
                   </label>
                   <select
                     id="enquiry-interest"
                     value={interest}
                     onChange={(e) => setInterest(e.target.value)}
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-[#070B14] border border-white/15 text-white"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 shadow-inner focus:border-[#0A9CFF]"
                   >
                     <option>Unified Security Gateway (USG / AG Series)</option>
                     <option>ACE SD-WAN Routers &amp; Multi-WAN Failover</option>
@@ -178,7 +178,7 @@ export default function WorkWithUsContent() {
                 </div>
 
                 <div>
-                  <label htmlFor="enquiry-message" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="enquiry-message" className="block text-xs font-semibold text-slate-700 mb-1.5">
                     Architecture Goals or Questions *
                   </label>
                   <textarea
@@ -188,13 +188,13 @@ export default function WorkWithUsContent() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Share branch scale, WAN circuits, user concurrency, or official specs requested..."
-                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-[#070B14] border border-white/15 text-white placeholder:text-slate-500"
+                    className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-slate-300/80 text-slate-900 placeholder:text-slate-400 shadow-inner focus:border-[#0A9CFF]"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all"
+                  className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
                 >
                   <Send className="w-4 h-4" />
                   <span>Send Your Enquiry</span>
@@ -206,29 +206,29 @@ export default function WorkWithUsContent() {
           {/* Direct Office & Escalation Cards */}
           <div className="lg:col-span-5 space-y-5">
             <div className="p-6 rounded-2xl cyber-card space-y-4">
-              <h3 className="text-lg font-bold text-white">Direct Sales &amp; Technical Support</h3>
-              <div className="space-y-4 text-xs sm:text-sm text-slate-300">
+              <h3 className="text-lg font-bold text-slate-900">Direct Sales &amp; Technical Support</h3>
+              <div className="space-y-4 text-xs sm:text-sm text-slate-600">
                 <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-[#0A9CFF] shrink-0 mt-1" />
+                  <Phone className="w-4 h-4 text-[#0284C7] shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-white">Phone Desks</p>
-                    <a href="tel:+919066764493" className="block hover:text-[#38BDF8]">
+                    <p className="font-semibold text-slate-900">Phone Desks</p>
+                    <a href="tel:+919066764493" className="block hover:text-[#0284C7]">
                       Sales: {COMPANY_INFO.salesPhone}
                     </a>
-                    <a href="tel:+919986464197" className="block hover:text-[#38BDF8]">
+                    <a href="tel:+919986464197" className="block hover:text-[#0284C7]">
                       Support: {COMPANY_INFO.supportPhone}
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-1" />
+                  <Mail className="w-4 h-4 text-[#7C3AED] shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-white">Official Email Channels</p>
-                    <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="block hover:text-[#38BDF8]">
+                    <p className="font-semibold text-slate-900">Official Email Channels</p>
+                    <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="block hover:text-[#0284C7]">
                       {COMPANY_INFO.salesEmail}
                     </a>
-                    <a href={`mailto:${COMPANY_INFO.infoEmail}`} className="block hover:text-[#38BDF8]">
+                    <a href={`mailto:${COMPANY_INFO.infoEmail}`} className="block hover:text-[#0284C7]">
                       {COMPANY_INFO.infoEmail}
                     </a>
                   </div>
@@ -238,10 +238,10 @@ export default function WorkWithUsContent() {
                   <div key={loc.label} className="flex items-start gap-3">
                     <MapPin className="w-4 h-4 text-[#E11D48] shrink-0 mt-1" />
                     <div>
-                      <p className="font-semibold text-white">
+                      <p className="font-semibold text-slate-900">
                         {loc.label} — {loc.city}
                       </p>
-                      <p className="text-xs text-slate-300 leading-relaxed">{loc.address}</p>
+                      <p className="text-xs text-slate-600 leading-relaxed">{loc.address}</p>
                     </div>
                   </div>
                 ))}
@@ -249,11 +249,11 @@ export default function WorkWithUsContent() {
             </div>
 
             <div className="p-6 rounded-2xl cyber-card cyber-card-green">
-              <h3 className="text-sm font-bold text-white mb-2 flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#10B981]" />
+              <h3 className="text-sm font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#059669]" />
                 <span>{COMPANY_INFO.oemClassification}</span>
               </h3>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-slate-600 leading-relaxed">
                 Designed and assembled in India under {COMPANY_INFO.parentCompany}, uniting AnexGATE network security
                 alongside AnexSECURE, AnexTECH, and AnexVM capabilities.
               </p>

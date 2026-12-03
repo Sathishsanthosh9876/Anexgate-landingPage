@@ -64,18 +64,18 @@ const DOCUMENTATION_ITEMS = [
 
 export default function ResourcesContent() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-10 pb-16">
+    <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-10 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="max-w-3xl mb-10">
-          <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] bg-[#0A9CFF]/10 border border-[#0A9CFF]/30 px-3 py-1 rounded-full">
+          <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Architecture Briefs &amp; Technical Documentation</span>
           </span>
-          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-4">
+          <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">
             Manuals, <span className="text-gradient-tricolor">Datasheets &amp; Utilities</span>
           </h1>
-          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Review verified AnexGATE documentation series (<code className="text-white">{COMPANY_INFO.docsDomain}</code>),
+          <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Review verified AnexGATE documentation series (<code className="text-slate-900 font-semibold">{COMPANY_INFO.docsDomain}</code>),
             request official AG / ACE / VPN hardware specification sheets, or practice architectures inside our Learning Lab.
           </p>
         </div>
@@ -88,23 +88,23 @@ export default function ResourcesContent() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#38BDF8] bg-[#0A9CFF]/10 border border-[#0A9CFF]/30 px-2.5 py-0.5 rounded">
+                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
                     {doc.category}
                   </span>
-                  <span className="text-[10px] font-mono text-[#10B981]">{doc.status}</span>
+                  <span className="text-[10px] font-mono font-semibold text-[#059669]">{doc.status}</span>
                 </div>
 
-                <h2 className="text-base font-bold text-white mb-2 leading-snug">{doc.title}</h2>
-                <p className="text-xs text-slate-300 leading-relaxed">{doc.description}</p>
+                <h2 className="text-base font-bold text-slate-900 mb-2 leading-snug">{doc.title}</h2>
+                <p className="text-xs text-slate-600 leading-relaxed">{doc.description}</p>
               </div>
 
-              <div className="pt-4 border-t border-white/10">
+              <div className="pt-4 border-t border-slate-200/80">
                 {'external' in doc && doc.external ? (
                   <a
                     href={doc.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-between w-full text-xs font-mono font-semibold text-[#38BDF8] hover:text-white"
+                    className="inline-flex items-center justify-between w-full text-xs font-mono font-bold text-[#0284C7] hover:text-slate-900"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       <Terminal className="w-3.5 h-3.5" />
@@ -115,7 +115,7 @@ export default function ResourcesContent() {
                 ) : (
                   <Link
                     href={doc.href}
-                    className="inline-flex items-center justify-between w-full text-xs font-mono font-semibold text-[#38BDF8] hover:text-white"
+                    className="inline-flex items-center justify-between w-full text-xs font-mono font-bold text-[#0284C7] hover:text-slate-900"
                   >
                     <span className="inline-flex items-center gap-1.5">
                       {doc.category.includes('Datasheet') || doc.category.includes('VPN') ? (

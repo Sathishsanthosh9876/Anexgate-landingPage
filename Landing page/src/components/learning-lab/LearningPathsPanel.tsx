@@ -50,22 +50,22 @@ export default function LearningPathsPanel() {
       {/* 12 Knowledge Categories Overview */}
       <div>
         <div className="mb-4">
-          <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#8B5CF6] font-semibold">
+          <span className="text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#7C3AED]">
             12 Curriculum Categories
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
             Structured Networking &amp; Cybersecurity Syllabus
           </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {LAB_CATEGORIES.map((cat) => (
-            <div key={cat.id} className="p-4 rounded-xl bg-[#090D16] border border-white/10">
-              <span className="text-[10px] font-mono text-[#38BDF8]">
+            <div key={cat.id} className="p-4 rounded-xl glossy-surface">
+              <span className="text-[10px] font-mono font-semibold text-[#0284C7]">
                 {String(cat.id).padStart(2, '0')} / CATEGORY
               </span>
-              <h3 className="text-sm font-bold text-white mt-1">{cat.title}</h3>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">{cat.focus}</p>
+              <h3 className="text-sm font-bold text-slate-900 mt-1">{cat.title}</h3>
+              <p className="text-xs text-slate-600 mt-1 leading-relaxed">{cat.focus}</p>
             </div>
           ))}
         </div>
@@ -73,21 +73,21 @@ export default function LearningPathsPanel() {
 
       {/* 6 Structured Learning Paths + Interactive Quiz + Progress */}
       <div className="rounded-2xl cyber-card p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200/80">
           <div>
-            <span className="text-xs font-mono uppercase tracking-wider text-[#10B981] font-semibold flex items-center gap-2">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#059669] font-bold flex items-center gap-2">
               <BookOpen className="w-4 h-4" />
               <span>6 Guided Learning Paths &amp; Knowledge Checks</span>
             </span>
-            <p className="text-xs text-slate-300 mt-1">
-              Progress saved automatically in your browser (<code className="text-white">{completedIds.length} / {LEARNING_PATHS.length}</code> completed).
+            <p className="text-xs text-slate-600 mt-1">
+              Progress saved automatically in your browser (<code className="text-slate-900 font-semibold">{completedIds.length} / {LEARNING_PATHS.length}</code> completed).
             </p>
           </div>
           {completedIds.length > 0 && (
             <button
               type="button"
               onClick={resetProgress}
-              className="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-300 inline-flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-lg glossy-pill text-xs text-slate-700 inline-flex items-center gap-1.5"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Reset Progress</span>
@@ -111,54 +111,54 @@ export default function LearningPathsPanel() {
                   }}
                   className={`w-full text-left p-3.5 rounded-xl border transition-all flex items-center justify-between gap-2 ${
                     active
-                      ? 'bg-[#0E182D] border-[#0A9CFF] text-white'
-                      : 'bg-[#070B14] border-white/10 text-slate-300 hover:text-white'
+                      ? 'bg-sky-50 border-[#0A9CFF] text-slate-900 shadow-sm'
+                      : 'glossy-inset text-slate-700 hover:text-slate-900'
                   }`}
                 >
                   <div>
                     <div className="text-xs font-bold">{lp.pathTitle}</div>
-                    <div className="text-[10px] font-mono text-slate-400 mt-0.5">{lp.level}</div>
+                    <div className="text-[10px] font-mono text-slate-500 mt-0.5">{lp.level}</div>
                   </div>
-                  {done && <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />}
+                  {done && <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />}
                 </button>
               );
             })}
           </div>
 
           {/* Active Module Lesson + Diagram + Quiz */}
-          <div className="lg:col-span-8 p-5 sm:p-6 rounded-xl bg-[#070B14] border border-white/10 space-y-5">
+          <div className="lg:col-span-8 p-5 sm:p-6 rounded-xl glossy-inset space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono uppercase text-[#8B5CF6]">{current.category}</span>
-              <span className="text-[11px] font-mono text-slate-300 bg-white/5 px-2.5 py-0.5 rounded">
+              <span className="text-[11px] font-mono font-semibold uppercase text-[#7C3AED]">{current.category}</span>
+              <span className="text-[11px] font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded">
                 {current.level}
               </span>
             </div>
 
-            <h3 className="text-xl font-bold text-white">{current.pathTitle}</h3>
-            <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">{current.explanation}</p>
+            <h3 className="text-xl font-bold text-slate-900">{current.pathTitle}</h3>
+            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{current.explanation}</p>
 
-            <div className="p-4 rounded-xl bg-[#0B1324] border border-white/10 font-mono text-xs text-[#38BDF8] whitespace-pre-wrap">
+            <div className="p-4 rounded-xl bg-sky-50/80 border border-sky-200/80 font-mono text-xs text-[#0369A1] whitespace-pre-wrap">
               {current.diagramFlow}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                <strong className="text-white block mb-1">Practical Example</strong>
-                <p className="text-slate-300 leading-relaxed">{current.practicalExample}</p>
+              <div className="p-3.5 rounded-xl bg-white/80 border border-slate-200/80">
+                <strong className="text-slate-900 block mb-1">Practical Example</strong>
+                <p className="text-slate-600 leading-relaxed">{current.practicalExample}</p>
               </div>
-              <div className="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
-                <strong className="text-[#10B981] block mb-1">Recommended Exercise</strong>
-                <p className="text-slate-300 leading-relaxed">{current.exerciseHint}</p>
+              <div className="p-3.5 rounded-xl bg-white/80 border border-slate-200/80">
+                <strong className="text-[#059669] block mb-1">Recommended Exercise</strong>
+                <p className="text-slate-600 leading-relaxed">{current.exerciseHint}</p>
               </div>
             </div>
 
             {/* Knowledge-Check Quiz */}
-            <div className="pt-4 border-t border-white/10 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#38BDF8] font-bold">
+            <div className="pt-4 border-t border-slate-200/80 space-y-3">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#0284C7] font-bold">
                 <Award className="w-4 h-4" />
                 <span>Knowledge Check Quiz</span>
               </div>
-              <p className="text-xs sm:text-sm font-semibold text-white">{current.quizQuestion}</p>
+              <p className="text-xs sm:text-sm font-semibold text-slate-900">{current.quizQuestion}</p>
 
               <div className="space-y-2">
                 {current.quizOptions.map((opt, idx) => {
@@ -172,11 +172,11 @@ export default function LearningPathsPanel() {
                       className={`w-full text-left px-4 py-2.5 rounded-lg border text-xs transition-all ${
                         selectedAnswer !== null
                           ? isCorrect
-                            ? 'bg-[#10B981]/20 border-[#10B981] text-white font-semibold'
+                            ? 'bg-emerald-50 border-emerald-500 text-emerald-900 font-semibold'
                             : chosen
-                            ? 'bg-[#E11D48]/20 border-[#E11D48] text-white'
-                            : 'bg-white/[0.02] border-white/10 text-slate-400'
-                          : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 text-slate-200'
+                            ? 'bg-rose-50 border-rose-500 text-rose-900'
+                            : 'bg-white/60 border-slate-200 text-slate-500'
+                          : 'bg-white hover:bg-sky-50 border-slate-200 text-slate-800'
                       }`}
                     >
                       {opt}
@@ -186,7 +186,7 @@ export default function LearningPathsPanel() {
               </div>
 
               {selectedAnswer !== null && (
-                <p className="text-xs text-[#10B981] leading-relaxed">{current.quizExplanation}</p>
+                <p className="text-xs text-[#059669] font-medium leading-relaxed">{current.quizExplanation}</p>
               )}
             </div>
           </div>

@@ -43,7 +43,7 @@ export default function ScrollToTop() {
       onClick={handleScrollTop}
       aria-label="Return to top"
       title="Back to top"
-      className={`fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-[#070B16]/95 backdrop-blur-md border border-white/15 shadow-[0_12px_32px_rgba(0,0,0,0.75),0_0_20px_rgba(10,156,255,0.22)] flex items-center justify-center text-white hover:text-[#38BDF8] transition-all duration-200 ${
+      className={`fixed bottom-5 right-5 z-50 w-12 h-12 rounded-full bg-white/90 backdrop-blur-xl border border-white shadow-[0_12px_30px_rgba(15,23,42,0.14),0_0_20px_rgba(10,156,255,0.18),inset_0_1px_0_rgba(255,255,255,1)] flex items-center justify-center text-slate-800 hover:text-[#0284C7] transition-all duration-200 ${
         visible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-4 pointer-events-none'
       }`}
     >
@@ -57,7 +57,7 @@ export default function ScrollToTop() {
           cy="22"
           r={radius}
           fill="none"
-          stroke="rgba(255,255,255,0.1)"
+          stroke="rgba(15,23,42,0.1)"
           strokeWidth="2"
         />
         <circle
@@ -73,8 +73,8 @@ export default function ScrollToTop() {
         />
         <defs>
           <linearGradient id="topBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="50%" stopColor="#8B5CF6" />
+            <stop offset="0%" stopColor="#0A9CFF" />
+            <stop offset="50%" stopColor="#7C3AED" />
             <stop offset="100%" stopColor="#E11D48" />
           </linearGradient>
         </defs>

@@ -51,10 +51,10 @@ export default function PracticalLabsPanel() {
   return (
     <section id="practical-labs" className="space-y-6 scroll-mt-24">
       <div>
-        <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#10B981] font-semibold">
+        <span className="text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#059669]">
           Hands-On Networking Exercises
         </span>
-        <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+        <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
           Subnetting, VLAN Segmentation &amp; Firewall Rule Workbench
         </h2>
       </div>
@@ -62,13 +62,13 @@ export default function PracticalLabsPanel() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Lab 1: Live IPv4 Subnetting */}
         <div className="p-6 rounded-2xl cyber-card space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#38BDF8] font-bold">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#0284C7] font-bold">
             <Calculator className="w-4 h-4" />
             <span>Exercise 01 · IPv4 &amp; Subnet Mask</span>
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
-            Test any IPv4 CIDR address (like <code className="text-white">10.0.4.5/24</code> or{' '}
-            <code className="text-white">172.16.8.14/28</code>) to see subnet boundaries live.
+          <p className="text-xs text-slate-600 leading-relaxed">
+            Test any IPv4 CIDR address (like <code className="text-slate-900 font-semibold">10.0.4.5/24</code> or{' '}
+            <code className="text-slate-900 font-semibold">172.16.8.14/28</code>) to see subnet boundaries live.
           </p>
 
           <input
@@ -76,31 +76,31 @@ export default function PracticalLabsPanel() {
             aria-label="IPv4 CIDR input"
             value={cidrInput}
             onChange={(e) => setCidrInput(e.target.value)}
-            className="w-full px-3.5 py-2.5 rounded-xl bg-[#070B14] border border-white/15 font-mono text-xs text-white"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 font-mono text-xs text-slate-900 shadow-inner"
             placeholder="192.168.10.25/26"
           />
 
           {subnet ? (
-            <div className="p-3.5 rounded-xl bg-[#070B14] border border-white/10 space-y-1.5 text-xs font-mono">
+            <div className="p-3.5 rounded-xl glossy-inset space-y-1.5 text-xs font-mono">
               <div className="flex justify-between">
-                <span className="text-slate-400">Subnet Mask</span>
-                <strong className="text-white">{subnet.mask}</strong>
+                <span className="text-slate-500">Subnet Mask</span>
+                <strong className="text-slate-900">{subnet.mask}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Network ID</span>
-                <strong className="text-[#38BDF8]">{subnet.network}</strong>
+                <span className="text-slate-500">Network ID</span>
+                <strong className="text-[#0284C7]">{subnet.network}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Usable Range</span>
-                <strong className="text-[#10B981]">{subnet.range}</strong>
+                <span className="text-slate-500">Usable Range</span>
+                <strong className="text-[#059669]">{subnet.range}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Broadcast IP</span>
-                <strong className="text-slate-200">{subnet.broadcast}</strong>
+                <span className="text-slate-500">Broadcast IP</span>
+                <strong className="text-slate-800">{subnet.broadcast}</strong>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400">Usable Hosts</span>
-                <strong className="text-white">{subnet.usableHosts}</strong>
+                <span className="text-slate-500">Usable Hosts</span>
+                <strong className="text-slate-900">{subnet.usableHosts}</strong>
               </div>
             </div>
           ) : (
@@ -110,34 +110,34 @@ export default function PracticalLabsPanel() {
 
         {/* Lab 2: VLANs & Switch Isolation */}
         <div className="p-6 rounded-2xl cyber-card cyber-card-purple space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#8B5CF6] font-bold">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#7C3AED] font-bold">
             <Layers className="w-4 h-4" />
             <span>Exercise 02 · Switch VLAN Lab</span>
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-slate-600 leading-relaxed">
             Assign switch ports to VLANs and see when hosts can communicate directly vs requiring Layer-3 routing.
           </p>
 
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div>
-              <label htmlFor="vlan-port-a" className="block font-mono text-slate-400 mb-1">Port 1 (Staff PC)</label>
+              <label htmlFor="vlan-port-a" className="block font-mono text-slate-600 mb-1">Port 1 (Staff PC)</label>
               <select
                 id="vlan-port-a"
                 value={vlanPortA}
                 onChange={(e) => setVlanPortA(e.target.value as '10' | '20')}
-                className="w-full px-3 py-2 rounded-lg bg-[#070B14] border border-white/15 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900"
               >
                 <option value="10">VLAN 10 (Corp)</option>
                 <option value="20">VLAN 20 (Guest)</option>
               </select>
             </div>
             <div>
-              <label htmlFor="vlan-port-b" className="block font-mono text-slate-400 mb-1">Port 2 (Server)</label>
+              <label htmlFor="vlan-port-b" className="block font-mono text-slate-600 mb-1">Port 2 (Server)</label>
               <select
                 id="vlan-port-b"
                 value={vlanPortB}
                 onChange={(e) => setVlanPortB(e.target.value as '10' | '20')}
-                className="w-full px-3 py-2 rounded-lg bg-[#070B14] border border-white/15 text-white"
+                className="w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900"
               >
                 <option value="10">VLAN 10 (Corp)</option>
                 <option value="20">VLAN 20 (Guest)</option>
@@ -145,12 +145,12 @@ export default function PracticalLabsPanel() {
             </div>
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+          <label className="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
             <input
               type="checkbox"
               checked={hasInterVlanRouter}
               onChange={(e) => setHasInterVlanRouter(e.target.checked)}
-              className="rounded border-white/20"
+              className="rounded border-slate-300"
             />
             <span>Enable Inter-VLAN Layer-3 Gateway Route</span>
           </label>
@@ -158,8 +158,8 @@ export default function PracticalLabsPanel() {
           <div
             className={`p-3.5 rounded-xl border text-xs leading-relaxed ${
               vlanCanTalk
-                ? 'bg-[#10B981]/10 border-[#10B981]/40 text-slate-100'
-                : 'bg-[#E11D48]/10 border-[#E11D48]/40 text-slate-100'
+                ? 'bg-emerald-50 border-emerald-300 text-slate-800'
+                : 'bg-rose-50 border-rose-300 text-slate-800'
             }`}
           >
             <strong className="block font-mono mb-1">
@@ -179,15 +179,15 @@ export default function PracticalLabsPanel() {
             <ShieldAlert className="w-4 h-4" />
             <span>Exercise 03 · Firewall Rule Order</span>
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
+          <p className="text-xs text-slate-600 leading-relaxed">
             Firewalls match top-to-bottom first-hit wins. Swap rule order and test insecure Telnet (Port 23) vs HTTPS (443).
           </p>
 
           <div className="space-y-2 text-[11px] font-mono">
-            <div className="p-2.5 rounded-lg bg-[#070B14] border border-white/10 text-slate-200">
+            <div className="p-2.5 rounded-lg glossy-inset text-slate-800">
               {ruleOrderNormal ? 'Rule 1: DENY TCP Port 23 (Telnet)' : 'Rule 1: ALLOW ANY TCP → WAN'}
             </div>
-            <div className="p-2.5 rounded-lg bg-[#070B14] border border-white/10 text-slate-200">
+            <div className="p-2.5 rounded-lg glossy-inset text-slate-800">
               {ruleOrderNormal ? 'Rule 2: ALLOW TCP Port 443 (HTTPS)' : 'Rule 2: DENY TCP Port 23 (Telnet)'}
             </div>
           </div>
@@ -196,7 +196,7 @@ export default function PracticalLabsPanel() {
             <button
               type="button"
               onClick={() => setRuleOrderNormal((r) => !r)}
-              className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white"
+              className="px-3 py-1.5 rounded-lg glossy-pill text-xs font-semibold text-slate-800"
             >
               Swap Rule Precedence
             </button>
@@ -204,7 +204,7 @@ export default function PracticalLabsPanel() {
               aria-label="Test protocol port"
               value={testPort}
               onChange={(e) => setTestPort(e.target.value as '443' | '23')}
-              className="px-3 py-1.5 rounded-lg bg-[#070B14] border border-white/15 text-xs text-white"
+              className="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs text-slate-900"
             >
               <option value="23">Send Telnet (TCP 23)</option>
               <option value="443">Send HTTPS (TCP 443)</option>
@@ -212,15 +212,15 @@ export default function PracticalLabsPanel() {
           </div>
 
           <div
-            className={`p-3 rounded-xl border text-xs flex items-start gap-2 ${
+            className={`p-3 rounded-xl border text-xs flex items-start gap-2 text-slate-800 ${
               firewallVerdict.allowed
                 ? ruleOrderNormal
-                  ? 'bg-[#10B981]/10 border-[#10B981]/40'
-                  : 'bg-amber-500/10 border-amber-500/40'
-                : 'bg-[#E11D48]/10 border-[#E11D48]/40'
+                  ? 'bg-emerald-50 border-emerald-300'
+                  : 'bg-amber-50 border-amber-300'
+                : 'bg-rose-50 border-rose-300'
             }`}
           >
-            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-white" />
+            <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#059669]" />
             <span>{firewallVerdict.reason}</span>
           </div>
         </div>

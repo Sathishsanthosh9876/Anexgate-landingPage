@@ -169,30 +169,30 @@ export default function CapabilitiesSection() {
   const current = CAPABILITY_TABS.find((t) => t.id === activeId) || CAPABILITY_TABS[0];
 
   return (
-    <section id="capabilities" className="py-12 md:py-16 bg-[#05070B] [perspective:1200px]">
+    <section id="capabilities" className="py-12 md:py-16 bg-[#F4F8FD] [perspective:1200px]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] font-semibold">
+            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#0284C7] font-bold">
               Core Platform Capabilities
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
               Command Console Architecture
             </h2>
           </div>
-          <p className="text-sm text-slate-300 max-w-md leading-relaxed">
+          <p className="text-sm text-slate-600 max-w-md leading-relaxed">
             Switch operational layers to inspect how AnexGATE sequences perimeter screening, failover routing,
             and centralized cloud control.
           </p>
         </div>
 
         {/* Interactive Dual-Pane Command Console (3D GSAP tilt-in target: .cap-console) */}
-        <div className="cap-console rounded-2xl bg-[#080D18] border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.75)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="cap-console rounded-2xl glossy-surface shadow-[0_24px_56px_-14px_rgba(15,23,42,0.14)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Vertical Command Rail */}
           <div
             role="tablist"
             aria-label="Core AnexGATE capabilities"
-            className="lg:col-span-3 bg-[#050810] border-b lg:border-b-0 lg:border-r border-white/10 p-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5"
+            className="lg:col-span-3 bg-gradient-to-b from-slate-50/90 to-sky-50/70 border-b lg:border-b-0 lg:border-r border-slate-200/80 p-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5"
           >
             {CAPABILITY_TABS.map((tab) => {
               const active = tab.id === current.id;
@@ -203,10 +203,10 @@ export default function CapabilitiesSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveId(tab.id)}
-                  className={`text-left px-3.5 py-3 rounded-lg text-xs font-semibold flex items-center gap-2.5 transition-colors border-l-2 ${
+                  className={`text-left px-3.5 py-3 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition-all border-l-2 ${
                     active
-                      ? 'bg-white/[0.07] text-white'
-                      : 'bg-transparent text-slate-400 border-transparent hover:text-slate-100'
+                      ? 'bg-white text-slate-900 shadow-[0_4px_14px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,1)]'
+                      : 'bg-transparent text-slate-600 border-transparent hover:bg-white/60 hover:text-slate-900'
                   }`}
                   style={{ borderLeftColor: active ? tab.accentHex : 'transparent' }}
                 >
@@ -224,22 +224,22 @@ export default function CapabilitiesSection() {
           >
             <div className="xl:col-span-6 space-y-4">
               <span
-                className="inline-block text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded border"
+                className="inline-block text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full border font-semibold"
                 style={{
-                  color: current.accentHex,
-                  borderColor: `${current.accentHex}55`,
-                  backgroundColor: `${current.accentHex}15`,
+                  color: current.accentHex === '#38BDF8' ? '#0284C7' : current.accentHex,
+                  borderColor: `${current.accentHex}44`,
+                  backgroundColor: `${current.accentHex}14`,
                 }}
               >
                 {current.productLabel}
               </span>
-              <h3 className="text-xl sm:text-3xl font-bold text-white">{current.title}</h3>
-              <p className="text-sm text-slate-300 leading-relaxed">{current.summary}</p>
+              <h3 className="text-xl sm:text-3xl font-bold text-slate-900">{current.title}</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">{current.summary}</p>
 
               <ul className="space-y-2.5 pt-2">
                 {current.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                    <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                  <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                     <span>{b}</span>
                   </li>
                 ))}
@@ -248,7 +248,7 @@ export default function CapabilitiesSection() {
               <div className="pt-2">
                 <Link
                   href={current.href}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] font-bold text-xs uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider transition-all glossy-btn-primary"
                 >
                   <span>Explore Architecture</span>
                   <ArrowRight className="w-4 h-4" />
@@ -258,57 +258,59 @@ export default function CapabilitiesSection() {
 
             {/* Ambient Sequenced Pipeline Stages + 5-Layer Inspection Stack Infographic */}
             <div className="xl:col-span-6 space-y-4">
-              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 font-semibold px-1">
                 <span>DATAPATH EXECUTION SEQUENCE</span>
-                <span className="text-[#10B981]">LIVE SEQUENCE</span>
+                <span className="text-[#059669]">LIVE SEQUENCE</span>
               </div>
 
               {current.layers.map((layer, index) => {
                 const stageLit = activeStage === index;
+                const displayAccent = current.accentHex === '#38BDF8' ? '#0284C7' : current.accentHex;
                 return (
                   <div
                     key={layer.stage}
-                    className="p-4 rounded-xl border transition-colors duration-500 flex items-start gap-4"
+                    className="p-4 rounded-xl border transition-all duration-500 flex items-start gap-4"
                     style={{
-                      backgroundColor: stageLit ? 'rgba(14, 24, 44, 0.95)' : '#060A13',
-                      borderColor: stageLit ? current.accentHex : 'rgba(255,255,255,0.08)',
+                      backgroundColor: stageLit ? 'rgba(255, 255, 255, 0.96)' : 'rgba(241, 246, 254, 0.72)',
+                      borderColor: stageLit ? displayAccent : 'rgba(148, 163, 184, 0.25)',
+                      boxShadow: stageLit ? '0 10px 24px -8px rgba(10, 156, 255, 0.18), inset 0 1px 0 rgba(255,255,255,1)' : 'none',
                     }}
                   >
                     <div
                       className="w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 border"
                       style={{
-                        color: stageLit ? '#FFFFFF' : '#94A3B8',
-                        borderColor: stageLit ? current.accentHex : 'rgba(255,255,255,0.12)',
-                        backgroundColor: stageLit ? `${current.accentHex}30` : 'transparent',
+                        color: stageLit ? displayAccent : '#64748B',
+                        borderColor: stageLit ? displayAccent : 'rgba(148,163,184,0.35)',
+                        backgroundColor: stageLit ? `${displayAccent}18` : 'rgba(255,255,255,0.8)',
                       }}
                     >
                       0{index + 1}
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-white">{layer.stage}</h4>
-                      <p className="text-xs text-slate-300 mt-1 leading-relaxed">{layer.detail}</p>
+                      <h4 className="text-sm font-bold text-slate-900">{layer.stage}</h4>
+                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">{layer.detail}</p>
                     </div>
                   </div>
                 );
               })}
 
               {/* Compact Multi-Layer Visual Stack Diagram */}
-              <div className="p-3.5 rounded-xl bg-[#050811] border border-white/10">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-2">
+              <div className="p-3.5 rounded-xl glossy-inset">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold block mb-2">
                   Defense-in-Depth Flow Map
                 </span>
                 <div className="grid grid-cols-5 gap-1.5 text-center text-[10px] font-mono">
                   {[
-                    { label: 'WAN / LTE', c: '#38BDF8' },
+                    { label: 'WAN / LTE', c: '#0284C7' },
                     { label: 'L3/4 FW', c: '#E11D48' },
-                    { label: 'IPS / Web', c: '#8B5CF6' },
+                    { label: 'IPS / Web', c: '#7C3AED' },
                     { label: 'VPN Mesh', c: '#0A9CFF' },
-                    { label: 'Cloud NMS', c: '#10B981' },
+                    { label: 'Cloud NMS', c: '#059669' },
                   ].map((node) => (
                     <div
                       key={node.label}
-                      className="py-1.5 px-1 rounded bg-[#0B1222] border border-white/10 text-white"
-                      style={{ borderBottomColor: node.c, borderBottomWidth: '2px' }}
+                      className="py-1.5 px-1 rounded-md bg-white border border-slate-200/90 text-slate-800 font-semibold shadow-sm"
+                      style={{ borderBottomColor: node.c, borderBottomWidth: '2.5px' }}
                     >
                       {node.label}
                     </div>

@@ -27,16 +27,16 @@ export default function DeviceAndPcbExplorer() {
     <section id="explorer" className="space-y-6 scroll-mt-24">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] font-semibold">
+          <span className="text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7]">
             Interactive Hardware &amp; Schematic Explorer
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
             15 Networking Devices &amp; Educational PCB Teardown
           </h2>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#8B5CF6]/10 border border-[#8B5CF6]/30 text-[11px] font-mono text-slate-200">
-          <Info className="w-3.5 h-3.5 text-[#8B5CF6] shrink-0" />
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-violet-50 border border-violet-200/80 text-[11px] font-mono text-slate-700">
+          <Info className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
           <span>Illustrative Educational Reference Model (Not a proprietary production Gerber schematic)</span>
         </div>
       </div>
@@ -44,10 +44,10 @@ export default function DeviceAndPcbExplorer() {
       {/* 15 Networking Devices Selector Strip */}
       <div className="rounded-2xl cyber-card p-5 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-mono uppercase tracking-wider text-slate-300 font-semibold">
+          <span className="text-xs font-mono uppercase tracking-wider text-slate-600 font-semibold">
             Select Device (15 Core Network Hardware Types)
           </span>
-          <span className="text-[11px] font-mono text-[#10B981]">{device.osiLayer}</span>
+          <span className="text-[11px] font-mono font-semibold text-[#059669]">{device.osiLayer}</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -60,8 +60,8 @@ export default function DeviceAndPcbExplorer() {
                 onClick={() => handleSelectDevice(d.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all ${
                   active
-                    ? 'bg-[#0A9CFF] text-[#05070B] border-[#38BDF8]'
-                    : 'bg-[#070B14] text-slate-300 border-white/10 hover:text-white hover:border-white/25'
+                    ? 'bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] text-white border-[#0A9CFF] glossy-btn-primary'
+                    : 'glossy-pill text-slate-700 hover:text-slate-900'
                 }`}
               >
                 {d.name.split(' (')[0]}
@@ -71,19 +71,19 @@ export default function DeviceAndPcbExplorer() {
         </div>
 
         {/* Selected Device Breakdown */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-white/10">
-          <div className="p-3.5 rounded-xl bg-[#070B14] border border-white/10">
-            <span className="text-[10px] font-mono uppercase text-[#38BDF8] block mb-1">Beginner Explanation</span>
-            <p className="text-xs text-slate-200 leading-relaxed">{device.beginnerSummary}</p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-200/80">
+          <div className="p-3.5 rounded-xl glossy-inset">
+            <span className="text-[10px] font-mono font-bold uppercase text-[#0284C7] block mb-1">Beginner Explanation</span>
+            <p className="text-xs text-slate-700 leading-relaxed">{device.beginnerSummary}</p>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#070B14] border border-white/10">
-            <span className="text-[10px] font-mono uppercase text-[#8B5CF6] block mb-1">How It Connects</span>
-            <p className="text-xs text-slate-200 leading-relaxed">{device.howItConnects}</p>
+          <div className="p-3.5 rounded-xl glossy-inset">
+            <span className="text-[10px] font-mono font-bold uppercase text-[#7C3AED] block mb-1">How It Connects</span>
+            <p className="text-xs text-slate-700 leading-relaxed">{device.howItConnects}</p>
           </div>
-          <div className="p-3.5 rounded-xl bg-[#070B14] border border-white/10">
-            <span className="text-[10px] font-mono uppercase text-[#10B981] block mb-1">Interfaces &amp; Practical Use</span>
-            <p className="text-xs text-slate-200 leading-relaxed">
-              <strong className="text-white block mb-0.5">{device.ports}</strong>
+          <div className="p-3.5 rounded-xl glossy-inset">
+            <span className="text-[10px] font-mono font-bold uppercase text-[#059669] block mb-1">Interfaces &amp; Practical Use</span>
+            <p className="text-xs text-slate-700 leading-relaxed">
+              <strong className="text-slate-900 block mb-0.5">{device.ports}</strong>
               {device.practicalUse}
             </p>
           </div>
@@ -95,8 +95,8 @@ export default function DeviceAndPcbExplorer() {
         {/* Left: Interactive PCB Canvas */}
         <div className="lg:col-span-7 rounded-2xl cyber-card p-5 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs font-mono text-white font-semibold">
-              <Cpu className="w-4 h-4 text-[#38BDF8]" />
+            <div className="flex items-center gap-2 text-xs font-mono text-slate-900 font-semibold">
+              <Cpu className="w-4 h-4 text-[#0284C7]" />
               <span>Interactive Reference Network Appliance PCB</span>
             </div>
 
@@ -106,30 +106,30 @@ export default function DeviceAndPcbExplorer() {
                 type="button"
                 aria-label="Zoom out PCB"
                 onClick={() => setZoom((z) => Math.max(0.8, Number((z - 0.15).toFixed(2))))}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200"
+                className="p-1.5 rounded-lg glossy-pill text-slate-700"
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-mono text-slate-300 px-1.5">{Math.round(zoom * 100)}%</span>
+              <span className="text-[11px] font-mono text-slate-600 px-1.5">{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
                 aria-label="Zoom in PCB"
                 onClick={() => setZoom((z) => Math.min(1.6, Number((z + 0.15).toFixed(2))))}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200"
+                className="p-1.5 rounded-lg glossy-pill text-slate-700"
               >
                 <ZoomIn className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
                 onClick={() => setTiltY((y) => (y >= 16 ? -16 : y + 8))}
-                className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-slate-200"
+                className="px-2.5 py-1 rounded-lg glossy-pill text-[11px] font-mono text-slate-700"
               >
                 Rotate Y
               </button>
               <button
                 type="button"
                 onClick={() => setTiltX((x) => (x >= 20 ? 0 : x + 6))}
-                className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-slate-200"
+                className="px-2.5 py-1 rounded-lg glossy-pill text-[11px] font-mono text-slate-700"
               >
                 Tilt X
               </button>
@@ -141,7 +141,7 @@ export default function DeviceAndPcbExplorer() {
                   setTiltX(8);
                   setTiltY(-4);
                 }}
-                className="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200"
+                className="p-1.5 rounded-lg glossy-pill text-slate-700"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>
@@ -149,7 +149,7 @@ export default function DeviceAndPcbExplorer() {
           </div>
 
           {/* 3D Perspective Stage */}
-          <div className="relative h-[360px] sm:h-[420px] rounded-xl bg-[#04070D] border border-white/10 overflow-hidden flex items-center justify-center [perspective:1000px]">
+          <div className="relative h-[360px] sm:h-[420px] rounded-xl bg-gradient-to-br from-[#F1F6FD] to-[#E6EFFB] border border-slate-200/90 overflow-hidden flex items-center justify-center [perspective:1000px] shadow-inner">
             <div
               className="transition-transform duration-300 ease-out origin-center"
               style={{
@@ -158,21 +158,21 @@ export default function DeviceAndPcbExplorer() {
             >
               <svg
                 viewBox="0 0 600 420"
-                className="w-[480px] sm:w-[540px] max-w-full h-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.9)]"
+                className="w-[480px] sm:w-[540px] max-w-full h-auto drop-shadow-[0_18px_28px_rgba(15,23,42,0.22)]"
                 role="img"
                 aria-label="Illustrative educational networking appliance PCB layout"
               >
-                {/* Dark Solder-Mask PCB Substrate */}
+                {/* Solder-Mask PCB Substrate */}
                 <rect
                   x="70"
                   y="40"
                   width="475"
                   height="365"
                   rx="14"
-                  fill="#081C24"
-                  stroke="#10B981"
-                  strokeWidth="2"
-                  strokeOpacity="0.65"
+                  fill="#0B2936"
+                  stroke="#059669"
+                  strokeWidth="2.5"
+                  strokeOpacity="0.85"
                 />
 
                 {/* Ground Copper Mounting Holes */}
@@ -183,15 +183,15 @@ export default function DeviceAndPcbExplorer() {
                   [525, 385],
                 ].map(([cx, cy], idx) => (
                   <g key={idx}>
-                    <circle cx={cx} cy={cy} r="7" fill="#05070B" stroke="#F59E0B" strokeWidth="2.5" />
+                    <circle cx={cx} cy={cy} r="7" fill="#F4F8FD" stroke="#F59E0B" strokeWidth="2.5" />
                   </g>
                 ))}
 
                 {/* Illustrative Signal & Power Copper Traces */}
-                <g stroke="#38BDF8" strokeOpacity="0.28" strokeWidth="2" fill="none">
+                <g stroke="#38BDF8" strokeOpacity="0.38" strokeWidth="2" fill="none">
                   <path d="M291 142 H315 M291 182 H315 M243 202 V230 M195 256 H176 M143 297 V312 M143 344 V358 M287 284 L328 358" />
-                  <path d="M425 150 H391 M452 183 V205 M486 221 H507" stroke="#F59E0B" strokeOpacity="0.35" />
-                  <path d="M385 165 L444 345" stroke="#E11D48" strokeOpacity="0.35" />
+                  <path d="M425 150 H391 M452 183 V205 M486 221 H507" stroke="#F59E0B" strokeOpacity="0.45" />
+                  <path d="M385 165 L444 345" stroke="#FB7185" strokeOpacity="0.45" />
                 </g>
 
                 {/* Clickable Components */}
@@ -209,8 +209,8 @@ export default function DeviceAndPcbExplorer() {
                         width={comp.w}
                         height={comp.h}
                         rx="6"
-                        fill={selected ? comp.color : '#0E1726'}
-                        fillOpacity={selected ? 0.34 : 0.92}
+                        fill={selected ? comp.color : '#112233'}
+                        fillOpacity={selected ? 0.42 : 0.94}
                         stroke={comp.color}
                         strokeWidth={selected ? 2.8 : 1.3}
                       />
@@ -218,7 +218,7 @@ export default function DeviceAndPcbExplorer() {
                         x={comp.x + comp.w / 2}
                         y={comp.y + comp.h / 2 + 3}
                         textAnchor="middle"
-                        fill={selected ? '#FFFFFF' : '#CBD5E1'}
+                        fill={selected ? '#FFFFFF' : '#E2E8F0'}
                         fontSize="10"
                         fontWeight="bold"
                         fontFamily="monospace"
@@ -243,8 +243,8 @@ export default function DeviceAndPcbExplorer() {
                   onClick={() => setSelectedPcbId(part.id)}
                   className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-all ${
                     active
-                      ? 'bg-[#0E1B33] text-white border-[#38BDF8]'
-                      : 'bg-[#070B14] text-slate-300 border-white/10 hover:text-white'
+                      ? 'bg-sky-50 text-[#0284C7] border-[#0A9CFF] font-bold shadow-sm'
+                      : 'glossy-inset text-slate-700 hover:text-slate-900'
                   }`}
                 >
                   {part.shortLabel}
@@ -256,17 +256,17 @@ export default function DeviceAndPcbExplorer() {
 
         {/* Right: Component Deep-Dive Card */}
         <div className="lg:col-span-5 rounded-2xl cyber-card p-6 space-y-4">
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
+          <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
             <div>
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#38BDF8]">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">
                 {activePart.category}
               </span>
-              <h3 className="text-lg font-bold text-white mt-0.5">{activePart.name}</h3>
+              <h3 className="text-lg font-bold text-slate-900 mt-0.5">{activePart.name}</h3>
             </div>
             <button
               type="button"
               onClick={() => setBeginnerMode((b) => !b)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-mono text-[#10B981]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glossy-pill text-[11px] font-mono font-semibold text-[#059669]"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>{beginnerMode ? 'Beginner + Tech' : 'Technical Only'}</span>
@@ -274,38 +274,38 @@ export default function DeviceAndPcbExplorer() {
           </div>
 
           {beginnerMode && (
-            <div className="p-3.5 rounded-xl bg-[#10B981]/10 border border-[#10B981]/30">
-              <span className="text-[10px] font-mono uppercase font-bold text-[#10B981] block mb-1">
+            <div className="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80">
+              <span className="text-[10px] font-mono uppercase font-bold text-[#059669] block mb-1">
                 Simple Analogy for Beginners
               </span>
-              <p className="text-xs text-slate-100 leading-relaxed">{activePart.beginnerNote}</p>
+              <p className="text-xs text-slate-700 leading-relaxed">{activePart.beginnerNote}</p>
             </div>
           )}
 
           <div className="space-y-3 text-xs sm:text-sm">
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-400 block">Primary Function</span>
-              <p className="text-slate-200 mt-0.5 leading-relaxed">{activePart.functionSummary}</p>
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">Primary Function</span>
+              <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.functionSummary}</p>
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-400 block">How It Works</span>
-              <p className="text-slate-200 mt-0.5 leading-relaxed">{activePart.howItWorks}</p>
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">How It Works</span>
+              <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.howItWorks}</p>
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-400 block">PCB &amp; Bus Connections</span>
-              <p className="text-slate-200 mt-0.5 leading-relaxed">{activePart.connections}</p>
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">PCB &amp; Bus Connections</span>
+              <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.connections}</p>
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-400 block">Practical Network Impact</span>
-              <p className="text-slate-200 mt-0.5 leading-relaxed">{activePart.practicalApplication}</p>
+              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">Practical Network Impact</span>
+              <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.practicalApplication}</p>
             </div>
           </div>
 
-          <div className="pt-3 border-t border-white/10 flex items-start gap-2">
-            <Layers className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-0.5" />
+          <div className="pt-3 border-t border-slate-200/80 flex items-start gap-2">
+            <Layers className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
             <div>
-              <span className="text-[10px] font-mono uppercase text-slate-400 block">Technical Terminology</span>
-              <span className="text-xs font-mono text-[#38BDF8]">{activePart.terminology}</span>
+              <span className="text-[10px] font-mono uppercase text-slate-500 font-semibold block">Technical Terminology</span>
+              <span className="text-xs font-mono font-semibold text-[#0284C7]">{activePart.terminology}</span>
             </div>
           </div>
         </div>
