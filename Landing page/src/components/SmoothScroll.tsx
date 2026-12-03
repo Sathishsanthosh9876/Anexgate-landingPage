@@ -16,8 +16,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.09,
-      wheelMultiplier: 1,
+      lerp: 0.065,
+      wheelMultiplier: 0.95,
       touchMultiplier: 1.15,
       smoothWheel: true,
       anchors: {
