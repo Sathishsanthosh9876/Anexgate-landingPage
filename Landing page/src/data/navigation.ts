@@ -1,3 +1,5 @@
+import { ANEXDRAW_URL } from './ecosystem';
+
 export interface NavLinkItem {
   label: string;
   href: string;
@@ -7,44 +9,45 @@ export interface NavLinkItem {
 export interface NavMenuGroup {
   label: string;
   href: string;
+  external?: boolean;
   items?: NavLinkItem[];
 }
 
 export const MAIN_NAVIGATION: NavMenuGroup[] = [
   { label: 'Home', href: '/' },
   {
-    label: 'Products',
+    label: 'Platform',
     href: '/products',
     items: [
       {
         label: 'Unified Security Gateway (USG)',
         href: '/products/usg',
-        description: 'AG25–AG5000 next-generation UTM firewall with IDS/IPS, web filter & VPN.',
+        description: 'AG25–AG5000+ next-generation firewall with IDS/IPS, web filter & VPN.',
       },
       {
         label: 'ACE SD-WAN Router',
         href: '/products/ace-sdwan',
-        description: 'Classic & Advanced multi-WAN failover, LTE cellular backup & dynamic routing.',
+        description: 'Multi-WAN bonding, LTE SIM failover & intelligent branch routing.',
       },
       {
         label: 'VPN Concentrators',
         href: '/products/vpn-concentrators',
-        description: 'VPN 10–VPN 500 scalable IPsec & SSL VPN hubs for remote teams and branches.',
+        description: 'VPN 10–VPN 500 scalable IPsec & SSL hubs for branches and teams.',
       },
       {
         label: 'AnexConnect NMS',
         href: '/products/anexconnect',
-        description: 'Cloud-based network management console for distributed ACE router fleets.',
+        description: 'Single-screen cloud fleet monitoring for distributed ACE routers.',
       },
       {
         label: 'AnexHub (Zero-Touch)',
         href: '/products/anexhub',
-        description: 'Automated Zero-Touch Deployment utility for rapid branch provisioning.',
+        description: 'Automated Zero-Touch onboarding for rapid branch rollouts.',
       },
       {
         label: 'AnexShield & AnexSPOT',
         href: '/products/anexshield',
-        description: 'Cloud web filtering module (AnexShield) and captive portal AAA (AnexSPOT).',
+        description: 'Cloud web filtering (AnexShield) and captive portal AAA (AnexSPOT).',
       },
     ],
   },
@@ -58,29 +61,29 @@ export const MAIN_NAVIGATION: NavMenuGroup[] = [
         description: 'Encrypted multi-WAN branch routing with integrated firewall inspection.',
       },
       {
-        label: 'SD-WAN',
+        label: 'SD-WAN Orchestration',
         href: '/solutions/sd-wan',
-        description: 'Bandwidth bonding, cellular failover, and dynamic application path selection.',
+        description: 'Bandwidth bonding, cellular failover, and application path selection.',
       },
       {
         label: 'Unified Threat Management',
         href: '/solutions/unified-threat-management',
-        description: 'Consolidated firewall, IPS, anti-malware, web control & audit logging.',
+        description: 'Consolidated firewall, IPS, anti-malware, web control & audit trails.',
       },
       {
         label: 'SASE & Remote Access',
         href: '/solutions/sase',
-        description: 'Converged edge routing with AnexShield web protection & cross-platform VPN.',
+        description: 'Converged edge routing with AnexShield web guard & cross-platform VPN.',
       },
       {
-        label: 'IoT / OT / SCADA Security',
+        label: 'IoT / OT / SCADA Defense',
         href: '/solutions/iot-ot-scada-security',
-        description: 'Plant-floor network isolation and unidirectional data transfer defense.',
+        description: 'Industrial network isolation and unidirectional data-flow protection.',
       },
       {
         label: 'Hospitality Guest Wi-Fi',
         href: '/solutions/hospitality-guest-wifi',
-        description: 'Isolated AnexSPOT captive portal AAA for hotels, campuses, and clinics.',
+        description: 'Isolated AnexSPOT captive portal AAA for hotels, campuses & clinics.',
       },
     ],
   },
@@ -109,9 +112,9 @@ export const MAIN_NAVIGATION: NavMenuGroup[] = [
         description: 'Protected medical systems, EHR continuity & filtered campus access.',
       },
       {
-        label: 'Retail & Logistics',
+        label: 'Logistics & Retail',
         href: '/industries/logistics',
-        description: 'Zero-touch store/hub onboarding with dual-SIM LTE continuity.',
+        description: 'Zero-touch hub onboarding aligned with SSSPL & AnexVM operations.',
       },
       {
         label: 'Hospitality & Enterprise',
@@ -120,48 +123,26 @@ export const MAIN_NAVIGATION: NavMenuGroup[] = [
       },
     ],
   },
+  { label: 'Briefs & Docs', href: '/resources' },
   {
-    label: 'Learning Lab',
-    href: '/learning-lab',
-    items: [
-      {
-        label: 'Interactive Learning Lab',
-        href: '/learning-lab',
-        description: '12 networking domains, Device & PCB Explorer, exercises & structured paths.',
-      },
-      {
-        label: 'Network Topology Simulator',
-        href: '/learning-lab#simulator',
-        description: 'Drag, link, assign IPs & trace live packet flow diagnostics in browser.',
-      },
-      {
-        label: 'AnexDRAW Studio',
-        href: '/draw-map',
-        description: 'Full dark-mode network diagramming workspace for clean architecture maps.',
-      },
-      {
-        label: 'Quick Sketch Pad',
-        href: '/sketch',
-        description: 'Lightweight canvas for rapid freehand network ideation.',
-      },
-    ],
-  },
-  { label: 'Resources', href: '/resources' },
-  {
-    label: 'About AnexGATE',
+    label: 'Who We Are',
     href: '/about',
     items: [
       {
-        label: 'Company & Heritage',
+        label: 'Our Story & Leadership',
         href: '/about',
-        description: 'Founded in 2004 by Rahul Gupta under SSSPL in Bengaluru, India.',
+        description: 'Founded in 2004 by Rahul Gupta under SSSPL in Bengaluru.',
       },
       {
-        label: 'Group Ecosystem & Partners',
+        label: 'SSSPL Group Ecosystem',
         href: '/ecosystem',
-        description: 'AnexGATE, SSSPL, AnexSECURE, AnexTECH, AnexVM & OEM partner programs.',
+        description: 'How AnexGATE integrates alongside SSSPL, AnexSECURE, AnexTECH & AnexVM.',
       },
     ],
   },
-  { label: 'Work With Us', href: '/work-with-us' },
+  {
+    label: 'Learning Lab',
+    href: ANEXDRAW_URL,
+    external: true,
+  },
 ];

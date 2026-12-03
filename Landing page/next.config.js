@@ -4,6 +4,8 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
-  // Enable experimental app directory if needed (Next 13+ includes by default)
+  experimental: {
+    optimizePackageImports: ['lucide-react'],
+  },
 };
 module.exports = nextConfig;

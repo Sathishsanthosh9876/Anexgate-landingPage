@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import {
   ShieldCheck,
@@ -17,8 +17,7 @@ interface CapabilityTab {
   id: string;
   label: string;
   title: string;
-  accentClass: string;
-  badgeColor: string;
+  accentHex: string;
   summary: string;
   layers: { stage: string; detail: string }[];
   bullets: string[];
@@ -32,8 +31,7 @@ const CAPABILITY_TABS: CapabilityTab[] = [
     id: 'network-security',
     label: 'Network Security',
     title: 'Perimeter Defense & Deep Inspection',
-    accentClass: 'border-[#E11D48]/50',
-    badgeColor: 'text-[#E11D48] bg-[#E11D48]/10 border-[#E11D48]/30',
+    accentHex: '#E11D48',
     summary:
       'Protect enterprise and campus boundaries with stateful firewalling, IDS/IPS signatures, gateway anti-malware, and isolated OT/IT zoning.',
     layers: [
@@ -54,8 +52,7 @@ const CAPABILITY_TABS: CapabilityTab[] = [
     id: 'secure-connectivity',
     label: 'Secure Connectivity',
     title: 'Multi-Carrier Edge Resilience',
-    accentClass: 'border-[#0A9CFF]/50',
-    badgeColor: 'text-[#38BDF8] bg-[#0A9CFF]/10 border-[#0A9CFF]/30',
+    accentHex: '#0A9CFF',
     summary:
       'Keep remote operations, POS counters, ATMs, and regional offices connected over bonded fiber, broadband, and automatic 4G LTE cellular backup.',
     layers: [
@@ -76,8 +73,7 @@ const CAPABILITY_TABS: CapabilityTab[] = [
     id: 'sd-wan',
     label: 'SD-WAN',
     title: 'Application-Aware WAN Orchestration',
-    accentClass: 'border-[#38BDF8]/50',
-    badgeColor: 'text-[#38BDF8] bg-[#38BDF8]/10 border-[#38BDF8]/30',
+    accentHex: '#38BDF8',
     summary:
       'Replace or augment expensive legacy MPLS circuits with dynamic path selection, bandwidth bonding, and centralized policy steering.',
     layers: [
@@ -98,8 +94,7 @@ const CAPABILITY_TABS: CapabilityTab[] = [
     id: 'vpn',
     label: 'VPN',
     title: 'Scalable Hub & Workforce Encryption',
-    accentClass: 'border-[#8B5CF6]/50',
-    badgeColor: 'text-[#8B5CF6] bg-[#8B5CF6]/10 border-[#8B5CF6]/30',
+    accentHex: '#8B5CF6',
     summary:
       'Connect branches and mobile staff through dedicated VPN Concentrators (VPN 10–500) supporting IPsec, SSL VPN, and MFA across major operating systems.',
     layers: [
@@ -120,8 +115,7 @@ const CAPABILITY_TABS: CapabilityTab[] = [
     id: 'unified-security',
     label: 'Unified Security',
     title: 'SASE, Cloud Filtering, DLP & Guest AAA',
-    accentClass: 'border-[#10B981]/50',
-    badgeColor: 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/30',
+    accentHex: '#10B981',
     summary:
       'Combine on-premise perimeter gateways with AnexShield cloud web security, AnexSPOT guest Wi-Fi AAA, AI-powered DLP, and isolated malware analysis.',
     layers: [
@@ -142,8 +136,7 @@ const CAPABILITY_TABS: CapabilityTab[] = [
     id: 'network-management',
     label: 'Network Management',
     title: 'Zero-Touch Onboarding & Central Telemetry',
-    accentClass: 'border-[#0A9CFF]/50',
-    badgeColor: 'text-[#38BDF8] bg-[#0A9CFF]/10 border-[#0A9CFF]/30',
+    accentHex: '#0A9CFF',
     summary:
       'Provision remote branch devices automatically using AnexHub and track real-time link states, diagnostics, and logs across the fleet via AnexConnect.',
     layers: [
@@ -164,110 +157,165 @@ const CAPABILITY_TABS: CapabilityTab[] = [
 
 export default function CapabilitiesSection() {
   const [activeId, setActiveId] = useState<string>(CAPABILITY_TABS[0].id);
+  const [activeStage, setActiveStage] = useState<number>(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveStage((prev) => (prev + 1) % 3);
+    }, 2400);
+    return () => clearInterval(timer);
+  }, []);
+
   const current = CAPABILITY_TABS.find((t) => t.id === activeId) || CAPABILITY_TABS[0];
 
   return (
-    <section id="capabilities" className="reveal-section py-16 md:py-24 border-b border-white/10">
+    <section id="capabilities" className="py-12 md:py-16 bg-[#05070B] [perspective:1200px]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
             <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] font-semibold">
               Core Platform Capabilities
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
-              Integrated Security &amp; Networking Architecture
+              Command Console Architecture
             </h2>
           </div>
           <p className="text-sm text-slate-300 max-w-md leading-relaxed">
-            Explore how AnexGATE brings perimeter protection, SD-WAN resilience, VPN concentration, and cloud
-            orchestration into one coordinated stack.
+            Switch operational layers to inspect how AnexGATE sequences perimeter screening, failover routing,
+            and centralized cloud control.
           </p>
         </div>
 
-        {/* Interactive Capability Tabs */}
-        <div
-          role="tablist"
-          aria-label="Core AnexGATE capabilities"
-          className="flex flex-wrap gap-2 mb-8"
-        >
-          {CAPABILITY_TABS.map((tab) => {
-            const active = tab.id === current.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setActiveId(tab.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all ${
-                  active
-                    ? 'bg-[#0C172B] text-white border-[#0A9CFF] shadow-[0_0_20px_rgba(10,156,255,0.22)]'
-                    : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white hover:bg-white/[0.07]'
-                }`}
-              >
-                <span className={active ? 'text-[#38BDF8]' : 'text-slate-400'}>{tab.icon}</span>
-                <span>{tab.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Dynamic Architecture Inspector */}
-        <div
-          role="tabpanel"
-          className={`rounded-2xl cyber-card ${current.accentClass} p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start`}
-        >
-          <div className="lg:col-span-6 space-y-5">
-            <span className={`inline-block text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full border ${current.badgeColor}`}>
-              {current.productLabel}
-            </span>
-            <h3 className="text-xl sm:text-3xl font-bold text-white">{current.title}</h3>
-            <p className="text-sm text-slate-300 leading-relaxed">{current.summary}</p>
-
-            <ul className="space-y-2.5 pt-1">
-              {current.bullets.map((b) => (
-                <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="pt-2">
-              <Link
-                href={current.href}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] font-bold text-xs uppercase tracking-wider transition-colors"
-              >
-                <span>Explore Architecture</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
+        {/* Interactive Dual-Pane Command Console (3D GSAP tilt-in target: .cap-console) */}
+        <div className="cap-console rounded-2xl bg-[#080D18] border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.75)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+          {/* Left Vertical Command Rail */}
+          <div
+            role="tablist"
+            aria-label="Core AnexGATE capabilities"
+            className="lg:col-span-3 bg-[#050810] border-b lg:border-b-0 lg:border-r border-white/10 p-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5"
+          >
+            {CAPABILITY_TABS.map((tab) => {
+              const active = tab.id === current.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveId(tab.id)}
+                  className={`text-left px-3.5 py-3 rounded-lg text-xs font-semibold flex items-center gap-2.5 transition-colors border-l-2 ${
+                    active
+                      ? 'bg-white/[0.07] text-white'
+                      : 'bg-transparent text-slate-400 border-transparent hover:text-slate-100'
+                  }`}
+                  style={{ borderLeftColor: active ? tab.accentHex : 'transparent' }}
+                >
+                  <span style={{ color: active ? tab.accentHex : undefined }}>{tab.icon}</span>
+                  <span className="truncate">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Packet / Flow Layer Pipeline Visualizer */}
-          <div className="lg:col-span-6 space-y-3">
-            <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1 mb-1">
-              <span>PACKET &amp; CONTROL PIPELINE</span>
-              <span className="inline-flex items-center gap-1.5 text-[#10B981]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-                ACTIVE STAGE
+          {/* Right Active HUD Panel (No hover transform/lift) */}
+          <div
+            role="tabpanel"
+            className="lg:col-span-9 p-6 sm:p-8 lg:p-10 grid grid-cols-1 xl:grid-cols-12 gap-8 items-start"
+          >
+            <div className="xl:col-span-6 space-y-4">
+              <span
+                className="inline-block text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded border"
+                style={{
+                  color: current.accentHex,
+                  borderColor: `${current.accentHex}55`,
+                  backgroundColor: `${current.accentHex}15`,
+                }}
+              >
+                {current.productLabel}
               </span>
+              <h3 className="text-xl sm:text-3xl font-bold text-white">{current.title}</h3>
+              <p className="text-sm text-slate-300 leading-relaxed">{current.summary}</p>
+
+              <ul className="space-y-2.5 pt-2">
+                {current.bullets.map((b) => (
+                  <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
+                    <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pt-2">
+                <Link
+                  href={current.href}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] font-bold text-xs uppercase tracking-wider transition-colors"
+                >
+                  <span>Explore Architecture</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
             </div>
 
-            {current.layers.map((layer, index) => (
-              <div
-                key={layer.stage}
-                className="p-4 rounded-xl bg-[#070B14] border border-white/10 flex items-start gap-4 hover:border-[#0A9CFF]/50 transition-colors"
-              >
-                <div className="w-8 h-8 rounded-lg bg-[#0A9CFF]/12 border border-[#0A9CFF]/30 text-[#38BDF8] font-mono text-xs font-bold flex items-center justify-center shrink-0">
-                  0{index + 1}
-                </div>
-                <div>
-                  <h4 className="text-sm font-bold text-white">{layer.stage}</h4>
-                  <p className="text-xs text-slate-300 mt-1 leading-relaxed">{layer.detail}</p>
+            {/* Ambient Sequenced Pipeline Stages + 5-Layer Inspection Stack Infographic */}
+            <div className="xl:col-span-6 space-y-4">
+              <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 px-1">
+                <span>DATAPATH EXECUTION SEQUENCE</span>
+                <span className="text-[#10B981]">LIVE SEQUENCE</span>
+              </div>
+
+              {current.layers.map((layer, index) => {
+                const stageLit = activeStage === index;
+                return (
+                  <div
+                    key={layer.stage}
+                    className="p-4 rounded-xl border transition-colors duration-500 flex items-start gap-4"
+                    style={{
+                      backgroundColor: stageLit ? 'rgba(14, 24, 44, 0.95)' : '#060A13',
+                      borderColor: stageLit ? current.accentHex : 'rgba(255,255,255,0.08)',
+                    }}
+                  >
+                    <div
+                      className="w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 border"
+                      style={{
+                        color: stageLit ? '#FFFFFF' : '#94A3B8',
+                        borderColor: stageLit ? current.accentHex : 'rgba(255,255,255,0.12)',
+                        backgroundColor: stageLit ? `${current.accentHex}30` : 'transparent',
+                      }}
+                    >
+                      0{index + 1}
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-white">{layer.stage}</h4>
+                      <p className="text-xs text-slate-300 mt-1 leading-relaxed">{layer.detail}</p>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Compact Multi-Layer Visual Stack Diagram */}
+              <div className="p-3.5 rounded-xl bg-[#050811] border border-white/10">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 block mb-2">
+                  Defense-in-Depth Flow Map
+                </span>
+                <div className="grid grid-cols-5 gap-1.5 text-center text-[10px] font-mono">
+                  {[
+                    { label: 'WAN / LTE', c: '#38BDF8' },
+                    { label: 'L3/4 FW', c: '#E11D48' },
+                    { label: 'IPS / Web', c: '#8B5CF6' },
+                    { label: 'VPN Mesh', c: '#0A9CFF' },
+                    { label: 'Cloud NMS', c: '#10B981' },
+                  ].map((node) => (
+                    <div
+                      key={node.label}
+                      className="py-1.5 px-1 rounded bg-[#0B1222] border border-white/10 text-white"
+                      style={{ borderBottomColor: node.c, borderBottomWidth: '2px' }}
+                    >
+                      {node.label}
+                    </div>
+                  ))}
                 </div>
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </div>

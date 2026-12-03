@@ -1,36 +1,45 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import gsap from 'gsap';
-import { ShieldCheck, ArrowRight, Radio, Rotate3D } from 'lucide-react';
+import { ShieldCheck, ArrowRight, Router, Layers, Lock } from 'lucide-react';
+import HeroCanvasBg from '@/components/hero/HeroCanvasBg';
+import HeroRightVisual, { HeroFocusMode } from '@/components/hero/HeroRightVisual';
 
-const ThreeScene = dynamic(() => import('@/components/ThreeScene'), {
-  ssr: false,
-  loading: () => (
-    <div className="w-full h-full flex items-center justify-center rounded-2xl border border-white/10 bg-[#080D17]/80">
-      <div className="text-xs font-mono text-slate-400">Loading 3D Network Mesh...</div>
-    </div>
-  ),
-});
+const HERO_LENSES: {
+  id: HeroFocusMode;
+  label: string;
+  icon: React.ReactNode;
+}[] = [
+  { id: 'usg', label: 'Perimeter USG', icon: <Lock className="w-3.5 h-3.5" /> },
+  { id: 'sdwan', label: 'ACE SD-WAN', icon: <Router className="w-3.5 h-3.5" /> },
+  { id: 'cloud', label: 'Cloud & Access', icon: <Layers className="w-3.5 h-3.5" /> },
+];
 
 export default function HeroSection() {
-  const [enable3D, setEnable3D] = useState(false);
+  const [focusMode, setFocusMode] = useState<HeroFocusMode>('usg');
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const wideEnough = window.innerWidth >= 768;
-    setEnable3D(!reduced && wideEnough);
-
     if (!reduced) {
       const ctx = gsap.context(() => {
-        gsap.from('.hero-stagger', {
+        gsap.from('.hero-mask-line', {
+          clipPath: 'inset(0 0 100% 0)',
+          y: 26,
+          opacity: 0,
+          duration: 0.72,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'clipPath,transform,opacity',
+        });
+        gsap.from('.hero-fade-item', {
           y: 18,
           opacity: 0,
-          duration: 0.65,
+          duration: 0.6,
+          delay: 0.14,
           stagger: 0.08,
-          ease: 'power3.out',
+          ease: 'power2.out',
           clearProps: 'transform,opacity',
         });
       });
@@ -41,104 +50,101 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-white/10 gradient-hero-glow pt-12 pb-16 md:pt-20 md:pb-24"
+      className="relative overflow-hidden gradient-hero-glow pt-8 pb-10 md:pt-12 md:pb-12 flex flex-col justify-between"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Messaging */}
+      {/* Full-Bleed Animated Fiber Constellation Canvas Backdrop */}
+      <HeroCanvasBg />
+
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        {/* Left Editorial Command Column */}
         <div className="lg:col-span-6 space-y-6">
-          <div className="hero-stagger inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10">
+          <div className="hero-fade-item inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/15">
             <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
             <span className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#38BDF8] font-semibold">
               Make in India Class-1 OEM · Engineered Since 2004
             </span>
           </div>
 
-          <h1 className="hero-stagger text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-[1.06]">
-            Secure Every Connection.{' '}
-            <span className="text-gradient-tricolor block sm:inline">Empower Every Network.</span>
+          <h1 className="text-4xl sm:text-5xl xl:text-[60px] font-extrabold tracking-tight text-white leading-[1.04]">
+            <span className="hero-mask-line block">Secure Every</span>
+            <span className="hero-mask-line block">Connection.</span>
+            <span className="hero-mask-line block text-gradient-tricolor mt-1">Empower Every Network.</span>
           </h1>
 
-          <p className="hero-stagger text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-xl">
+          <p className="hero-fade-item text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed max-w-xl">
             Intelligent networking and cybersecurity solutions engineered to connect, protect and simplify modern
-            digital infrastructure across enterprises, branches, and operational environments.
+            digital infrastructure across enterprises, dispersed branches, and industrial networks.
           </p>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-3.5 pt-2">
+          {/* Interactive Hardware/Stack Architecture Lens Switcher */}
+          <div className="hero-fade-item space-y-2 pt-1">
+            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400 block">
+              Inspect Live Appliance Architecture
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {HERO_LENSES.map((lens) => {
+                const active = lens.id === focusMode;
+                return (
+                  <button
+                    key={lens.id}
+                    type="button"
+                    onClick={() => setFocusMode(lens.id)}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+                      active
+                        ? 'bg-[#0C172B] text-white border-[#38BDF8] shadow-[0_0_18px_rgba(56,189,248,0.22)]'
+                        : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span className={active ? 'text-[#38BDF8]' : 'text-slate-400'}>{lens.icon}</span>
+                    <span>{lens.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Primary & Secondary CTAs */}
+          <div className="hero-fade-item flex flex-wrap items-center gap-3.5 pt-1">
             <Link
               href="/solutions"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all shadow-[0_0_26px_rgba(10,156,255,0.35)]"
+              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all shadow-[0_0_28px_rgba(10,156,255,0.34)]"
             >
               <span>Explore Our Solutions</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/about"
-              className="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 border border-white/15 hover:border-[#38BDF8]/50 transition-all"
+              className="px-6 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 border border-white/15 hover:border-[#38BDF8]/50 transition-colors"
             >
               <ShieldCheck className="w-4 h-4 text-[#38BDF8]" />
-              <span>Discover AnexGATE</span>
+              <span>Who We Are</span>
             </Link>
-          </div>
-
-          {/* Grounded Capabilities Strip */}
-          <div className="hero-stagger pt-4 grid grid-cols-3 gap-3 max-w-lg border-t border-white/10">
-            <div>
-              <span className="text-xs font-mono text-[#E11D48] font-bold block">USG AG25–AG5000</span>
-              <span className="text-[11px] text-slate-400">Next-Gen UTM Firewall</span>
-            </div>
-            <div>
-              <span className="text-xs font-mono text-[#38BDF8] font-bold block">ACE SD-WAN</span>
-              <span className="text-[11px] text-slate-400">Multi-WAN + LTE Failover</span>
-            </div>
-            <div>
-              <span className="text-xs font-mono text-[#10B981] font-bold block">VPN &amp; Cloud NMS</span>
-              <span className="text-[11px] text-slate-400">AnexConnect &amp; AnexHub</span>
-            </div>
           </div>
         </div>
 
-        {/* Right 3D Interactive Scene / Accessible Fallback */}
-        <div className="lg:col-span-6">
-          <div className="relative h-[340px] sm:h-[420px] lg:h-[470px] rounded-2xl border border-white/10 bg-[#070B14]/85 overflow-hidden cmd-animated-border shadow-2xl">
-            <div className="absolute top-3.5 left-4 z-10 flex items-center gap-2 px-3 py-1 rounded-full bg-[#05070B]/85 border border-white/10 text-[10px] font-mono text-slate-200">
-              <Radio className="w-3 h-3 text-[#10B981]" />
-              <span>ANEXGATE SECURITY FABRIC</span>
-            </div>
+        {/* Right Replaced Visual: AnexGATE Hardware & Live Telemetry Infographic */}
+        <div className="lg:col-span-6 hero-fade-item">
+          <HeroRightVisual mode={focusMode} />
+        </div>
+      </div>
 
-            {enable3D ? (
-              <>
-                <ThreeScene />
-                <div className="absolute bottom-3 right-4 z-10 pointer-events-none flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#05070B]/80 border border-white/10 text-[10px] font-mono text-slate-300">
-                  <Rotate3D className="w-3.5 h-3.5 text-[#38BDF8]" />
-                  <span>Drag to orbit · Hover nodes</span>
-                </div>
-              </>
-            ) : (
-              /* Accessible Lightweight Topology Fallback for Mobile / Reduced Motion */
-              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                <svg viewBox="0 0 360 220" className="w-full max-w-[340px] h-auto" aria-hidden="true">
-                  <circle cx="180" cy="110" r="78" fill="none" stroke="rgba(10,156,255,0.22)" strokeDasharray="4 4" />
-                  <line x1="180" y1="110" x2="64" y2="52" stroke="#0A9CFF" strokeWidth="1.5" strokeOpacity="0.65" />
-                  <line x1="180" y1="110" x2="296" y2="52" stroke="#8B5CF6" strokeWidth="1.5" strokeOpacity="0.65" />
-                  <line x1="180" y1="110" x2="64" y2="170" stroke="#10B981" strokeWidth="1.5" strokeOpacity="0.65" />
-                  <line x1="180" y1="110" x2="296" y2="170" stroke="#E11D48" strokeWidth="1.5" strokeOpacity="0.65" />
-                  <circle cx="180" cy="110" r="24" fill="#0B1324" stroke="#0A9CFF" strokeWidth="2" />
-                  <text x="180" y="113" textAnchor="middle" fill="#FFFFFF" fontSize="9" fontWeight="bold">USG</text>
-                  <circle cx="64" cy="52" r="14" fill="#0B1324" stroke="#38BDF8" strokeWidth="1.5" />
-                  <text x="64" y="55" textAnchor="middle" fill="#CBD5E1" fontSize="7">ACE</text>
-                  <circle cx="296" cy="52" r="14" fill="#0B1324" stroke="#8B5CF6" strokeWidth="1.5" />
-                  <text x="296" y="55" textAnchor="middle" fill="#CBD5E1" fontSize="7">NMS</text>
-                  <circle cx="64" cy="170" r="14" fill="#0B1324" stroke="#10B981" strokeWidth="1.5" />
-                  <text x="64" y="173" textAnchor="middle" fill="#CBD5E1" fontSize="7">VPN</text>
-                  <circle cx="296" cy="170" r="14" fill="#0B1324" stroke="#E11D48" strokeWidth="1.5" />
-                  <text x="296" y="173" textAnchor="middle" fill="#CBD5E1" fontSize="7">OT</text>
-                </svg>
-                <p className="text-xs text-slate-300 mt-2">
-                  Unified Security Gateways · ACE SD-WAN · VPN Hubs · AnexConnect
-                </p>
-              </div>
-            )}
-          </div>
+      {/* Bottom Portfolio + Group Anchor Strip */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 mt-8 pt-4 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-4 hero-fade-item">
+        <div>
+          <span className="text-xs font-mono text-[#E11D48] font-bold block">USG AG25–AG5000+</span>
+          <span className="text-[11px] text-slate-400">Next-Generation UTM Firewalls</span>
+        </div>
+        <div>
+          <span className="text-xs font-mono text-[#38BDF8] font-bold block">ACE SD-WAN &amp; VPN Hubs</span>
+          <span className="text-[11px] text-slate-400">Multi-WAN + Dual 4G LTE Failover</span>
+        </div>
+        <div>
+          <span className="text-xs font-mono text-[#10B981] font-bold block">Cloud &amp; Captive Suite</span>
+          <span className="text-[11px] text-slate-400">AnexConnect · AnexHub · AnexShield · AnexSPOT</span>
+        </div>
+        <div>
+          <span className="text-xs font-mono text-[#8B5CF6] font-bold block">SSSPL Group Capabilities</span>
+          <span className="text-[11px] text-slate-400">AnexSECURE · AnexTECH · AnexVM</span>
         </div>
       </div>
     </section>

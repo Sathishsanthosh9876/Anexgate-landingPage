@@ -2,9 +2,9 @@ export interface GroupCompany {
   id: string;
   name: string;
   legalEntity: string;
-  relationship: 'Primary Brand' | 'Parent & Integration Entity' | 'Sister Brand';
+  relationship: 'Primary Brand' | 'Parent & Integration Entity' | 'Group Division';
   domain: string;
-  url: string;
+  internalHref: string;
   focus: string;
   description: string;
   contactEmail: string;
@@ -16,6 +16,9 @@ export interface OfficeLocation {
   city: string;
   address: string;
 }
+
+export const ANEXDRAW_URL =
+  process.env.NEXT_PUBLIC_ANEXDRAW_URL || 'http://localhost:4000';
 
 export const COMPANY_INFO = {
   brandName: 'AnexGATE',
@@ -29,8 +32,8 @@ export const COMPANY_INFO = {
   supportPhone: '+91 99864 64197',
   salesEmail: 'sales@anexgate.com',
   infoEmail: 'info@anexgate.com',
-  docsUrl: 'https://docs.anexgate.com',
-  websiteUrl: 'https://anexgate.com',
+  docsDomain: 'docs.anexgate.com',
+  websiteDomain: 'anexgate.com',
 };
 
 export const OFFICE_LOCATIONS: OfficeLocation[] = [
@@ -51,13 +54,13 @@ export const GROUP_COMPANIES: GroupCompany[] = [
   {
     id: 'anexgate',
     name: 'AnexGATE',
-    legalEntity: 'Networking & Cybersecurity Division (SSSPL)',
+    legalEntity: 'Networking & Cybersecurity Flagship (SSSPL)',
     relationship: 'Primary Brand',
     domain: 'anexgate.com',
-    url: 'https://anexgate.com/',
+    internalHref: '/about',
     focus: 'Enterprise Firewalls (USG), ACE SD-WAN, VPN & Edge Security',
     description:
-      'Flagship Indian networking and cybersecurity product brand developing Unified Security Gateways (AG25–AG5000), ACE SD-WAN routers, VPN Concentrators, AnexConnect NMS, AnexHub ZTD, AnexShield, AnexSPOT, and OT/SCADA network defense.',
+      'Primary networking and cybersecurity brand under SSSPL engineering Unified Security Gateways (AG25–AG5000), ACE SD-WAN routers, VPN Concentrators, AnexConnect NMS, AnexHub ZTD, AnexShield, AnexSPOT, and OT/SCADA defense.',
     contactEmail: 'sales@anexgate.com',
     accent: 'blue',
   },
@@ -67,10 +70,10 @@ export const GROUP_COMPANIES: GroupCompany[] = [
     legalEntity: 'Smile Security & Surveillance Private Limited',
     relationship: 'Parent & Integration Entity',
     domain: 'sssl.co.in',
-    url: 'https://sssl.co.in/',
+    internalHref: '/ecosystem#ssspl',
     focus: 'Enterprise IT Infrastructure, Storage (NAS/SAN/DAS) & System Integration',
     description:
-      'Bengaluru-headquartered system integration and technology parent company providing mission-critical IT infrastructure consulting, NAS/SAN/DAS enterprise storage deployments, structured cabling, and group engineering governance.',
+      'Bengaluru-headquartered parent entity governing mission-critical IT infrastructure consulting, NAS/SAN/DAS enterprise storage architecture, and integrated group deployments alongside AnexGATE.',
     contactEmail: 'info@sssl.co.in',
     accent: 'purple',
   },
@@ -78,12 +81,12 @@ export const GROUP_COMPANIES: GroupCompany[] = [
     id: 'anexsecure',
     name: 'AnexSECURE',
     legalEntity: 'Anexsecure Security Solutions Pvt. Ltd.',
-    relationship: 'Sister Brand',
+    relationship: 'Group Division',
     domain: 'anexsecure.com',
-    url: 'https://anexsecure.com/',
+    internalHref: '/ecosystem#anexsecure',
     focus: 'Electronic Surveillance, Intrusion Alarms & Physical Access Control',
     description:
-      'Dedicated physical and electronic security systems integrator delivering turnkey IP CCTV surveillance, intrusion detection, access control systems, commissioning, and pan-India AMC services.',
+      'Physical and electronic security division complementing AnexGATE cyber defense with IP CCTV surveillance, intrusion detection, access control systems, commissioning, and pan-India AMC execution.',
     contactEmail: 'info@anexsecure.com',
     accent: 'red',
   },
@@ -91,12 +94,12 @@ export const GROUP_COMPANIES: GroupCompany[] = [
     id: 'anextech',
     name: 'AnexTECH',
     legalEntity: 'Anextech Electronics Manufacturing Private Limited',
-    relationship: 'Sister Brand',
+    relationship: 'Group Division',
     domain: 'anextech.co.in',
-    url: 'https://anextech.co.in/',
+    internalHref: '/ecosystem#anextech',
     focus: 'Custom Electronics Engineering & Specialized Hardware Manufacturing',
     description:
-      'Electronic equipment and specialized industrial hardware manufacturing division supporting custom device engineering alongside group hardware lines.',
+      'Electronics engineering and manufacturing arm building specialized commercial hardware devices integrated within the wider SSSPL and AnexGATE technology group.',
     contactEmail: 'info@anextech.co.in',
     accent: 'purple',
   },
@@ -104,12 +107,12 @@ export const GROUP_COMPANIES: GroupCompany[] = [
     id: 'anexvm',
     name: 'AnexVM',
     legalEntity: 'Automated Volumetric Measurement Systems (Backed by SSSPL)',
-    relationship: 'Sister Brand',
+    relationship: 'Group Division',
     domain: 'anexvm.co.in',
-    url: 'https://anexvm.co.in/',
+    internalHref: '/ecosystem#anexvm',
     focus: 'Volumetric Weight Measurement Machines for Logistics & Warehousing',
     description:
-      'Specialized industrial measurement hardware combining ultrasonic sensors and barcode scanning with cloud parcel-tracking dashboards to automate dimensional weight calculation across logistics, e-commerce, and fulfillment warehouses.',
+      'Industrial dimensioning hardware pairing ultrasonic sensors and barcode scanning with cloud parcel analytics across fulfillment centers—operating across networks secured by AnexGATE SD-WAN.',
     contactEmail: 'info@sssl.co.in',
     accent: 'green',
   },
@@ -126,27 +129,27 @@ export const PARTNER_PROGRAM_TIERS: PartnerTierInfo[] = [
     title: 'Managed Service Providers & ISPs',
     audience: 'Telecom operators & regional bandwidth providers',
     benefits: [
-      'Deploy multi-WAN bonded ACE SD-WAN links and centralized management via AnexConnect',
-      'Bundled failover reliability across fiber, broadband, and LTE backup lines',
-      'Zero-Touch Deployment workflows (AnexHub) minimizing branch turn-up effort',
+      'Deliver multi-WAN bonded ACE SD-WAN circuits with centralized visibility via AnexConnect',
+      'Combine fiber broadband and LTE cellular failover for near-continuous uptime',
+      'Streamline remote branch turn-ups with Zero-Touch Deployment via AnexHub',
     ],
   },
   {
     title: 'System Integrators & Value-Added Resellers',
     audience: 'Enterprise IT, campus, and industrial integration partners',
     benefits: [
-      'Full Make in India – Class 1 OEM eligibility for public-sector and regulated bids',
-      'Pre-sales architecture assistance and direct technical support from Bengaluru engineering',
-      'Structured access to partner enablement and technical configuration resources',
+      'Full Make in India – Class 1 OEM positioning for regulated and public tenders',
+      'Direct pre-sales architecture support from Bengaluru engineering teams',
+      'Structured technical enablement across perimeter security and switching topology design',
     ],
   },
   {
-    title: 'Public Sector & GeM Procurement',
-    audience: 'Government departments, utilities & state IT corporations',
+    title: 'Public Sector & GeM Alignment',
+    audience: 'Government directorates, utilities & state IT corporations',
     benefits: [
-      'Aligned with Indian public procurement guidelines and Government e-Marketplace (GeM) channels',
-      'Specific project empanelment credentials available upon request [Requires Company Confirmation per tender]',
-      'Indigenous R&D control across routing, firewalling, and reporting software',
+      'Aligned with domestic public procurement criteria and Government e-Marketplace (GeM) channels',
+      'Model-specific compliance dossiers furnished upon formal tender enquiry',
+      'Domestic software ownership across routing, firewalling, and telemetry reporting',
     ],
   },
 ];

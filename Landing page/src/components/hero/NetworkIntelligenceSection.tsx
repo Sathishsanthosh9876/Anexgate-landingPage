@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
-import { ShieldAlert, Radio, Router, ShieldCheck, Cloud, Server, ArrowRight } from 'lucide-react';
+import { ShieldAlert, Radio, Router, ShieldCheck, Cloud, Server, ArrowUpRight } from 'lucide-react';
+import { ANEXDRAW_URL } from '@/data/ecosystem';
 
 type ScenarioId = 'normal' | 'failover' | 'intrusion' | 'guest';
 
@@ -16,7 +16,6 @@ interface ScenarioState {
   tunnelStatus: string;
   firewallVerdict: string;
   cloudStatus: string;
-  primaryLinkActive: boolean;
   lteBackupActive: boolean;
   alertBlocked: boolean;
 }
@@ -28,12 +27,11 @@ const SCENARIOS: ScenarioState[] = [
     badge: 'GREEN TELEMETRY',
     headline: 'Branches routed over primary fiber + encrypted IPsec tunnels to HQ USG',
     detail:
-      'ACE SD-WAN monitors link quality in real time while USG applies stateful firewalling, IPS, and web policies across outbound sessions.',
+      'ACE SD-WAN monitors link quality continuously while USG applies stateful firewalling, IPS, and web policies across outbound sessions.',
     branchStatus: 'Fiber WAN1 Active · LTE Standby',
     tunnelStatus: 'IPsec AES Tunnel Up',
     firewallVerdict: 'PERMITTED · DPI Clean',
     cloudStatus: 'AnexConnect Fleet Synced',
-    primaryLinkActive: true,
     lteBackupActive: false,
     alertBlocked: false,
   },
@@ -48,7 +46,6 @@ const SCENARIOS: ScenarioState[] = [
     tunnelStatus: 'IPsec Rerouted via LTE',
     firewallVerdict: 'CONTINUITY PRESERVED',
     cloudStatus: 'Failover Logged in AnexConnect',
-    primaryLinkActive: false,
     lteBackupActive: true,
     alertBlocked: false,
   },
@@ -63,7 +60,6 @@ const SCENARIOS: ScenarioState[] = [
     tunnelStatus: 'DMZ Policy Enforced',
     firewallVerdict: 'BLOCKED BY USG IPS',
     cloudStatus: 'Security Event Audited',
-    primaryLinkActive: true,
     lteBackupActive: false,
     alertBlocked: true,
   },
@@ -78,7 +74,6 @@ const SCENARIOS: ScenarioState[] = [
     tunnelStatus: 'Guest VLAN Segregated',
     firewallVerdict: 'NO INTERNAL LAN BRIDGE',
     cloudStatus: 'AAA Accounting Recorded',
-    primaryLinkActive: true,
     lteBackupActive: false,
     alertBlocked: false,
   },
@@ -88,25 +83,31 @@ export default function NetworkIntelligenceSection() {
   const [scenarioId, setScenarioId] = useState<ScenarioId>('normal');
   const current = SCENARIOS.find((s) => s.id === scenarioId) || SCENARIOS[0];
 
+  const streamColor = current.alertBlocked
+    ? '#E11D48'
+    : current.lteBackupActive
+    ? '#F59E0B'
+    : '#10B981';
+
   return (
-    <section id="network-intelligence" className="reveal-section py-16 md:py-24 bg-[#070A12] border-b border-white/10">
+    <section id="network-intelligence" className="py-12 md:py-16 bg-[#070A12]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
           <div>
             <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#10B981] font-semibold">
               Network Intelligence Visualisation
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
-              See How Every Edge Node Communicates
+              Live NOC Telemetry Path Deck
             </h2>
           </div>
           <p className="text-sm text-slate-300 max-w-md leading-relaxed">
-            Simulate operational network states interactively across branch ACE routers, encrypted VPN tunnels,
-            headquarters USG firewalls, cloud management, and OT endpoints.
+            Trigger operational events below to watch how branch routers, encrypted tunnels, USG firewalls, and
+            AnexConnect NMS react in real time.
           </p>
         </div>
 
-        {/* Scenario Mode Selector */}
+        {/* Scenario Mode Tabs */}
         <div className="flex flex-wrap gap-2 mb-6">
           {SCENARIOS.map((sc) => {
             const active = sc.id === current.id;
@@ -115,11 +116,11 @@ export default function NetworkIntelligenceSection() {
                 key={sc.id}
                 type="button"
                 onClick={() => setScenarioId(sc.id)}
-                className={`px-4 py-2.5 rounded-xl text-xs font-semibold border transition-all ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
                   active
                     ? sc.id === 'intrusion'
                       ? 'bg-[#E11D48]/20 text-white border-[#E11D48]'
-                      : 'bg-[#0C172B] text-white border-[#0A9CFF] shadow-[0_0_16px_rgba(10,156,255,0.2)]'
+                      : 'bg-[#0C172B] text-white border-[#10B981]'
                     : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white'
                 }`}
               >
@@ -129,100 +130,100 @@ export default function NetworkIntelligenceSection() {
           })}
         </div>
 
-        {/* Interactive Topology Visualization Surface */}
-        <div className="rounded-2xl cyber-card p-6 sm:p-8 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-white/10">
+        {/* Connected NOC Deck (.noc-deck scales in smoothly on scroll, Zero Card Hover) */}
+        <div className="noc-deck rounded-2xl bg-[#050811] border border-white/15 p-6 sm:p-8 lg:p-10 space-y-8 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
             <div>
               <span
-                className={`inline-flex items-center gap-1.5 text-[11px] font-mono uppercase px-2.5 py-0.5 rounded border ${
+                className={`inline-flex items-center gap-1.5 text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full border ${
                   current.alertBlocked
-                    ? 'text-[#E11D48] bg-[#E11D48]/10 border-[#E11D48]/30'
-                    : 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/30'
+                    ? 'text-[#E11D48] bg-[#E11D48]/10 border-[#E11D48]/35'
+                    : 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/35'
                 }`}
               >
-                <Radio className="w-3 h-3" />
-                {current.badge}
+                <Radio className="w-3 h-3 animate-pulse" />
+                <span>{current.badge}</span>
               </span>
               <h3 className="text-lg sm:text-xl font-bold text-white mt-2">{current.headline}</h3>
               <p className="text-xs sm:text-sm text-slate-300 mt-1">{current.detail}</p>
             </div>
-            <Link
-              href="/learning-lab#simulator"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-[#0A9CFF] text-white hover:text-[#05070B] text-xs font-bold shrink-0 transition-colors"
+            <a
+              href={ANEXDRAW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#10B981] text-white hover:text-[#05070B] text-xs font-bold shrink-0 transition-colors"
             >
-              <span>Test in Full Simulator</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
+              <span>Practice in AnexDRAW</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
 
-          {/* 4-Stage Topology Visual Flow */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
-            {/* Node 1: Branch Office & ACE SD-WAN */}
-            <div className="p-4 rounded-xl bg-[#070B14] border border-white/10 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <Router className="w-5 h-5 text-[#38BDF8]" />
-                <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                    current.lteBackupActive
-                      ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30'
-                      : 'bg-[#10B981]/15 text-[#10B981]'
-                  }`}
-                >
-                  {current.lteBackupActive ? 'LTE FAILOVER' : 'PRIMARY WAN'}
-                </span>
-              </div>
-              <h4 className="text-sm font-bold text-white">Branch + ACE SD-WAN</h4>
-              <p className="text-[11px] font-mono text-slate-300">{current.branchStatus}</p>
-            </div>
-
-            {/* Node 2: Encrypted VPN / Tunnel Fabric */}
-            <div className="p-4 rounded-xl bg-[#070B14] border border-white/10 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <Server className="w-5 h-5 text-[#8B5CF6]" />
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#8B5CF6]/15 text-[#8B5CF6]">
-                  TUNNEL PLANE
-                </span>
-              </div>
-              <h4 className="text-sm font-bold text-white">IPsec / SSL VPN &amp; AnexHub</h4>
-              <p className="text-[11px] font-mono text-slate-300">{current.tunnelStatus}</p>
-            </div>
-
-            {/* Node 3: HQ USG Firewall */}
-            <div
-              className={`p-4 rounded-xl bg-[#070B14] border space-y-2.5 transition-colors ${
-                current.alertBlocked ? 'border-[#E11D48]' : 'border-white/10'
-              }`}
+          {/* True Conduit-Connected Circular Hub Diagram (No Rectangular Box Cards) */}
+          <div className="relative">
+            {/* Desktop Horizontal Animated Data Stream Line */}
+            <svg
+              className="hidden md:block absolute top-11 left-[12%] w-[76%] h-6 pointer-events-none"
+              viewBox="0 0 800 24"
+              preserveAspectRatio="none"
+              aria-hidden="true"
             >
-              <div className="flex items-center justify-between">
-                {current.alertBlocked ? (
-                  <ShieldAlert className="w-5 h-5 text-[#E11D48]" />
-                ) : (
-                  <ShieldCheck className="w-5 h-5 text-[#10B981]" />
-                )}
-                <span
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded ${
-                    current.alertBlocked
-                      ? 'bg-[#E11D48]/20 text-[#E11D48]'
-                      : 'bg-[#10B981]/15 text-[#10B981]'
-                  }`}
-                >
-                  USG INSPECTION
-                </span>
-              </div>
-              <h4 className="text-sm font-bold text-white">HQ Unified Security Gateway</h4>
-              <p className="text-[11px] font-mono text-slate-300">{current.firewallVerdict}</p>
-            </div>
+              <line x1="0" y1="12" x2="800" y2="12" stroke="rgba(255,255,255,0.12)" strokeWidth="2" />
+              <line
+                x1="0"
+                y1="12"
+                x2="800"
+                y2="12"
+                stroke={streamColor}
+                strokeWidth="2.5"
+                strokeDasharray="10 10"
+                className="animate-packet-dash"
+              />
+            </svg>
 
-            {/* Node 4: Cloud AnexConnect & Protected OT/ERP */}
-            <div className="p-4 rounded-xl bg-[#070B14] border border-white/10 space-y-2.5">
-              <div className="flex items-center justify-between">
-                <Cloud className="w-5 h-5 text-[#0A9CFF]" />
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#0A9CFF]/15 text-[#38BDF8]">
-                  ORCHESTRATION
-                </span>
-              </div>
-              <h4 className="text-sm font-bold text-white">Cloud NMS &amp; Protected Core</h4>
-              <p className="text-[11px] font-mono text-slate-300">{current.cloudStatus}</p>
+            <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-center">
+              {[
+                {
+                  title: 'Branch + ACE SD-WAN',
+                  status: current.branchStatus,
+                  ring: current.lteBackupActive ? '#F59E0B' : '#38BDF8',
+                  icon: <Router className="w-6 h-6 text-[#38BDF8]" />,
+                },
+                {
+                  title: 'IPsec / SSL VPN Mesh',
+                  status: current.tunnelStatus,
+                  ring: '#8B5CF6',
+                  icon: <Server className="w-6 h-6 text-[#8B5CF6]" />,
+                },
+                {
+                  title: 'HQ USG Firewall',
+                  status: current.firewallVerdict,
+                  ring: current.alertBlocked ? '#E11D48' : '#10B981',
+                  icon: current.alertBlocked ? (
+                    <ShieldAlert className="w-6 h-6 text-[#E11D48]" />
+                  ) : (
+                    <ShieldCheck className="w-6 h-6 text-[#10B981]" />
+                  ),
+                },
+                {
+                  title: 'Cloud NMS & Protected Core',
+                  status: current.cloudStatus,
+                  ring: '#0A9CFF',
+                  icon: <Cloud className="w-6 h-6 text-[#0A9CFF]" />,
+                },
+              ].map((node) => (
+                <div key={node.title} className="flex flex-col items-center space-y-3">
+                  <div
+                    className="w-[88px] h-[88px] rounded-full bg-[#090F1E] border-2 flex items-center justify-center shadow-[0_0_26px_rgba(0,0,0,0.75)]"
+                    style={{ borderColor: node.ring }}
+                  >
+                    {node.icon}
+                  </div>
+                  <div>
+                    <h4 className="text-sm font-bold text-white">{node.title}</h4>
+                    <p className="text-[11px] font-mono text-slate-300 mt-1">{node.status}</p>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

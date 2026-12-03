@@ -2,7 +2,8 @@ import React from 'react';
 import Link from 'next/link';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import { ShieldAlert, ArrowRight } from 'lucide-react';
+import { ANEXDRAW_URL } from '@/data/ecosystem';
+import { ShieldAlert, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export default function NotFound() {
   return (
@@ -27,12 +28,15 @@ export default function NotFound() {
               <span>Explore Homepage</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
-            <Link
-              href="/learning-lab"
-              className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white"
+            <a
+              href={ANEXDRAW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white inline-flex items-center gap-1.5"
             >
-              Open Learning Lab
-            </Link>
+              <span>Open AnexDRAW Lab</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
       </main>

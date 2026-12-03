@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
+import PageTransition from '@/components/PageTransition';
+import ScrollToTop from '@/components/ScrollToTop';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://anexgate.com'),
@@ -31,9 +33,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark scroll-smooth">
+    <html lang="en" className="dark">
       <body className="min-h-screen bg-[#05070B] font-sans text-slate-100 antialiased selection:bg-[#0A9CFF]/40 selection:text-white">
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <PageTransition>{children}</PageTransition>
+          <ScrollToTop />
+        </SmoothScroll>
       </body>
     </html>
   );

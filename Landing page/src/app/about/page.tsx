@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import AboutContent from '@/components/about/AboutContent';
 
 export const metadata: Metadata = {
-  title: 'About AnexGATE | Make in India Class-1 OEM Since 2004',
+  title: 'Who We Are | AnexGATE Make in India Class-1 OEM Since 2004',
   description:
     'Founded in 2004 by Rahul Gupta under SSSPL in Bengaluru, AnexGATE builds indigenous Unified Security Gateways, ACE SD-WAN routers, and cloud networking software.',
 };

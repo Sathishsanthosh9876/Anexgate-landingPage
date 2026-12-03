@@ -2,19 +2,19 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
-import LearningLabContent from '@/components/learning-lab/LearningLabContent';
+import AnexDrawLauncher from '@/components/AnexDrawLauncher';
 
 export const metadata: Metadata = {
-  title: 'Learning Lab | Interactive Networking & PCB Explorer',
+  title: 'Learning Lab | AnexDRAW Interactive Studio',
   description:
-    'Explore 15 networking devices and an educational PCB component teardown, build topologies in a browser network simulator, and master subnetting, VLANs & firewalls.',
+    'Launch AnexDRAW Learning Studio for interactive network topology simulation, packet walkthroughs, quizzes, and CIDR tools.',
 };
 
 export default function LearningLabPage() {
   return (
     <>
       <Navigation />
-      <LearningLabContent />
+      <AnexDrawLauncher heading="Opening AnexDRAW Learning Lab" />
       <Footer />
     </>
   );

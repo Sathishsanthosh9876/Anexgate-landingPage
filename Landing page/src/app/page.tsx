@@ -19,12 +19,12 @@ export default function HomePage() {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: COMPANY_INFO.brandName,
-    url: COMPANY_INFO.websiteUrl,
+    url: `https://${COMPANY_INFO.websiteDomain}`,
     foundingDate: COMPANY_INFO.foundedYear,
     parentOrganization: {
       '@type': 'Organization',
       name: COMPANY_INFO.parentCompany,
-      url: 'https://sssl.co.in',
+      url: 'https://anexgate.com/ecosystem#ssspl',
     },
     address: {
       '@type': 'PostalAddress',

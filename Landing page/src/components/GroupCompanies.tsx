@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ExternalLink, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 const PARTNER_CATEGORIES = [
   {
@@ -34,37 +34,37 @@ const GROUP_COMPANIES = [
     name: 'SSSPL',
     role: 'Parent Entity',
     description:
-      'Smile Security and Surveillance Pvt. Ltd. — the parent organisation established in 2004, headquartered in Bangalore.',
-    url: 'https://sssl.co.in/',
+      'Smile Security and Surveillance Pvt. Ltd. — the parent organisation established in 2004, headquartered in Bangalore (sssl.co.in).',
+    href: '/ecosystem#ssspl',
   },
   {
     name: 'AnexSECURE',
     role: 'Security Services',
     description:
-      'Complementary cybersecurity consultancy, assessments, and managed security services.',
-    url: 'https://anexsecure.com/',
+      'Complementary cybersecurity consultancy, assessments, and managed security services (anexsecure.com).',
+    href: '/ecosystem#anexsecure',
   },
   {
     name: 'AnexTECH',
     role: 'IT Infrastructure',
     description:
-      'IT infrastructure integration, hardware deployment, and enterprise technical support.',
-    url: 'https://anextech.co.in/',
+      'IT infrastructure integration, hardware deployment, and enterprise technical support (anextech.co.in).',
+    href: '/ecosystem#anextech',
   },
   {
     name: 'AnexVM',
     role: 'Virtualisation & Cloud',
     description:
-      'Virtualisation and cloud-focused infrastructure offerings within the group ecosystem.',
-    url: 'https://anexvm.co.in/',
+      'Virtualisation and cloud-focused infrastructure offerings within the group ecosystem (anexvm.co.in).',
+    href: '/ecosystem#anexvm',
   },
 ];
 
 export default function GroupCompanies() {
   return (
-    <section className="py-20 bg-slate-50 border-b border-slate-200">
+    <section className="py-14 md:py-16 bg-slate-50 border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="max-w-3xl mb-12">
+        <div className="max-w-3xl mb-10">
           <p className="text-xs font-mono uppercase tracking-widest text-[#6A0DFF] mb-2">
             Group Ecosystem
           </p>
@@ -79,11 +79,9 @@ export default function GroupCompanies() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {GROUP_COMPANIES.map((company) => (
-            <a
+            <Link
               key={company.name}
-              href={company.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={company.href}
               className="group p-6 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
@@ -91,15 +89,15 @@ export default function GroupCompanies() {
                   <span className="text-xs font-mono uppercase tracking-wider text-[#0284C7]">
                     {company.role}
                   </span>
-                  <ExternalLink className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] transition-colors" />
                 </div>
                 <h3 className="text-xl font-bold text-slate-900 mb-2">{company.name}</h3>
                 <p className="text-sm text-slate-600 leading-relaxed">{company.description}</p>
               </div>
               <span className="mt-5 inline-block text-xs font-semibold text-[#0284C7]">
-                Visit official website →
+                Explore group profile →
               </span>
-            </a>
+            </Link>
           ))}
         </div>
 

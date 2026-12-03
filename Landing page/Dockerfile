@@ -3,7 +3,9 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 
+ARG NEXT_PUBLIC_ANEXDRAW_URL=http://localhost:4000
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_PUBLIC_ANEXDRAW_URL=${NEXT_PUBLIC_ANEXDRAW_URL}
 
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -20,7 +22,9 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV PORT=3000
+ARG NEXT_PUBLIC_ANEXDRAW_URL=http://localhost:4000
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV NEXT_PUBLIC_ANEXDRAW_URL=${NEXT_PUBLIC_ANEXDRAW_URL}
 
 RUN addgroup -S nodejs && adduser -S nextjs -G nodejs
 

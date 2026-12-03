@@ -15,9 +15,25 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background-color: #05070b;
   color: #f8fafc;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
@@ -41,51 +57,124 @@ textarea:focus-visible,
 /* Precision Command Center Grid */
 .cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(10, 156, 255, 0.065) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 156, 255, 0.065) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(to right, rgba(10, 156, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 156, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .gradient-hero-glow {
   background:
-    radial-gradient(ellipse at 18% 15%, rgba(225, 29, 72, 0.13) 0%, transparent 42%),
-    radial-gradient(ellipse at 82% 25%, rgba(10, 156, 255, 0.16) 0%, transparent 48%),
-    radial-gradient(ellipse at 52% 85%, rgba(139, 92, 246, 0.13) 0%, transparent 46%),
-    linear-gradient(160deg, #05070b 0%, #080d17 55%, #05070b 100%);
+    radial-gradient(ellipse at 16% 18%, rgba(225, 29, 72, 0.14) 0%, transparent 42%),
+    radial-gradient(ellipse at 78% 28%, rgba(10, 156, 255, 0.19) 0%, transparent 48%),
+    radial-gradient(ellipse at 52% 84%, rgba(139, 92, 246, 0.14) 0%, transparent 46%),
+    linear-gradient(165deg, #04060a 0%, #070c16 55%, #05070b 100%);
 }
 
-/* Disciplined Enterprise Glass Surface */
+/* App Router Route Page Transition (GPU-only, zero blur lag) */
+@keyframes pageEnterSmooth {
+  0% {
+    opacity: 0.9;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-route-enter {
+  animation: pageEnterSmooth 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
+}
+
+/* Static glass panels */
 .cyber-card {
-  background: linear-gradient(155deg, rgba(14, 21, 38, 0.86), rgba(7, 10, 18, 0.94));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: linear-gradient(155deg, rgba(14, 21, 38, 0.9), rgba(7, 10, 18, 0.96));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 36px -14px rgba(0, 0, 0, 0.72);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.cyber-card:hover {
-  border-color: rgba(10, 156, 255, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 18px 42px -14px rgba(10, 156, 255, 0.22);
-  transform: translateY(-2px);
+.cyber-card-red {
+  border-color: rgba(225, 29, 72, 0.28);
 }
 
-.cyber-card-red:hover {
-  border-color: rgba(225, 29, 72, 0.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 42px -14px rgba(225, 29, 72, 0.22);
+.cyber-card-purple {
+  border-color: rgba(139, 92, 246, 0.28);
 }
 
-.cyber-card-purple:hover {
-  border-color: rgba(139, 92, 246, 0.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 42px -14px rgba(139, 92, 246, 0.22);
+.cyber-card-green {
+  border-color: rgba(16, 185, 129, 0.28);
 }
 
-.cyber-card-green:hover {
-  border-color: rgba(16, 185, 129, 0.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 42px -14px rgba(16, 185, 129, 0.2);
+/* Distinct Per-Section Card Architecture */
+.cmd-monolith {
+  background: linear-gradient(180deg, rgba(11, 17, 30, 0.88) 0%, rgba(5, 8, 15, 0.96) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
-/* Gradient Border Beam */
+.cmd-blade {
+  background: linear-gradient(145deg, rgba(14, 22, 39, 0.94) 0%, rgba(6, 10, 19, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-width: 3px;
+  box-shadow: 0 16px 36px -16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.cmd-dossier {
+  background: linear-gradient(160deg, rgba(12, 19, 34, 0.92), rgba(7, 11, 20, 0.97));
+  border: 1px solid rgba(139, 92, 246, 0.24);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%);
+}
+
+.cmd-spine-slab {
+  background: linear-gradient(90deg, rgba(13, 21, 38, 0.82) 0%, rgba(7, 10, 18, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.cmd-ledger-row {
+  background: linear-gradient(90deg, rgba(12, 19, 34, 0.72), rgba(7, 10, 18, 0.52));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 3D True Perspective Flip Cards (Touch + Click + Fine Pointer Hover) */
+.anex-flip-wrap {
+  perspective: 1200px;
+}
+
+.anex-flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-flip-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .anex-flip-wrap:hover .anex-flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.anex-flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.anex-flip-back {
+  transform: rotateY(180deg);
+}
+
+/* Continuous Ambient Border Beam */
 @keyframes borderFlow {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
@@ -111,6 +200,28 @@ textarea:focus-visible,
   pointer-events: none;
 }
 
+@keyframes scanSweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  20% { opacity: 0.9; }
+  80% { opacity: 0.9; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+.cmd-scan-line {
+  animation: scanSweep 5.5s ease-in-out infinite;
+}
+
+@keyframes pulseTravel {
+  0% { left: -8%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: 105%; opacity: 0; }
+}
+
+.cmd-beam-pulse {
+  animation: pulseTravel 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Typography Gradients */
 .text-gradient-tricolor {
   background: linear-gradient(135deg, #38bdf8 0%, #8b5cf6 52%, #f43f5e 100%);
@@ -124,11 +235,24 @@ textarea:focus-visible,
   -webkit-text-fill-color: transparent;
 }
 
-/* Subtle Packet Dash Animation */
+/* Smooth Ambient Packet Flow */
 @keyframes dash {
   to {
     stroke-dashoffset: -40;
   }
+}
+
+.animate-packet-dash {
+  animation: dash 1.8s linear infinite;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spinSlow 36s linear infinite;
 }
 
 /* Reduced Motion Accessibility */

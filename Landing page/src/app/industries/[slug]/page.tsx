@@ -96,7 +96,7 @@ export default function IndustryDetailPage({ params }: { params: { slug: string 
             href="/work-with-us"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white font-bold text-xs sm:text-sm hover:brightness-110 transition-all"
           >
-            <span>Talk to Our Experts</span>
+            <span>Collaborate With Us</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

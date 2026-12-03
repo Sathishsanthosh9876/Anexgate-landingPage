@@ -10,42 +10,45 @@ export default function IndustrySolutionsSection() {
   const current = INDUSTRIES.find((ind) => ind.slug === selectedSlug) || INDUSTRIES[0];
 
   return (
-    <section id="industries" className="reveal-section py-16 md:py-24 border-b border-white/10">
+    <section id="industries" className="py-12 md:py-16 bg-[#05070B] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
             <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#8B5CF6] font-semibold">
               Solutions By Industry
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
-              Select Your Sector Architecture
+              Sector-Specific Blueprint Dossiers
             </h2>
           </div>
           <p className="text-sm text-slate-300 max-w-md leading-relaxed">
-            Switch industries to inspect sector-specific connectivity risks, compliance mandates, and matching
-            AnexGATE platforms.
+            Select any of our 9 core verticals to view targeted perimeter threats, visual topology flows, and
+            recommended AnexGATE architectures.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Interactive Industry Selector List */}
-          <div className="lg:col-span-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2">
-            {INDUSTRIES.map((ind) => {
+          {/* Left Sector Index */}
+          <div className="ind-rail-left lg:col-span-4 border border-white/10 bg-[#070B14] divide-y divide-white/10">
+            {INDUSTRIES.map((ind, idx) => {
               const active = ind.slug === current.slug;
               return (
                 <button
                   key={ind.slug}
                   type="button"
                   onClick={() => setSelectedSlug(ind.slug)}
-                  className={`text-left px-4 py-3 rounded-xl border transition-all flex items-center justify-between gap-2 ${
+                  className={`w-full text-left px-4 py-3 flex items-center justify-between gap-2 border-l-2 transition-colors ${
                     active
-                      ? 'bg-[#0E182D] border-[#0A9CFF] text-white shadow-[0_0_20px_rgba(10,156,255,0.2)]'
-                      : 'bg-white/[0.03] border-white/10 text-slate-300 hover:text-white hover:bg-white/[0.06]'
+                      ? 'bg-[#0F1B33] text-white border-l-[#38BDF8]'
+                      : 'bg-transparent text-slate-300 border-l-transparent hover:text-white'
                   }`}
                 >
-                  <span className="text-xs sm:text-sm font-semibold truncate">{ind.name}</span>
+                  <span className="flex items-center gap-3 text-xs sm:text-sm font-semibold truncate">
+                    <span className="text-[10px] font-mono text-slate-500">{String(idx + 1).padStart(2, '0')}</span>
+                    <span className="truncate">{ind.name}</span>
+                  </span>
                   <span
-                    className={`w-2 h-2 rounded-full shrink-0 ${
+                    className={`w-1.5 h-1.5 rounded-full shrink-0 ${
                       active ? 'bg-[#10B981]' : 'bg-slate-600'
                     }`}
                   />
@@ -54,8 +57,8 @@ export default function IndustrySolutionsSection() {
             })}
           </div>
 
-          {/* Live Dynamic Industry Architecture Panel */}
-          <div className="lg:col-span-8 rounded-2xl cyber-card p-6 sm:p-8 space-y-6">
+          {/* Right Tactical Blueprint Dossier with Dynamic Sector Infographic */}
+          <div className="ind-dossier-right lg:col-span-8 cmd-dossier p-6 sm:p-8 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
               <div>
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#38BDF8]">
@@ -68,7 +71,7 @@ export default function IndustrySolutionsSection() {
               </div>
               <Link
                 href={`/industries/${current.slug}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white/10 hover:bg-[#0A9CFF] text-white hover:text-[#05070B] text-xs font-bold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] text-xs font-bold transition-colors"
               >
                 <span>Open Sector Blueprint</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -77,13 +80,49 @@ export default function IndustrySolutionsSection() {
 
             <p className="text-sm text-slate-200 leading-relaxed">{current.summary}</p>
 
+            {/* Inline SVG Sector Flow Infographic */}
+            <div className="p-4 rounded-xl bg-[#04070E] border border-white/10">
+              <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400 mb-2">
+                Reference Deployment Flow · {current.name}
+              </div>
+              <svg viewBox="0 0 600 72" className="w-full h-auto" aria-hidden="true">
+                <rect x="6" y="14" width="160" height="44" rx="8" fill="#0B1324" stroke="#E11D48" strokeOpacity="0.6" />
+                <text x="86" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold">
+                  {current.name.split(' ')[0]} Edge Nodes
+                </text>
+                <text x="86" y="48" textAnchor="middle" fill="#94A3B8" fontSize="8" fontFamily="monospace">
+                  ENDPOINTS / BRANCHES
+                </text>
+
+                <line x1="166" y1="36" x2="218" y2="36" stroke="#38BDF8" strokeWidth="2" strokeDasharray="4 4" className="animate-packet-dash" />
+
+                <rect x="218" y="10" width="164" height="52" rx="8" fill="#0F1B33" stroke="#38BDF8" />
+                <text x="300" y="33" textAnchor="middle" fill="#38BDF8" fontSize="10" fontWeight="bold">
+                  {current.products[0]}
+                </text>
+                <text x="300" y="49" textAnchor="middle" fill="#CBD5E1" fontSize="8" fontFamily="monospace">
+                  INSPECT + SEGREGATE
+                </text>
+
+                <line x1="382" y1="36" x2="434" y2="36" stroke="#10B981" strokeWidth="2" strokeDasharray="4 4" className="animate-packet-dash" />
+
+                <rect x="434" y="14" width="160" height="44" rx="8" fill="#0B1324" stroke="#10B981" strokeOpacity="0.65" />
+                <text x="514" y="34" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="bold">
+                  Protected Core
+                </text>
+                <text x="514" y="48" textAnchor="middle" fill="#10B981" fontSize="8" fontFamily="monospace">
+                  AUDITED UPTIME
+                </text>
+              </svg>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="p-4 rounded-xl bg-[#070B14] border border-white/10">
+              <div className="p-4 bg-[#050811] border-l-2 border-l-[#E11D48] border border-white/10">
                 <h4 className="text-xs font-mono uppercase tracking-wider text-[#E11D48] font-bold mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" />
                   <span>Sector Challenges</span>
                 </h4>
-                <ul className="space-y-2">
+                <ul className="space-y-2.5">
                   {current.challenges.map((ch) => (
                     <li key={ch} className="text-xs text-slate-300 leading-relaxed flex items-start gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#E11D48] shrink-0 mt-1.5" />
@@ -93,7 +132,7 @@ export default function IndustrySolutionsSection() {
                 </ul>
               </div>
 
-              <div className="p-4 rounded-xl bg-[#070B14] border border-white/10">
+              <div className="p-4 bg-[#050811] border-l-2 border-l-[#10B981] border border-white/10">
                 <h4 className="text-xs font-mono uppercase tracking-wider text-[#10B981] font-bold mb-3 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4" />
                   <span>AnexGATE Solutions &amp; Fit</span>
@@ -115,7 +154,7 @@ export default function IndustrySolutionsSection() {
                     {current.products.map((prod) => (
                       <span
                         key={prod}
-                        className="px-2.5 py-1 rounded bg-[#0E182D] border border-[#0A9CFF]/30 text-[11px] font-mono text-[#38BDF8]"
+                        className="px-2.5 py-0.5 bg-[#0C172B] border border-[#0A9CFF]/30 text-[11px] font-mono text-[#38BDF8]"
                       >
                         {prod}
                       </span>

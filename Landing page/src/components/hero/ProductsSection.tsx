@@ -12,8 +12,11 @@ import {
   Wifi,
   Cpu,
   ArrowRight,
+  RotateCw,
+  CheckCircle2,
 } from 'lucide-react';
 import { PRODUCTS, ProductItem } from '@/data/products';
+import FlipCard from '@/components/ui/FlipCard';
 
 const FAMILIES = ['All', 'Firewalls & Gateways', 'SD-WAN & VPN', 'Cloud & Access', 'Industrial OT'] as const;
 
@@ -33,39 +36,21 @@ function getProductIcon(slug: string) {
       return <Globe className="w-5 h-5" />;
     case 'anexspot':
       return <Wifi className="w-5 h-5" />;
-    case 'ot-security':
     default:
       return <Cpu className="w-5 h-5" />;
   }
 }
 
-function getAccentStyles(accent: ProductItem['accent']) {
+function getAccentHex(accent: ProductItem['accent']) {
   switch (accent) {
     case 'red':
-      return {
-        border: 'hover:border-[#E11D48]/60',
-        badge: 'text-[#E11D48] bg-[#E11D48]/10 border-[#E11D48]/30',
-        icon: 'text-[#E11D48] bg-[#E11D48]/10 border-[#E11D48]/25',
-      };
+      return '#E11D48';
     case 'purple':
-      return {
-        border: 'hover:border-[#8B5CF6]/60',
-        badge: 'text-[#8B5CF6] bg-[#8B5CF6]/10 border-[#8B5CF6]/30',
-        icon: 'text-[#8B5CF6] bg-[#8B5CF6]/10 border-[#8B5CF6]/25',
-      };
+      return '#8B5CF6';
     case 'green':
-      return {
-        border: 'hover:border-[#10B981]/60',
-        badge: 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/30',
-        icon: 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/25',
-      };
-    case 'blue':
+      return '#10B981';
     default:
-      return {
-        border: 'hover:border-[#0A9CFF]/60',
-        badge: 'text-[#38BDF8] bg-[#0A9CFF]/10 border-[#0A9CFF]/30',
-        icon: 'text-[#38BDF8] bg-[#0A9CFF]/10 border-[#0A9CFF]/25',
-      };
+      return '#0A9CFF';
   }
 }
 
@@ -75,15 +60,15 @@ export default function ProductsSection() {
     selectedFamily === 'All' ? PRODUCTS : PRODUCTS.filter((p) => p.family === selectedFamily);
 
   return (
-    <section id="products" className="reveal-section py-16 md:py-24 bg-[#070A12] border-b border-white/10">
+    <section id="products" className="py-12 md:py-16 bg-[#070A12]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
           <div>
             <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] font-semibold">
-              Verified Portfolio · Explore Our Products
+              Our Platform · Interactive 3D Flip Cards
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
-              Enterprise Appliances &amp; Cloud Platforms
+            <h2 className="text-2xl sm:text-4xl font-bold text-white mt-1.5">
+              Enterprise Appliances &amp; Cloud Modules
             </h2>
           </div>
 
@@ -91,13 +76,13 @@ export default function ProductsSection() {
             href="/products"
             className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#38BDF8] hover:text-white transition-colors"
           >
-            <span>View Full Product Matrix</span>
+            <span>Explore Full Platform</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        {/* Category Filter Strip */}
-        <div className="flex flex-wrap gap-2 mb-8">
+        {/* Family Filter */}
+        <div className="flex flex-wrap gap-2 mb-6">
           {FAMILIES.map((family) => {
             const active = selectedFamily === family;
             return (
@@ -105,10 +90,10 @@ export default function ProductsSection() {
                 key={family}
                 type="button"
                 onClick={() => setSelectedFamily(family)}
-                className={`px-3.5 py-2 rounded-lg text-xs font-semibold border transition-all ${
+                className={`px-3.5 py-2 rounded-md text-xs font-mono uppercase tracking-wider border transition-colors ${
                   active
-                    ? 'bg-[#0A9CFF] text-[#05070B] border-[#38BDF8]'
-                    : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white hover:bg-white/[0.08]'
+                    ? 'bg-[#0A9CFF] text-[#05070B] border-[#38BDF8] font-bold'
+                    : 'bg-[#050811] text-slate-300 border-white/15 hover:text-white'
                 }`}
               >
                 {family}
@@ -117,53 +102,92 @@ export default function ProductsSection() {
           })}
         </div>
 
-        {/* Horizontal snap on mobile + crisp structured showcase on desktop */}
-        <div className="flex lg:grid lg:grid-cols-4 gap-5 overflow-x-auto lg:overflow-visible pb-4 lg:pb-0 snap-x snap-mandatory">
+        {/* 3D Interactive Flip Cards Grid (Hover on desktop + Tap/Enter on touch/keyboard) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {visibleProducts.map((prod) => {
-            const styles = getAccentStyles(prod.accent);
+            const accentHex = getAccentHex(prod.accent);
             return (
-              <article
-                key={prod.slug}
-                className={`min-w-[275px] sm:min-w-[300px] lg:min-w-0 snap-start rounded-2xl cyber-card ${styles.border} p-5 flex flex-col justify-between`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${styles.icon}`}>
-                      {getProductIcon(prod.slug)}
-                    </div>
-                    <span className={`text-[10px] font-mono uppercase px-2.5 py-0.5 rounded-full border ${styles.badge}`}>
-                      {prod.family}
-                    </span>
-                  </div>
+              <div key={prod.slug} className="product-blade">
+                <FlipCard
+                  heightClass="h-[315px]"
+                  accentColor={accentHex}
+                  ariaLabel={`${prod.shortName} interactive card. Activate to flip for capabilities.`}
+                  front={
+                    <>
+                      <div>
+                        <div className="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
+                          <div className="flex items-center gap-2">
+                            <span style={{ color: accentHex }}>{getProductIcon(prod.slug)}</span>
+                            <span className="text-[10px] font-mono text-slate-400">
+                              {prod.numberTag.split(' / ')[0]}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-1" aria-hidden="true">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-slate-600" />
+                          </div>
+                        </div>
 
-                  <h3 className="text-base font-bold text-white leading-snug mb-2">
-                    {prod.shortName}
-                  </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed mb-4">
-                    {prod.tagline}
-                  </p>
+                        <span className="text-[10px] font-mono uppercase tracking-wider" style={{ color: accentHex }}>
+                          {prod.family}
+                        </span>
+                        <h3 className="text-base font-bold text-white leading-snug mt-1 mb-2">
+                          {prod.shortName}
+                        </h3>
+                        <p className="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                          {prod.tagline}
+                        </p>
+                      </div>
 
-                  {/* Key hardware/edition indicator */}
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {prod.models.slice(0, 2).map((model) => (
-                      <span
-                        key={model}
-                        className="text-[10px] font-mono text-slate-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded"
+                      <div className="space-y-3">
+                        <div className="flex flex-wrap gap-1">
+                          {prod.models.slice(0, 2).map((model) => (
+                            <span
+                              key={model}
+                              className="text-[10px] font-mono text-slate-200 bg-[#05070B] border border-white/10 px-2 py-0.5 rounded"
+                            >
+                              {model}
+                            </span>
+                          ))}
+                        </div>
+                        <div className="pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-[#38BDF8]">
+                          <span>Flip for architecture</span>
+                          <RotateCw className="w-3.5 h-3.5" />
+                        </div>
+                      </div>
+                    </>
+                  }
+                  back={
+                    <>
+                      <div className="space-y-3">
+                        <div className="flex items-center justify-between pb-2 border-b border-white/10">
+                          <span className="text-xs font-bold text-white">{prod.shortName}</span>
+                          <span className="text-[10px] font-mono" style={{ color: accentHex }}>
+                            CAPABILITIES
+                          </span>
+                        </div>
+
+                        <ul className="space-y-2">
+                          {prod.capabilities.slice(0, 3).map((cap) => (
+                            <li key={cap} className="flex items-start gap-2 text-[11px] text-slate-200 leading-snug">
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#10B981] shrink-0 mt-0.5" />
+                              <span className="line-clamp-2">{cap}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <Link
+                        href={`/products/${prod.slug}`}
+                        className="w-full py-2.5 px-3 rounded-xl bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                       >
-                        {model}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <Link
-                  href={`/products/${prod.slug}`}
-                  className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono font-semibold text-[#38BDF8] hover:text-white transition-colors"
-                >
-                  <span>Explore Product</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </article>
+                        <span>Explore Product</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </>
+                  }
+                />
+              </div>
             );
           })}
         </div>

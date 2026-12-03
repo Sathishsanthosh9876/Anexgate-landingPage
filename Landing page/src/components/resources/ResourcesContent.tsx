@@ -1,27 +1,26 @@
 import React from 'react';
 import Link from 'next/link';
-import { BookOpen, FileText, Download, ExternalLink, ArrowRight, Terminal } from 'lucide-react';
-import { COMPANY_INFO } from '@/data/ecosystem';
+import { BookOpen, FileText, ArrowRight, ArrowUpRight, Terminal } from 'lucide-react';
+import { COMPANY_INFO, ANEXDRAW_URL } from '@/data/ecosystem';
 
 const DOCUMENTATION_ITEMS = [
   {
-    category: 'Official Portal',
-    title: 'AnexGATE Product Documentation Hub',
+    category: 'Official Portal Reference',
+    title: `Product Documentation Index (${COMPANY_INFO.docsDomain})`,
     description:
-      'Step-by-step appliance configuration guides, interface setups, VPN rules, and policy references maintained on docs.anexgate.com.',
-    actionLabel: 'Open docs.anexgate.com',
-    href: COMPANY_INFO.docsUrl,
+      'Configuration procedures, IPsec/SSL VPN walkthroughs, multi-WAN routing setup, and policy administration references for AnexGATE appliances.',
+    actionLabel: 'Practice in AnexDRAW Studio',
+    href: ANEXDRAW_URL,
     external: true,
-    status: 'LIVE ONLINE',
+    status: 'TECHNICAL REFERENCE',
   },
   {
     category: 'USG Datasheets',
     title: 'Unified Security Gateway Series (AG25 – AG5000 Plus)',
     description:
-      'Hardware specifications and model comparison sheets across tabletop SMB gateways and high-throughput data center firewalls.',
+      'Hardware specifications and model sizing matrices across tabletop SMB gateways and high-throughput data center firewalls.',
     actionLabel: 'Request AG Datasheets',
     href: '/work-with-us',
-    external: false,
     status: 'OFFICIAL REQUEST',
   },
   {
@@ -31,7 +30,6 @@ const DOCUMENTATION_ITEMS = [
       'Hardware specifications for ACE Classic, Classic Pro, Advanced, Pro Gigabit, and multi-SIM cellular LTE branch models.',
     actionLabel: 'Request ACE Datasheets',
     href: '/work-with-us',
-    external: false,
     status: 'OFFICIAL REQUEST',
   },
   {
@@ -41,46 +39,44 @@ const DOCUMENTATION_ITEMS = [
       'Central VPN concentrator tunnel capacity and IPSec/SSL remote access specifications for enterprise headquarters.',
     actionLabel: 'Request VPN Datasheets',
     href: '/work-with-us',
-    external: false,
     status: 'OFFICIAL REQUEST',
   },
   {
     category: 'Client Utilities',
-    title: 'Windows, macOS, Android & iOS VPN Clients + AnexDebug',
+    title: `Windows, macOS, Android & iOS VPN Clients + AnexDebug (${COMPANY_INFO.websiteDomain})`,
     description:
-      'Cross-platform remote VPN clients, AnexDebug diagnostics, and Captive Portal detection tools available via official AnexGATE downloads.',
-    actionLabel: 'Open anexgate.com',
-    href: COMPANY_INFO.websiteUrl,
-    external: true,
-    status: 'DOWNLOAD PORTAL',
+      'Cross-platform remote VPN client software, AnexDebug diagnostics, and Captive Portal detection tools available upon deployment onboarding.',
+    actionLabel: 'Collaborate With Support',
+    href: '/work-with-us',
+    status: 'DEPLOYMENT SUITE',
   },
   {
     category: 'Hands-On Learning',
-    title: 'AnexGATE Learning Lab & AnexDRAW Studio',
+    title: 'AnexDRAW Learning Studio',
     description:
-      'Interactive browser-based device & PCB explorer, network topology simulator, and diagramming workspace for engineers and students.',
-    actionLabel: 'Launch Learning Lab',
-    href: '/learning-lab',
-    external: false,
+      'Interactive topology templates, animated packet walkthroughs, student quiz mode, and IPv4 CIDR calculator inside AnexDRAW.',
+    actionLabel: 'Launch AnexDRAW Learning Lab',
+    href: ANEXDRAW_URL,
+    external: true,
     status: 'INTERACTIVE WEB',
   },
 ];
 
 export default function ResourcesContent() {
   return (
-    <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-12 pb-24">
+    <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-10 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="max-w-3xl mb-12">
+        <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] bg-[#0A9CFF]/10 border border-[#0A9CFF]/30 px-3 py-1 rounded-full">
             <BookOpen className="w-3.5 h-3.5" />
-            <span>Documentation &amp; Technical Resources</span>
+            <span>Architecture Briefs &amp; Technical Documentation</span>
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-4">
-            Verified Manuals, <span className="text-gradient-tricolor">Datasheets &amp; Tools</span>
+            Manuals, <span className="text-gradient-tricolor">Datasheets &amp; Utilities</span>
           </h1>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Access official documentation on docs.anexgate.com, request model-specific AG / ACE / VPN hardware
-            datasheets, or practice topologies inside the Learning Lab.
+            Review verified AnexGATE documentation series (<code className="text-white">{COMPANY_INFO.docsDomain}</code>),
+            request official AG / ACE / VPN hardware specification sheets, or practice architectures inside our Learning Lab.
           </p>
         </div>
 
@@ -103,15 +99,18 @@ export default function ResourcesContent() {
               </div>
 
               <div className="pt-4 border-t border-white/10">
-                {doc.external ? (
+                {'external' in doc && doc.external ? (
                   <a
                     href={doc.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-between w-full text-xs font-mono font-semibold text-[#38BDF8] hover:text-white"
                   >
-                    <span>{doc.actionLabel}</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-1.5">
+                      <Terminal className="w-3.5 h-3.5" />
+                      {doc.actionLabel}
+                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 ) : (
                   <Link

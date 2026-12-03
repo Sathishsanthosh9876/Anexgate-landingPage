@@ -1,6 +1,6 @@
 import React from 'react';
-import Link from 'next/link';
-import { Cpu, Network, BookOpen, ArrowRight } from 'lucide-react';
+import { Cpu, Network, BookOpen, ArrowUpRight } from 'lucide-react';
+import { ANEXDRAW_URL } from '@/data/ecosystem';
 
 export default function LearningLabIntro() {
   return (
@@ -23,12 +23,14 @@ export default function LearningLabIntro() {
             practise core networking concepts directly in your browser.
           </p>
           <div className="pt-2">
-            <Link
-              href="/learning-lab"
+            <a
+              href={ANEXDRAW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-gradient-to-r from-[#10B981] to-[#0A9CFF] hover:opacity-90 text-white font-semibold text-sm shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all"
             >
-              Explore the Learning Lab <ArrowRight className="w-4 h-4" />
-            </Link>
+              Launch AnexDRAW Learning Lab <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
 

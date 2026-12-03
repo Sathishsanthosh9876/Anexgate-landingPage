@@ -3,66 +3,125 @@ import Link from 'next/link';
 import { Building2, Shield, Cpu, MapPin, ArrowRight } from 'lucide-react';
 import { COMPANY_INFO } from '@/data/ecosystem';
 
+const HERITAGE_PILLARS = [
+  {
+    code: '01',
+    accent: '#E11D48',
+    icon: <Shield className="w-5 h-5 text-[#E11D48]" />,
+    title: `Founded ${COMPANY_INFO.foundedYear}`,
+    detail: 'Two decades focused on indigenous network security appliances & software.',
+  },
+  {
+    code: '02',
+    accent: '#10B981',
+    icon: <Cpu className="w-5 h-5 text-[#10B981]" />,
+    title: 'Class-1 OEM',
+    detail: 'Aligned with Make in India domestic value-addition & GeM procurement.',
+  },
+  {
+    code: '03',
+    accent: '#8B5CF6',
+    icon: <Building2 className="w-5 h-5 text-[#8B5CF6]" />,
+    title: 'In-House R&D',
+    detail: 'Direct Bengaluru engineering ownership of hardware, routing & UI software.',
+  },
+  {
+    code: '04',
+    accent: '#38BDF8',
+    icon: <MapPin className="w-5 h-5 text-[#38BDF8]" />,
+    title: 'Bengaluru & Delhi',
+    detail: 'Headquarters & North India branch office with dedicated sales & support.',
+  },
+];
+
+const MILESTONES = [
+  { year: '2004', label: 'AnexGATE Founded', sub: 'Initiated by MD Rahul Gupta', color: '#E11D48' },
+  { year: '2006+', label: 'SSSPL Integration Umbrella', sub: 'Bengaluru Corporate Platform', color: '#8B5CF6' },
+  { year: 'CLASS-1', label: 'Make in India OEM', sub: 'Domestic Hardware & R&D', color: '#10B981' },
+  { year: 'NOW', label: 'USG + ACE + Cloud Stack', sub: 'Perimeter, SD-WAN & Learning Lab', color: '#38BDF8' },
+];
+
 export default function TrustIntroSection() {
   return (
-    <section className="py-12 md:py-16 bg-[#070B14] border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+    <section className="py-12 md:py-16 bg-[#070A12] overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-5 space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#38BDF8] font-semibold">
-              Indian Engineering · Established {COMPANY_INFO.foundedYear}
+          {/* Left Typographic Manifesto */}
+          <div className="lg:col-span-5 space-y-3.5 trust-manifesto">
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#38BDF8] font-semibold">
+              <span className="w-6 h-px bg-[#38BDF8]" />
+              <span>Who We Are &amp; Origin</span>
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
-              Built Under <span className="text-gradient-cyan">SSSPL</span> for Mission-Critical Networks
+            <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight">
+              Flagship Cyber &amp; Edge Brand Under <span className="text-gradient-cyan">SSSPL</span>
             </h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Founded in {COMPANY_INFO.foundedYear} by {COMPANY_INFO.founderAndMd} and operating under{' '}
-              <strong className="text-white">{COMPANY_INFO.parentCompany}</strong>, AnexGATE owns end-to-end
-              design, firmware development, and support for enterprise cybersecurity and SD-WAN appliances.
+              Established in {COMPANY_INFO.foundedYear} by {COMPANY_INFO.founderAndMd} under{' '}
+              <strong className="text-white">{COMPANY_INFO.parentCompany}</strong>, AnexGATE anchors our group&apos;s
+              networking &amp; cybersecurity engineering—alongside specialized sister initiatives in physical security
+              (<strong className="text-slate-100">AnexSECURE</strong>), electronics manufacturing (<strong className="text-slate-100">AnexTECH</strong>), and automated logistics dimensioning (<strong className="text-slate-100">AnexVM</strong>).
             </p>
             <div className="pt-1">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-[#38BDF8] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#38BDF8] hover:text-white transition-colors"
               >
-                <span>About AnexGATE &amp; SSSPL Group</span>
+                <span>Explore Who We Are</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-            <div className="p-4 rounded-xl cyber-card">
-              <Shield className="w-5 h-5 text-[#E11D48] mb-2.5" />
-              <div className="text-sm font-bold text-white">Since {COMPANY_INFO.foundedYear}</div>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                Continuous focus on indigenous network security appliances &amp; software.
-              </p>
-            </div>
+          {/* Right Interlocking Architectural Monolith Grid */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-[1px] bg-white/10 border border-white/10">
+            {HERITAGE_PILLARS.map((item) => (
+              <div
+                key={item.code}
+                className="trust-pillar relative p-6 bg-[#070B14] overflow-hidden"
+              >
+                <span
+                  className="cmd-scan-line pointer-events-none absolute top-0 left-0 w-1/2 h-[2px]"
+                  style={{ background: `linear-gradient(90deg, transparent, ${item.accent}, transparent)` }}
+                  aria-hidden="true"
+                />
+                <span className="absolute top-2.5 right-3 text-[10px] font-mono text-slate-500">
+                  +{item.code}
+                </span>
 
-            <div className="p-4 rounded-xl cyber-card cyber-card-green">
-              <Cpu className="w-5 h-5 text-[#10B981] mb-2.5" />
-              <div className="text-sm font-bold text-white">Class-1 OEM</div>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                Aligned with Make in India domestic value-addition &amp; GeM procurement.
-              </p>
-            </div>
+                <div className="mb-3">{item.icon}</div>
+                <h3 className="text-base font-bold text-white">{item.title}</h3>
+                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
 
-            <div className="p-4 rounded-xl cyber-card cyber-card-purple">
-              <Building2 className="w-5 h-5 text-[#8B5CF6] mb-2.5" />
-              <div className="text-sm font-bold text-white">In-House R&amp;D</div>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                Direct Bengaluru engineering escalation &amp; custom security software control.
-              </p>
-            </div>
-
-            <div className="p-4 rounded-xl cyber-card">
-              <MapPin className="w-5 h-5 text-[#38BDF8] mb-2.5" />
-              <div className="text-sm font-bold text-white">Bengaluru &amp; Delhi</div>
-              <p className="text-xs text-slate-300 mt-1 leading-relaxed">
-                Dedicated Indian headquarters, branch office, sales &amp; technical support desks.
-              </p>
-            </div>
+        {/* Visual Timeline Infographic Strip */}
+        <div className="rounded-2xl bg-[#050811] border border-white/10 p-5 sm:p-6">
+          <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-4">
+            Evolution Infographic · Indigenous Security Timeline
+          </div>
+          <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="hidden lg:block absolute top-3.5 left-[8%] right-[8%] h-px bg-gradient-to-r from-[#E11D48] via-[#8B5CF6] to-[#38BDF8] opacity-55" aria-hidden="true" />
+            {MILESTONES.map((ms) => (
+              <div key={ms.year} className="relative flex flex-col items-start space-y-2">
+                <div className="flex items-center gap-2.5">
+                  <span
+                    className="w-7 h-7 rounded-full bg-[#070B14] border-2 flex items-center justify-center text-[9px] font-mono font-bold text-white z-10"
+                    style={{ borderColor: ms.color }}
+                  >
+                    ●
+                  </span>
+                  <span className="text-xs font-mono font-bold" style={{ color: ms.color }}>
+                    {ms.year}
+                  </span>
+                </div>
+                <div className="pl-9 sm:pl-0">
+                  <h3 className="text-sm font-bold text-white">{ms.label}</h3>
+                  <p className="text-xs text-slate-400">{ms.sub}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

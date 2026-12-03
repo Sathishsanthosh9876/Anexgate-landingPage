@@ -14,9 +14,9 @@ export default function WorkWithUsContent() {
   const [submitted, setSubmitted] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const mailtoSubject = encodeURIComponent(`[AnexGATE Enquiry] ${interest} — ${organization || name}`);
+  const mailtoSubject = encodeURIComponent(`[AnexGATE Collaboration] ${interest} — ${organization || name}`);
   const mailtoBody = encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\nOrganization: ${organization}\nPhone: ${phone || 'Not provided'}\nArea of Interest: ${interest}\n\nDetails:\n${message}`
+    `Name: ${name}\nEmail: ${email}\nOrganization: ${organization}\nPhone: ${phone || 'Not provided'}\nFocus Area: ${interest}\n\nDetails:\n${message}`
   );
   const mailtoHref = `mailto:${COMPANY_INFO.salesEmail}?subject=${mailtoSubject}&body=${mailtoBody}`;
 
@@ -26,7 +26,7 @@ export default function WorkWithUsContent() {
   };
 
   const handleCopySummary = () => {
-    const summaryText = `Name: ${name}\nEmail: ${email}\nOrganization: ${organization}\nPhone: ${phone || '-'}\nInterest: ${interest}\nNotes: ${message}`;
+    const summaryText = `Name: ${name}\nEmail: ${email}\nOrganization: ${organization}\nPhone: ${phone || '-'}\nFocus: ${interest}\nDetails: ${message}`;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(summaryText).then(() => {
         setCopied(true);
@@ -36,39 +36,38 @@ export default function WorkWithUsContent() {
   };
 
   return (
-    <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-12 pb-24">
+    <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-10 pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="max-w-3xl mb-12">
+        <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] bg-[#0A9CFF]/10 border border-[#0A9CFF]/30 px-3 py-1 rounded-full">
-            Work With Us · Talk to Our Experts
+            Collaborate With Us
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-4">
-            Speak With Our <span className="text-gradient-tricolor">Engineering &amp; Sales Team</span>
+            Collaborate With Our <span className="text-gradient-tricolor">Architecture &amp; Engineering Team</span>
           </h1>
           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-            Whether you are planning multi-branch ACE SD-WAN deployments, sizing a Unified Security Gateway (USG),
-            requesting official datasheets, or exploring channel partnerships, our Bengaluru team is ready to assist.
+            Partner directly with our Bengaluru and Delhi teams across AnexGATE, SSSPL, AnexSECURE, AnexTECH, and
+            AnexVM for appliance sizing, multi-WAN deployments, official datasheets, or strategic channel initiatives.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Interactive Enquiry Form */}
+          {/* Interactive Collaboration Brief Composer */}
           <div className="lg:col-span-7 p-6 sm:p-8 rounded-2xl cyber-card">
-            <h2 className="text-xl font-bold text-white mb-2">Send Your Enquiry</h2>
+            <h2 className="text-xl font-bold text-white mb-2">Start Your Conversation</h2>
             <p className="text-xs text-slate-400 mb-6">
-              Complete the form to compose a structured technical brief for our sales &amp; pre-sales architects.
+              Outline your environment below to compose a structured brief for our pre-sales architects.
             </p>
 
             {submitted ? (
               <div className="p-6 rounded-xl bg-[#070B14] border border-[#10B981]/50 space-y-4">
                 <div className="flex items-center gap-2.5 text-[#10B981] font-bold text-base">
                   <CheckCircle2 className="w-5 h-5" />
-                  <span>Enquiry Brief Prepared</span>
+                  <span>Collaboration Brief Ready</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  Since this static portal does not store submissions externally without a mail relay, send your
-                  prepared brief directly to <strong className="text-white">{COMPANY_INFO.salesEmail}</strong> or
-                  copy it for email / WhatsApp dispatch.
+                  Since this static portal operates without external form relay trackers, send your prepared brief
+                  directly to <strong className="text-white">{COMPANY_INFO.salesEmail}</strong> or copy it below.
                 </p>
 
                 <div className="flex flex-wrap gap-3 pt-2">
@@ -77,7 +76,7 @@ export default function WorkWithUsContent() {
                     className="px-5 py-2.5 rounded-xl bg-[#0A9CFF] hover:bg-[#38BDF8] text-[#05070B] font-bold text-xs inline-flex items-center gap-2 transition-colors"
                   >
                     <Mail className="w-4 h-4" />
-                    <span>Open Email Client ({COMPANY_INFO.salesEmail})</span>
+                    <span>Send via Email ({COMPANY_INFO.salesEmail})</span>
                   </a>
                   <button
                     type="button"
@@ -85,14 +84,14 @@ export default function WorkWithUsContent() {
                     className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-xs font-semibold text-white inline-flex items-center gap-2"
                   >
                     <Copy className="w-3.5 h-3.5" />
-                    <span>{copied ? 'Copied Summary!' : 'Copy Enquiry Text'}</span>
+                    <span>{copied ? 'Copied Brief!' : 'Copy Brief Text'}</span>
                   </button>
                   <button
                     type="button"
                     onClick={() => setSubmitted(false)}
                     className="px-4 py-2.5 rounded-xl bg-transparent border border-white/10 text-xs text-slate-300 hover:text-white"
                   >
-                    Edit Form
+                    Revise Details
                   </button>
                 </div>
               </div>
@@ -161,7 +160,7 @@ export default function WorkWithUsContent() {
 
                 <div>
                   <label htmlFor="enquiry-interest" className="block text-xs font-semibold text-slate-200 mb-1.5">
-                    Solution / Product Interest
+                    Collaboration Focus
                   </label>
                   <select
                     id="enquiry-interest"
@@ -174,13 +173,13 @@ export default function WorkWithUsContent() {
                     <option>VPN Concentrators &amp; Secure Remote Access</option>
                     <option>AnexConnect NMS / AnexHub ZTD / AnexShield / AnexSPOT</option>
                     <option>IoT / OT / SCADA Network Security</option>
-                    <option>Official Hardware Datasheets &amp; GeM / OEM Partnership</option>
+                    <option>SSSPL Group Ecosystem (AnexSECURE / AnexTECH / AnexVM)</option>
                   </select>
                 </div>
 
                 <div>
                   <label htmlFor="enquiry-message" className="block text-xs font-semibold text-slate-200 mb-1.5">
-                    Deployment Requirements or Questions *
+                    Architecture Goals or Questions *
                   </label>
                   <textarea
                     id="enquiry-message"
@@ -188,7 +187,7 @@ export default function WorkWithUsContent() {
                     rows={4}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share branch count, WAN circuits, user scale, or datasheet models required..."
+                    placeholder="Share branch scale, WAN circuits, user concurrency, or official specs requested..."
                     className="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-[#070B14] border border-white/15 text-white placeholder:text-slate-500"
                   />
                 </div>
@@ -198,13 +197,13 @@ export default function WorkWithUsContent() {
                   className="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-2 hover:brightness-110 transition-all"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Send Request</span>
+                  <span>Send Your Enquiry</span>
                 </button>
               </form>
             )}
           </div>
 
-          {/* Verified Direct Contact Cards */}
+          {/* Direct Office & Escalation Cards */}
           <div className="lg:col-span-5 space-y-5">
             <div className="p-6 rounded-2xl cyber-card space-y-4">
               <h3 className="text-lg font-bold text-white">Direct Sales &amp; Technical Support</h3>
@@ -225,7 +224,7 @@ export default function WorkWithUsContent() {
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#8B5CF6] shrink-0 mt-1" />
                   <div>
-                    <p className="font-semibold text-white">Official Email Addresses</p>
+                    <p className="font-semibold text-white">Official Email Channels</p>
                     <a href={`mailto:${COMPANY_INFO.salesEmail}`} className="block hover:text-[#38BDF8]">
                       {COMPANY_INFO.salesEmail}
                     </a>
@@ -255,8 +254,8 @@ export default function WorkWithUsContent() {
                 <span>{COMPANY_INFO.oemClassification}</span>
               </h3>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Designed and assembled in India under {COMPANY_INFO.parentCompany}, supporting domestic public
-                procurement guidelines and direct engineering responsiveness.
+                Designed and assembled in India under {COMPANY_INFO.parentCompany}, uniting AnexGATE network security
+                alongside AnexSECURE, AnexTECH, and AnexVM capabilities.
               </p>
             </div>
           </div>

@@ -6,7 +6,8 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { PRODUCTS } from '@/data/products';
 import { SOLUTIONS } from '@/data/solutions';
-import { ArrowLeft, CheckCircle2, ShieldAlert, Cpu, Layers, ArrowRight } from 'lucide-react';
+import { ANEXDRAW_URL } from '@/data/ecosystem';
+import { ArrowLeft, CheckCircle2, ShieldAlert, Cpu, Layers, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export function generateStaticParams() {
   return PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -171,21 +172,24 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               href="/work-with-us"
               className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all"
             >
-              <span>Talk to Our Experts</span>
+              <span>Collaborate With Us</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               href="/resources"
               className="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 border border-white/15 transition-colors"
             >
-              <span>Datasheets &amp; Documentation</span>
+              <span>Briefs &amp; Documentation</span>
             </Link>
-            <Link
-              href="/learning-lab#simulator"
+            <a
+              href={ANEXDRAW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-[#38BDF8] font-semibold text-xs sm:text-sm inline-flex items-center gap-2 border border-white/15 transition-colors"
             >
-              <span>Try in Learning Lab Simulator</span>
-            </Link>
+              <span>Practice in AnexDRAW Lab</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </main>

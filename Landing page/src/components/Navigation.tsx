@@ -3,21 +3,63 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { Menu, X, ChevronDown, PhoneCall, Shield } from 'lucide-react';
 import { MAIN_NAVIGATION } from '@/data/navigation';
 
+const PREFETCH_ROUTES = [
+  '/',
+  '/products',
+  '/solutions',
+  '/industries',
+  '/resources',
+  '/about',
+  '/ecosystem',
+  '/work-with-us',
+];
+
 export default function Navigation() {
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const navRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 18);
+    const handleScroll = () => {
+      const next = window.scrollY > 18;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Proactively warm up core routes when browser is idle so navigation feels instant
+  useEffect(() => {
+    const warmRoutes = () => {
+      PREFETCH_ROUTES.forEach((route) => {
+        try {
+          router.prefetch(route);
+        } catch {
+          // Ignore prefetch errors in offline/dev transitions
+        }
+      });
+    };
+
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(warmRoutes, { timeout: 1200 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+
+    const timer = window.setTimeout(warmRoutes, 180);
+    return () => window.clearTimeout(timer);
+  }, [router]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -39,15 +81,15 @@ export default function Navigation() {
     };
   }, []);
 
-  const rightAlignedMenus = new Set(['Learning Lab', 'About AnexGATE']);
+  const rightAlignedMenus = new Set(['Who We Are']);
 
   return (
     <header
       ref={navRef}
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#05070B]/92 backdrop-blur-2xl border-b border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.72)]'
-          : 'bg-[#05070B]/60 backdrop-blur-xl border-b border-white/5'
+          ? 'bg-[#05070B]/95 backdrop-blur-md border-b border-white/10 shadow-[0_12px_36px_rgba(0,0,0,0.72)]'
+          : 'bg-[#05070B]/75 backdrop-blur-md border-b border-white/5'
       }`}
     >
       <a
@@ -100,17 +142,29 @@ export default function Navigation() {
                 onMouseLeave={() => hasItems && setOpenDropdown(null)}
               >
                 <div className="flex items-center">
-                  <Link
-                    href={group.href}
-                    onClick={() => setOpenDropdown(null)}
-                    className={`inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-lg whitespace-nowrap text-[11px] xl:text-xs font-semibold transition-colors ${
-                      isOpen
-                        ? 'text-[#38BDF8] bg-white/10'
-                        : 'text-slate-200 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <span>{group.label}</span>
-                  </Link>
+                  {group.external ? (
+                    <a
+                      href={group.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setOpenDropdown(null)}
+                      className="inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-lg whitespace-nowrap text-[11px] xl:text-xs font-semibold text-slate-200 hover:text-white hover:bg-white/5 transition-colors"
+                    >
+                      <span>{group.label}</span>
+                    </a>
+                  ) : (
+                    <Link
+                      href={group.href}
+                      onClick={() => setOpenDropdown(null)}
+                      className={`inline-flex items-center gap-1 px-1.5 xl:px-2.5 py-2 rounded-lg whitespace-nowrap text-[11px] xl:text-xs font-semibold transition-colors ${
+                        isOpen
+                          ? 'text-[#38BDF8] bg-white/10'
+                          : 'text-slate-200 hover:text-white hover:bg-white/5'
+                      }`}
+                    >
+                      <span>{group.label}</span>
+                    </Link>
+                  )}
                   {hasItems && (
                     <button
                       type="button"
@@ -160,8 +214,10 @@ export default function Navigation() {
                           <Link
                             key={item.href}
                             href={item.href}
+                            onMouseEnter={() => router.prefetch(item.href)}
+                            onFocus={() => router.prefetch(item.href)}
                             onClick={() => setOpenDropdown(null)}
-                            className="p-3 rounded-xl bg-[#10182B] hover:bg-[#17233C] border border-white/10 hover:border-[#0A9CFF]/60 transition-all group/sub flex flex-col justify-between"
+                            className="p-3 rounded-xl bg-[#10182B] hover:bg-[#17233C] border border-white/10 hover:border-[#0A9CFF]/60 transition-colors group/sub flex flex-col justify-between"
                           >
                             <div className="flex items-center justify-between gap-2 mb-1">
                               <span className="text-xs font-bold text-white group-hover/sub:text-[#38BDF8] transition-colors">
@@ -194,7 +250,7 @@ export default function Navigation() {
             className="hidden sm:inline-flex items-center gap-1.5 px-3 xl:px-4 py-2 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white text-[11px] xl:text-xs font-bold tracking-wide hover:brightness-110 transition-all shadow-[0_0_20px_rgba(10,156,255,0.28)] whitespace-nowrap"
           >
             <PhoneCall className="w-3.5 h-3.5 shrink-0" />
-            <span>Talk to Our Experts</span>
+            <span>Collaborate With Us</span>
           </Link>
 
           <button
@@ -213,18 +269,32 @@ export default function Navigation() {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="lg:hidden bg-[#070B14]/98 backdrop-blur-3xl border-t border-white/10 px-5 py-5 space-y-3 max-h-[82vh] overflow-y-auto shadow-2xl"
+          data-lenis-prevent
+          className="lg:hidden bg-[#070B14]/98 backdrop-blur-md border-t border-white/10 px-5 py-5 space-y-3 max-h-[82vh] overflow-y-auto shadow-2xl"
         >
           {MAIN_NAVIGATION.map((group) => (
             <div key={group.label} className="border-b border-white/10 pb-3">
-              <Link
-                href={group.href}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-between text-sm font-bold text-white hover:text-[#38BDF8]"
-              >
-                <span>{group.label}</span>
-                <span className="text-xs text-[#38BDF8]">↗</span>
-              </Link>
+              {group.external ? (
+                <a
+                  href={group.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between text-sm font-bold text-white hover:text-[#38BDF8]"
+                >
+                  <span>{group.label}</span>
+                  <span className="text-xs text-[#38BDF8]">↗</span>
+                </a>
+              ) : (
+                <Link
+                  href={group.href}
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between text-sm font-bold text-white hover:text-[#38BDF8]"
+                >
+                  <span>{group.label}</span>
+                  <span className="text-xs text-[#38BDF8]">↗</span>
+                </Link>
+              )}
               {group.items && (
                 <div className="pl-3 mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                   {group.items.map((sub) => (
@@ -248,7 +318,7 @@ export default function Navigation() {
             className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white text-xs font-bold flex items-center justify-center gap-2"
           >
             <Shield className="w-4 h-4" />
-            <span>Talk to Our Experts</span>
+            <span>Collaborate With Us</span>
           </Link>
         </nav>
       )}

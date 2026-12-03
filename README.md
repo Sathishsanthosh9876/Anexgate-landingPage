@@ -18,10 +18,10 @@ Unified repository containing the **AnexGATE** corporate cybersecurity & network
 ## Core Features
 
 ### 1. AnexGATE Enterprise Website & Learning Lab (`Landing page/`)
-- **8-Item Enterprise Navigation & Mega-Menus:** `Home`, `Products`, `Solutions`, `Industries`, `Learning Lab`, `Resources`, `About AnexGATE`, `Work With Us`, plus `Talk to Our Experts` CTA, keyboard `Escape`/ARIA support, and responsive mobile drawer.
-- **Interactive 3D Homepage Experience:**
-  - Lazy-loaded **Three.js / `@react-three/fiber`** 3D network security topology hero (`"Secure Every Connection. Empower Every Network."`) with graceful SVG/reduced-motion fallback under `768px`.
-  - Interactive **Core Capabilities** pipeline switcher, filterable **Product Portfolio**, **9-Industry** live sector selector, 4-state **Network Intelligence Visualizer**, **SSSPL Group Ecosystem** (`SSSPL`, `AnexSECURE`, `AnexTECH`, `AnexVM`), and GSAP ScrollTrigger transitions.
+- **Enterprise Navigation & Architecture:** `Home`, `Platform`, `Solutions`, `Industries`, `Briefs & Docs`, `Who We Are`, direct `Learning Lab` link (launching standalone **AnexDRAW** on port `4000`), plus `Collaborate With Us` CTA, keyboard `Escape`/ARIA support, global **Lenis** smooth scrolling, and **ScrollToTop** progress trigger.
+- **Interactive Cybersecurity Homepage Experience:**
+  - Animated HTML5 network constellation backdrop (`HeroCanvasBg`) paired with an interactive hardware/flow appliance card (`HeroRightVisual`), GSAP ScrollTrigger transitions, and 3D flip cards.
+  - Interactive **Core Capabilities** pipeline switcher, filterable **Product Portfolio**, **9-Industry** live sector selector, 4-state **Network Intelligence Visualizer**, **SSSPL Group Ecosystem** (`SSSPL`, `AnexSECURE`, `AnexTECH`, `AnexVM` presented cleanly internally without external redirects), and connected optical **SectionBridge** dividers.
 - **Verified Product Portfolio (`/products/[slug]`):**
   - **Unified Security Gateway (USG / AG Series):** `AG25` through `AG5000 Plus`
   - **ACE SD-WAN Router Series:** `ACE Classic`, `Pro`, `Advanced`, `Pro Gigabit`, LTE SIM & `AWP` variants

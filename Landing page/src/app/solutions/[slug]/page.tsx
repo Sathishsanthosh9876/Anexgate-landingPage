@@ -6,7 +6,8 @@ import Navigation from '@/components/Navigation';
 import Footer from '@/components/Footer';
 import { SOLUTIONS } from '@/data/solutions';
 import { PRODUCTS } from '@/data/products';
-import { ArrowLeft, CheckCircle2, AlertTriangle, Layers, ArrowRight } from 'lucide-react';
+import { ANEXDRAW_URL } from '@/data/ecosystem';
+import { ArrowLeft, CheckCircle2, AlertTriangle, Layers, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export function generateStaticParams() {
   return SOLUTIONS.map((s) => ({ slug: s.slug }));
@@ -140,15 +141,18 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
               href="/work-with-us"
               className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#6D28D9] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all"
             >
-              <span>Talk to Our Experts</span>
+              <span>Collaborate With Us</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <Link
-              href="/draw-map"
+            <a
+              href={ANEXDRAW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-colors"
             >
               <span>Design in AnexDRAW Studio</span>
-            </Link>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </main>

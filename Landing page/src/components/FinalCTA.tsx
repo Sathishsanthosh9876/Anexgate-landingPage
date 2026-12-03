@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { ANEXDRAW_URL } from '@/data/ecosystem';
 
 export default function FinalCTA() {
   return (
@@ -27,12 +28,14 @@ export default function FinalCTA() {
           >
             Work With Our Team <ArrowRight className="w-4 h-4" />
           </Link>
-          <Link
-            href="/learning-lab"
+          <a
+            href={ANEXDRAW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg glass-card hover:bg-white/10 text-white font-semibold transition-all"
           >
-            Explore Learning Lab
-          </Link>
+            Open AnexDRAW Lab
+          </a>
         </div>
       </div>
     </section>
