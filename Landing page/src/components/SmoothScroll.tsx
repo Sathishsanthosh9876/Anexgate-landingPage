@@ -15,9 +15,6 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
     const lenis = new Lenis({
       lerp: 0.09,
       wheelMultiplier: 1,
@@ -38,6 +35,10 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     });
     resizeObserver.observe(document.body);
 
+    const onLoad = () => lenis.resize();
+    window.addEventListener('load', onLoad);
+    const lateResize = window.setTimeout(() => lenis.resize(), 300);
+
     let rafId = 0;
     let active = true;
     function raf(time: number) {
@@ -50,6 +51,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     return () => {
       active = false;
       cancelAnimationFrame(rafId);
+      window.removeEventListener('load', onLoad);
+      window.clearTimeout(lateResize);
       resizeObserver.disconnect();
       window.__anexLenis = null;
       lenisRef.current = null;
