@@ -18,7 +18,7 @@ export interface OfficeLocation {
 }
 
 export const ANEXDRAW_URL =
-  process.env.NEXT_PUBLIC_ANEXDRAW_URL || 'http://localhost:4000';
+  process.env.NEXT_PUBLIC_ANEXDRAW_URL || 'http://localhost:3006';
 
 export const COMPANY_INFO = {
   brandName: 'AnexGATE',
