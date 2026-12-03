@@ -16,6 +16,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const lenis = new Lenis({
+      autoRaf: true,
       lerp: 0.065,
       wheelMultiplier: 0.95,
       touchMultiplier: 1.15,
@@ -39,18 +40,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
     window.addEventListener('load', onLoad);
     const lateResize = window.setTimeout(() => lenis.resize(), 300);
 
-    let rafId = 0;
-    let active = true;
-    function raf(time: number) {
-      if (!active) return;
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
     return () => {
-      active = false;
-      cancelAnimationFrame(rafId);
       window.removeEventListener('load', onLoad);
       window.clearTimeout(lateResize);
       resizeObserver.disconnect();
