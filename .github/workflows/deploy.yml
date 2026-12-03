@@ -69,6 +69,6 @@ jobs:
         run: |
           cd ~/landing-page
           git fetch origin test
-          git reset --hard origin/test
+          git reset --hard FETCH_HEAD
           docker compose up -d --build --force-recreate --renew-anon-volumes
           docker image prune -f
