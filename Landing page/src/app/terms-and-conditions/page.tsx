@@ -14,18 +14,18 @@ export default function TermsPage() {
   return (
     <>
       <Navigation />
-      <main id="main-content" className="min-h-screen bg-[#05070B] text-slate-100 cyber-grid pt-14 pb-24">
+      <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-14 pb-24">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 space-y-6">
-          <span className="text-xs font-mono uppercase tracking-widest text-[#38BDF8]">Legal &amp; Governance</span>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">Terms &amp; Conditions</h1>
-          <p className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#0284C7]">Legal &amp; Governance</span>
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900">Terms &amp; Conditions</h1>
+          <p className="text-xs font-mono text-slate-500">
             Notice for review: Standard website usage terms pending final legal counsel confirmation by{' '}
             {COMPANY_INFO.parentCompany}.
           </p>
 
-          <div className="p-6 sm:p-8 rounded-2xl cyber-card space-y-5 text-sm text-slate-300 leading-relaxed">
+          <div className="p-6 sm:p-8 rounded-2xl cyber-card space-y-5 text-sm text-slate-600 leading-relaxed">
             <section className="space-y-2">
-              <h2 className="text-lg font-bold text-white">1. Technical Specifications &amp; Datasheets</h2>
+              <h2 className="text-lg font-bold text-slate-900">1. Technical Specifications &amp; Datasheets</h2>
               <p>
                 Hardware model portfolios listed on this website summarize publicly referenced AnexGATE product lines.
                 Final sizing, throughput benchmarks, and procurement compliance documents should always be confirmed
@@ -34,7 +34,7 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-2">
-              <h2 className="text-lg font-bold text-white">2. Learning Lab &amp; Simulator</h2>
+              <h2 className="text-lg font-bold text-slate-900">2. Learning Lab &amp; Simulator</h2>
               <p>
                 The AnexGATE Learning Lab device teardowns, educational PCB reference visuals, and browser topology
                 simulator are provided strictly for academic study and conceptual architecture illustration.
@@ -42,7 +42,7 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-2">
-              <h2 className="text-lg font-bold text-white">3. Group Entities</h2>
+              <h2 className="text-lg font-bold text-slate-900">3. Group Entities</h2>
               <p>
                 Sister brands linked from this website (SSSPL, AnexSECURE, AnexTECH, AnexVM) operate independently
                 within their respective legal entities and domains.
@@ -50,7 +50,7 @@ export default function TermsPage() {
             </section>
 
             <div className="pt-2">
-              <Link href="/" className="text-xs font-mono text-[#38BDF8] hover:underline">
+              <Link href="/" className="text-xs font-mono font-bold text-[#0284C7] hover:underline">
                 ← Return to AnexGATE Home
               </Link>
             </div>

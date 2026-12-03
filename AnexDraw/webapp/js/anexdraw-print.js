@@ -185,7 +185,7 @@
 		var el = document.getElementById('anex-print-status');
 		if (!el) return;
 		el.textContent = text || '';
-		el.style.color = isError ? '#FCA5A5' : '#00F0FF';
+		el.style.color = isError ? '#DC2626' : '#0284C7';
 	}
 
 	function refreshPreviewSheet() {

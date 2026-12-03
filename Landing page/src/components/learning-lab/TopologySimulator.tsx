@@ -305,17 +305,17 @@ export default function TopologySimulator() {
       case 'firewall':
         return <Shield className="w-4 h-4 text-[#E11D48]" />;
       case 'router':
-        return <RouterIcon className="w-4 h-4 text-[#38BDF8]" />;
+        return <RouterIcon className="w-4 h-4 text-[#0284C7]" />;
       case 'switch':
-        return <Server className="w-4 h-4 text-[#8B5CF6]" />;
+        return <Server className="w-4 h-4 text-[#7C3AED]" />;
       case 'internet':
         return <Globe className="w-4 h-4 text-[#0A9CFF]" />;
       case 'ap':
-        return <Wifi className="w-4 h-4 text-[#10B981]" />;
+        return <Wifi className="w-4 h-4 text-[#059669]" />;
       case 'server':
-        return <Cpu className="w-4 h-4 text-[#38BDF8]" />;
+        return <Cpu className="w-4 h-4 text-[#0284C7]" />;
       default:
-        return <Laptop className="w-4 h-4 text-slate-200" />;
+        return <Laptop className="w-4 h-4 text-slate-600" />;
     }
   };
 
@@ -323,15 +323,15 @@ export default function TopologySimulator() {
     <section id="simulator" className="space-y-5 scroll-mt-24">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#38BDF8] font-semibold">
+          <span className="text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7]">
             Lightweight Browser Educational Simulator
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">
             Interactive Topology Builder, IP Config &amp; Packet Tracer
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 mt-1">
+          <p className="text-xs sm:text-sm text-slate-600 mt-1">
             Drag devices, wire links, edit IPs/subnets, and diagnose reachability or firewall blocks. (For full
-            production architectural diagrams, use <Link href="/draw-map" className="text-[#38BDF8] underline">AnexDRAW Studio</Link>.)
+            production architectural diagrams, use <Link href="/draw-map" className="text-[#0284C7] font-semibold underline">AnexDRAW Studio</Link>.)
           </p>
         </div>
 
@@ -339,7 +339,7 @@ export default function TopologySimulator() {
           <button
             type="button"
             onClick={loadBrokenChallenge}
-            className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 text-xs font-semibold"
+            className="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 text-xs font-semibold"
           >
             Load Troubleshooting Challenge
           </button>
@@ -350,7 +350,7 @@ export default function TopologySimulator() {
               setLinks(PRESET_HEALTHY_LINKS);
               setTraceResult(null);
             }}
-            className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-white inline-flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl glossy-pill text-xs font-semibold text-slate-800 inline-flex items-center gap-1.5"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Reset Topology</span>
@@ -362,7 +362,7 @@ export default function TopologySimulator() {
         {/* Left Toolbox */}
         <div className="lg:col-span-3 space-y-4">
           <div className="p-4 rounded-2xl cyber-card space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-400 font-bold block">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-bold block">
               Add Devices to Canvas
             </span>
             <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
@@ -371,15 +371,15 @@ export default function TopologySimulator() {
                   key={type}
                   type="button"
                   onClick={() => addDevice(type)}
-                  className="p-2.5 rounded-xl bg-[#070B14] hover:bg-[#0E182D] border border-white/10 hover:border-[#0A9CFF]/60 flex items-center gap-2 text-xs text-white transition-colors"
+                  className="p-2.5 rounded-xl glossy-inset hover:border-[#0A9CFF]/60 flex items-center gap-2 text-xs text-slate-800 transition-colors"
                 >
-                  <Plus className="w-3.5 h-3.5 text-[#38BDF8] shrink-0" />
+                  <Plus className="w-3.5 h-3.5 text-[#0284C7] shrink-0" />
                   <span className="capitalize font-semibold">{type === 'ap' ? 'Wi-Fi AP' : type}</span>
                 </button>
               ))}
             </div>
 
-            <div className="pt-3 border-t border-white/10 space-y-2">
+            <div className="pt-3 border-t border-slate-200/80 space-y-2">
               <button
                 type="button"
                 onClick={() => {
@@ -388,8 +388,8 @@ export default function TopologySimulator() {
                 }}
                 className={`w-full py-2.5 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 border transition-all ${
                   connectMode
-                    ? 'bg-[#0A9CFF] text-[#05070B] border-[#38BDF8]'
-                    : 'bg-white/5 hover:bg-white/10 text-white border-white/15'
+                    ? 'bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] text-white border-[#0A9CFF] glossy-btn-primary'
+                    : 'glossy-pill text-slate-800'
                 }`}
               >
                 <Link2 className="w-4 h-4" />
@@ -406,7 +406,7 @@ export default function TopologySimulator() {
                   setSelectedId('');
                   setTraceResult(null);
                 }}
-                className="w-full py-2 px-3 rounded-xl bg-[#E11D48]/15 hover:bg-[#E11D48]/30 border border-[#E11D48]/30 text-xs font-semibold text-red-200 disabled:opacity-35 inline-flex items-center justify-center gap-1.5"
+                className="w-full py-2 px-3 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 disabled:opacity-35 inline-flex items-center justify-center gap-1.5"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete Selected Node</span>
@@ -416,16 +416,16 @@ export default function TopologySimulator() {
 
           {/* Packet Tracer Controls */}
           <div className="p-4 rounded-2xl cyber-card space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#10B981] font-bold block">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[#059669] font-bold block">
               Packet Path &amp; Ping Test
             </span>
             <div className="space-y-2 text-xs">
-              <label className="block text-slate-300">
+              <label className="block text-slate-700 font-medium">
                 Source Node
                 <select
                   value={sourcePingId}
                   onChange={(e) => setSourcePingId(e.target.value)}
-                  className="mt-1 w-full px-2.5 py-2 rounded-lg bg-[#070B14] border border-white/15 text-white"
+                  className="mt-1 w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-900"
                 >
                   {nodes.map((n) => (
                     <option key={n.id} value={n.id}>
@@ -435,12 +435,12 @@ export default function TopologySimulator() {
                 </select>
               </label>
 
-              <label className="block text-slate-300">
+              <label className="block text-slate-700 font-medium">
                 Destination Node
                 <select
                   value={destPingId}
                   onChange={(e) => setDestPingId(e.target.value)}
-                  className="mt-1 w-full px-2.5 py-2 rounded-lg bg-[#070B14] border border-white/15 text-white"
+                  className="mt-1 w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-900"
                 >
                   {nodes.map((n) => (
                     <option key={n.id} value={n.id}>
@@ -453,7 +453,7 @@ export default function TopologySimulator() {
               <button
                 type="button"
                 onClick={runPacketTest}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#10B981] hover:brightness-110 text-[#05070B] font-bold text-xs inline-flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#059669] to-[#10B981] hover:brightness-110 text-white font-bold text-xs inline-flex items-center justify-center gap-1.5 shadow-md"
               >
                 <Play className="w-3.5 h-3.5" />
                 <span>Trace Packet &amp; Diagnose</span>
@@ -469,15 +469,15 @@ export default function TopologySimulator() {
             onPointerMove={handleBoardPointerMove}
             onPointerUp={() => setDraggingId(null)}
             onPointerLeave={() => setDraggingId(null)}
-            className="relative h-[500px] sm:h-[540px] rounded-2xl border border-white/15 bg-[#060A12] overflow-hidden select-none touch-none"
+            className="relative h-[500px] sm:h-[540px] rounded-2xl border border-slate-200/90 bg-[#F7FAFF] overflow-hidden select-none touch-none shadow-inner"
             style={{
               backgroundImage:
-                'radial-gradient(circle, rgba(56,189,248,0.14) 1px, transparent 1px), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
+                'radial-gradient(circle, rgba(2,132,199,0.18) 1px, transparent 1px), linear-gradient(to right, rgba(15,23,42,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,0.035) 1px, transparent 1px)',
               backgroundSize: '24px 24px',
             }}
           >
-            <div className="absolute top-3 left-3 z-20 flex items-center gap-2 px-3 py-1 rounded-full bg-[#05070B]/90 border border-white/15 text-[10px] font-mono text-slate-200">
-              <Move className="w-3 h-3 text-[#38BDF8]" />
+            <div className="absolute top-3 left-3 z-20 flex items-center gap-2 px-3 py-1 rounded-full glossy-pill text-[10px] font-mono text-slate-700">
+              <Move className="w-3 h-3 text-[#0284C7]" />
               <span>Drag nodes freely · Click to configure</span>
             </div>
 
@@ -497,8 +497,8 @@ export default function TopologySimulator() {
                     y1={a.y + 30}
                     x2={b.x + 70}
                     y2={b.y + 30}
-                    stroke={onTracedPath ? (traceResult.success ? '#10B981' : '#E11D48') : '#38BDF8'}
-                    strokeOpacity={onTracedPath ? 0.95 : 0.4}
+                    stroke={onTracedPath ? (traceResult.success ? '#059669' : '#E11D48') : '#0284C7'}
+                    strokeOpacity={onTracedPath ? 0.95 : 0.45}
                     strokeWidth={onTracedPath ? 3 : 1.75}
                     strokeDasharray={onTracedPath ? '6 4' : undefined}
                   />
@@ -515,18 +515,18 @@ export default function TopologySimulator() {
                   style={{ left: `${node.x}px`, top: `${node.y}px` }}
                   className={`absolute z-10 w-[144px] p-2.5 rounded-xl border cursor-grab active:cursor-grabbing transition-shadow ${
                     selected
-                      ? 'bg-[#0E1B33] border-[#38BDF8] shadow-[0_0_24px_rgba(56,189,248,0.3)]'
-                      : 'bg-[#0A101E]/95 border-white/15 hover:border-white/35'
+                      ? 'bg-white border-[#0A9CFF] shadow-[0_8px_24px_rgba(10,156,255,0.28)]'
+                      : 'bg-white/95 border-slate-200/90 hover:border-[#0A9CFF]/50 shadow-[0_4px_14px_rgba(15,23,42,0.08)]'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
                     {getNodeIcon(node.type)}
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-[#38BDF8]">
+                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-sky-50 text-[#0284C7]">
                       {node.zone}
                     </span>
                   </div>
-                  <div className="text-[11px] font-bold text-white truncate">{node.label}</div>
-                  <div className="text-[10px] font-mono text-slate-300 truncate">
+                  <div className="text-[11px] font-bold text-slate-900 truncate">{node.label}</div>
+                  <div className="text-[10px] font-mono text-slate-600 truncate">
                     {node.ip}/{node.cidr}
                   </div>
                 </div>
@@ -539,19 +539,19 @@ export default function TopologySimulator() {
             <div
               className={`p-4 rounded-xl border space-y-2 ${
                 traceResult.success
-                  ? 'bg-[#10B981]/10 border-[#10B981]/40'
-                  : 'bg-[#E11D48]/10 border-[#E11D48]/40'
+                  ? 'bg-emerald-50/90 border-emerald-300'
+                  : 'bg-rose-50/90 border-rose-300'
               }`}
             >
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
+              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900">
                 {traceResult.success ? (
-                  <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />
                 ) : (
                   <AlertTriangle className="w-4 h-4 text-[#E11D48] shrink-0" />
                 )}
                 <span>{traceResult.headline}</span>
               </div>
-              <ul className="text-xs font-mono text-slate-200 space-y-1 pl-6 list-disc">
+              <ul className="text-xs font-mono text-slate-700 space-y-1 pl-6 list-disc">
                 {traceResult.hops.map((hop) => (
                   <li key={hop}>{hop}</li>
                 ))}
@@ -562,34 +562,34 @@ export default function TopologySimulator() {
 
         {/* Right Node Configuration Inspector */}
         <div className="lg:col-span-3 p-5 rounded-2xl cyber-card space-y-4">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#38BDF8] font-bold">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0284C7] font-bold">
             <Terminal className="w-4 h-4" />
             <span>Node Properties</span>
           </div>
 
           {selectedNode ? (
             <div className="space-y-3 text-xs">
-              <label className="block text-slate-300">
+              <label className="block text-slate-700 font-medium">
                 Device Name
                 <input
                   type="text"
                   value={selectedNode.label}
                   onChange={(e) => updateSelectedField('label', e.target.value)}
-                  className="mt-1 w-full px-3 py-2 rounded-lg bg-[#070B14] border border-white/15 text-white"
+                  className="mt-1 w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900"
                 />
               </label>
 
               <div className="grid grid-cols-3 gap-2">
-                <label className="col-span-2 block text-slate-300">
+                <label className="col-span-2 block text-slate-700 font-medium">
                   IPv4 Address
                   <input
                     type="text"
                     value={selectedNode.ip}
                     onChange={(e) => updateSelectedField('ip', e.target.value)}
-                    className="mt-1 w-full px-2.5 py-2 rounded-lg bg-[#070B14] border border-white/15 font-mono text-white"
+                    className="mt-1 w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 font-mono text-slate-900"
                   />
                 </label>
-                <label className="block text-slate-300">
+                <label className="block text-slate-700 font-medium">
                   CIDR
                   <input
                     type="number"
@@ -597,27 +597,27 @@ export default function TopologySimulator() {
                     max={32}
                     value={selectedNode.cidr}
                     onChange={(e) => updateSelectedField('cidr', e.target.value)}
-                    className="mt-1 w-full px-2.5 py-2 rounded-lg bg-[#070B14] border border-white/15 font-mono text-white"
+                    className="mt-1 w-full px-2.5 py-2 rounded-lg bg-white border border-slate-300 font-mono text-slate-900"
                   />
                 </label>
               </div>
 
-              <label className="block text-slate-300">
+              <label className="block text-slate-700 font-medium">
                 Default Gateway
                 <input
                   type="text"
                   value={selectedNode.gateway}
                   onChange={(e) => updateSelectedField('gateway', e.target.value)}
-                  className="mt-1 w-full px-3 py-2 rounded-lg bg-[#070B14] border border-white/15 font-mono text-white"
+                  className="mt-1 w-full px-3 py-2 rounded-lg bg-white border border-slate-300 font-mono text-slate-900"
                 />
               </label>
 
-              <label className="block text-slate-300">
+              <label className="block text-slate-700 font-medium">
                 Security Zone
                 <select
                   value={selectedNode.zone}
                   onChange={(e) => updateSelectedField('zone', e.target.value)}
-                  className="mt-1 w-full px-3 py-2 rounded-lg bg-[#070B14] border border-white/15 text-white"
+                  className="mt-1 w-full px-3 py-2 rounded-lg bg-white border border-slate-300 text-slate-900"
                 >
                   <option value="LAN">LAN (Trusted)</option>
                   <option value="DMZ">DMZ (Edge)</option>
@@ -627,13 +627,13 @@ export default function TopologySimulator() {
                 </select>
               </label>
 
-              <div className="pt-2 border-t border-white/10 text-[11px] text-slate-400">
-                Tip: Try changing Zone to <code className="text-[#38BDF8]">GUEST</code> on a workstation and pinging{' '}
-                <code className="text-white">srv1</code>!
+              <div className="pt-2 border-t border-slate-200/80 text-[11px] text-slate-500">
+                Tip: Try changing Zone to <code className="text-[#0284C7] font-semibold">GUEST</code> on a workstation and pinging{' '}
+                <code className="text-slate-900 font-semibold">srv1</code>!
               </div>
             </div>
           ) : (
-            <p className="text-xs text-slate-300">Click any device on the canvas to configure its IP, subnet, gateway, or security zone.</p>
+            <p className="text-xs text-slate-600">Click any device on the canvas to configure its IP, subnet, gateway, or security zone.</p>
           )}
         </div>
       </div>

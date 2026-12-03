@@ -33,8 +33,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#05070B] font-sans text-slate-100 antialiased selection:bg-[#0A9CFF]/40 selection:text-white">
+    <html lang="en">
+      <body className="min-h-screen bg-[#F4F8FD] font-sans text-slate-900 antialiased selection:bg-[#0A9CFF]/25 selection:text-slate-900">
         <SmoothScroll>
           <PageTransition>{children}</PageTransition>
           <ScrollToTop />

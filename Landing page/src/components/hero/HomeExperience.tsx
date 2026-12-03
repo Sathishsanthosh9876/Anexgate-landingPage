@@ -184,36 +184,36 @@ export default function HomeExperience() {
   }, []);
 
   return (
-    <main id="main-content" ref={containerRef} className="bg-[#05070B] text-slate-100 cyber-grid">
+    <main id="main-content" ref={containerRef} className="bg-[#F4F8FD] text-slate-900 cyber-grid">
       <HeroSection />
-      <SectionBridge variant="beam" fromBg="#05070B" toBg="#070A12" />
+      <SectionBridge variant="beam" fromBg="#F4F8FD" toBg="#EEF4FC" />
 
       <TrustIntroSection />
-      <SectionBridge variant="step" fromBg="#070A12" toBg="#05070B" />
+      <SectionBridge variant="step" fromBg="#EEF4FC" toBg="#F4F8FD" />
 
       <CapabilitiesSection />
-      <SectionBridge variant="wave" fromBg="#05070B" toBg="#070A12" />
+      <SectionBridge variant="wave" fromBg="#F4F8FD" toBg="#EEF4FC" />
 
       <ProductsSection />
-      <SectionBridge variant="prism" fromBg="#070A12" toBg="#05070B" />
+      <SectionBridge variant="prism" fromBg="#EEF4FC" toBg="#F4F8FD" />
 
       <IndustrySolutionsSection />
-      <SectionBridge variant="ruler" fromBg="#05070B" toBg="#070A12" />
+      <SectionBridge variant="ruler" fromBg="#F4F8FD" toBg="#EEF4FC" />
 
       <NetworkIntelligenceSection />
-      <SectionBridge variant="arc" fromBg="#070A12" toBg="#05070B" />
+      <SectionBridge variant="arc" fromBg="#EEF4FC" toBg="#F4F8FD" />
 
       <LearningLabIntroSection />
-      <SectionBridge variant="matrix" fromBg="#05070B" toBg="#070A12" />
+      <SectionBridge variant="matrix" fromBg="#F4F8FD" toBg="#EEF4FC" />
 
       <WhyChooseSection />
-      <SectionBridge variant="fade" fromBg="#070A12" toBg="#05070B" />
+      <SectionBridge variant="fade" fromBg="#EEF4FC" toBg="#F4F8FD" />
 
       <GroupEcosystemSection />
-      <SectionBridge variant="chevron" fromBg="#05070B" toBg="#070A12" />
+      <SectionBridge variant="chevron" fromBg="#F4F8FD" toBg="#EEF4FC" />
 
       <ResourcesTeaserSection />
-      <SectionBridge variant="flare" fromBg="#070A12" toBg="#05070B" />
+      <SectionBridge variant="flare" fromBg="#EEF4FC" toBg="#F4F8FD" />
 
       <ContactCTASection />
     </main>

@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 	<meta name="msapplication-config" content="images/browserconfig.xml">
     <meta name="mobile-web-app-capable" content="yes">
-	<meta name="theme-color" content="#d89000">
+	<meta name="theme-color" content="#0A9CFF">
     <link rel="canonical" href="https://anexgate.com">
 	<link rel="manifest" href="images/manifest.json">
 	<link rel="icon" href="images/anexgate-icon.jpg" type="image/jpeg">
@@ -93,7 +93,7 @@
 			display: none !important;
 		}
 		.geDiagramContainer {
-			background-color: #05070B !important;
+			background-color: #F6FAFF !important;
 			background-image:
 				linear-gradient(to right, rgba(10, 156, 255, 0.08) 1px, transparent 1px),
 				linear-gradient(to bottom, rgba(10, 156, 255, 0.08) 1px, transparent 1px) !important;
@@ -102,57 +102,57 @@
 		.geBackgroundPage {
 			display: none !important;
 		}
-		/* AnexGATE Cyber Dark Theme */
+		/* AnexGATE Light Liquid Glass Theme */
 		body.geEditor,
 		.geEditor {
-			background-color: #05070B !important;
-			color: #E2E8F0 !important;
+			background-color: #F4F8FD !important;
+			color: #0F172A !important;
 			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
 		}
 		.geMenubarContainer,
 		.geToolbarContainer,
 		.geFooterContainer,
 		.geTabContainer {
-			background: #090D16 !important;
-			border-color: #1A2333 !important;
-			color: #E2E8F0 !important;
+			background: rgba(255, 255, 255, 0.90) !important;
+			border-color: rgba(148, 163, 184, 0.28) !important;
+			color: #0F172A !important;
 		}
 		.geSidebarContainer,
 		.geFormatContainer {
-			background: #090D16 !important;
-			border-color: #1A2333 !important;
+			background: rgba(255, 255, 255, 0.90) !important;
+			border-color: rgba(148, 163, 184, 0.28) !important;
 		}
 		.geMenubarContainer .geItem:hover,
 		.geToolbarButton:hover,
 		.geSidebar .geItem:hover {
-			background-color: rgba(10, 156, 255, 0.14) !important;
+			background-color: rgba(10, 156, 255, 0.12) !important;
 			border-radius: 6px;
 		}
 		.gePrimaryBtn,
 		.geBtn.gePrimaryBtn {
-			background: linear-gradient(135deg, #0A9CFF 0%, #8B5CF6 100%) !important;
-			border: 1px solid rgba(0, 240, 255, 0.4) !important;
+			background: linear-gradient(135deg, #0A9CFF 0%, #2563EB 100%) !important;
+			border: 1px solid rgba(2, 132, 199, 0.5) !important;
 			color: #FFFFFF !important;
-			box-shadow: 0 2px 10px rgba(10, 156, 255, 0.25) !important;
+			box-shadow: 0 4px 12px rgba(10, 156, 255, 0.25) !important;
 		}
 		.gePrimaryBtn:hover {
-			box-shadow: 0 4px 16px rgba(0, 240, 255, 0.4) !important;
+			box-shadow: 0 6px 18px rgba(10, 156, 255, 0.38) !important;
 		}
 		.geDialog {
-			background: #090D16 !important;
-			border: 1px solid #1A2333 !important;
-			box-shadow: 0 12px 36px rgba(0, 0, 0, 0.65) !important;
-			color: #E2E8F0 !important;
+			background: rgba(255, 255, 255, 0.96) !important;
+			border: 1px solid rgba(255, 255, 255, 0.96) !important;
+			box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
+			color: #0F172A !important;
 		}
 		::-webkit-scrollbar {
 			width: 8px;
 			height: 8px;
 		}
 		::-webkit-scrollbar-track {
-			background: #090D16;
+			background: #EEF4FC;
 		}
 		::-webkit-scrollbar-thumb {
-			background: #1A2333;
+			background: #CBD5E1;
 			border-radius: 4px;
 		}
 		::-webkit-scrollbar-thumb:hover {
@@ -220,12 +220,12 @@ document.addEventListener('click', function(e) {
 							setThemeAttr('flowAnimation', '1', true);
 							var strokeEl = styleNode.querySelector('add[as="strokeColor"]');
 							if (!strokeEl || strokeEl.getAttribute('value') === 'default') {
-								setThemeAttr('strokeColor', '#38BDF8', false);
+								setThemeAttr('strokeColor', '#0284C7', false);
 							}
 						}
 						var fontEl = styleNode.querySelector('add[as="fontColor"]');
 						if (!fontEl || fontEl.getAttribute('value') === 'default') {
-							setThemeAttr('fontColor', '#E2E8F0', false);
+							setThemeAttr('fontColor', '#0F172A', false);
 						}
 					});
 				});
@@ -242,10 +242,10 @@ document.addEventListener('click', function(e) {
 						styleObj.labelPadding = '2 6';
 					}
 					if (styleObj.fontColor == null || styleObj.fontColor === 'default') {
-						styleObj.fontColor = '#E2E8F0';
+						styleObj.fontColor = '#0F172A';
 					}
 					if (isEdge && (styleObj.strokeColor == null || styleObj.strokeColor === 'default')) {
-						styleObj.strokeColor = '#38BDF8';
+						styleObj.strokeColor = '#0284C7';
 					}
 					if (isEdge && styleObj.flowAnimation == null) {
 						styleObj.flowAnimation = '1';
@@ -321,7 +321,7 @@ document.addEventListener('click', function(e) {
 								var gx = (g.view.translate.x * g.view.scale).toFixed(2) + 'px';
 								var gy = (g.view.translate.y * g.view.scale).toFixed(2) + 'px';
 								var gpos = gx + ' ' + gy;
-								g.container.style.setProperty('background-color', '#05070B', 'important');
+								g.container.style.setProperty('background-color', '#F6FAFF', 'important');
 								g.container.style.setProperty('background-position', '0 0, 0 0, ' + gpos + ', ' + gpos + ', ' + gpos + ', ' + gpos, 'important');
 							}
 						};
@@ -359,9 +359,9 @@ document.addEventListener('click', function(e) {
 	btn.id = 'anexdraw-recenter-btn';
 	btn.title = 'Recenter & Fit All Elements';
 	btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Recenter</span>';
-	btn.style.cssText = 'position:fixed;top:106px;right:256px;z-index:9999;height:32px;padding:0 13px;gap:6px;border-radius:10px;border:1px solid rgba(0,240,255,0.42);background:linear-gradient(180deg,rgba(255,255,255,0.22) 0%,rgba(14,74,148,0.68) 42%,rgba(7,15,34,0.88) 100%);backdrop-filter:blur(24px) saturate(200%);-webkit-backdrop-filter:blur(24px) saturate(200%);color:#FFFFFF;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,0.42),inset 0 -1px 0 rgba(0,240,255,0.22),0 6px 20px rgba(0,0,0,0.48),0 0 16px rgba(10,156,255,0.22);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);';
-	btn.onmouseenter = function() { btn.style.transform = 'translateY(-1px)'; btn.style.borderColor = '#00F0FF'; btn.style.boxShadow = '0 6px 20px rgba(0,240,255,0.45)'; };
-	btn.onmouseleave = function() { btn.style.transform = 'translateY(0)'; btn.style.borderColor = 'rgba(0,240,255,0.45)'; btn.style.boxShadow = '0 4px 14px rgba(10,156,255,0.32)'; };
+	btn.style.cssText = 'position:fixed;top:106px;right:256px;z-index:9999;height:32px;padding:0 13px;gap:6px;border-radius:10px;border:1px solid rgba(255,255,255,0.95);background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(235,245,255,0.90) 100%);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);color:#0369A1;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:inset 0 1.5px 0 #FFFFFF,0 6px 18px rgba(15,23,42,0.12),0 0 14px rgba(10,156,255,0.14);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);';
+	btn.onmouseenter = function() { btn.style.transform = 'translateY(-1px)'; btn.style.borderColor = '#0A9CFF'; btn.style.boxShadow = 'inset 0 1.5px 0 #FFFFFF, 0 8px 22px rgba(10,156,255,0.24)'; };
+	btn.onmouseleave = function() { btn.style.transform = 'translateY(0)'; btn.style.borderColor = 'rgba(255,255,255,0.95)'; btn.style.boxShadow = 'inset 0 1.5px 0 #FFFFFF, 0 6px 18px rgba(15,23,42,0.12)'; };
 	btn.onclick = function() {
 		if (activeUi && activeUi.editor && activeUi.editor.graph) {
 			var graph = activeUi.editor.graph;
@@ -387,29 +387,29 @@ document.addEventListener('click', function(e) {
 	var practiceBtn = document.createElement('button');
 	practiceBtn.id = 'anexdraw-practice-btn';
 	practiceBtn.type = 'button';
-	practiceBtn.innerHTML = '<span style="display:flex;align-items:center;gap:6px;"><span id="anexdraw-practice-arrow" style="font-size:10px;transition:transform 0.18s ease;">&#9652;</span><span>Templates</span></span><span id="anexdraw-templates-badge" style="padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700;background:rgba(10,156,255,0.22);color:#00F0FF;border:1px solid rgba(0,240,255,0.28);">35+</span>';
-	practiceBtn.style.cssText = 'width:100%;height:34px;padding:0 12px;border:1px solid rgba(255,255,255,0.20);border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.20) 0%,rgba(18,74,158,0.52) 48%,rgba(8,14,30,0.86) 100%);color:#FFFFFF;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.36),inset 0 -1px 0 rgba(0,240,255,0.18);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);box-sizing:border-box;';
+	practiceBtn.innerHTML = '<span style="display:flex;align-items:center;gap:6px;"><span id="anexdraw-practice-arrow" style="font-size:10px;transition:transform 0.18s ease;">&#9652;</span><span>Templates</span></span><span id="anexdraw-templates-badge" style="padding:1px 7px;border-radius:10px;font-size:10px;font-weight:700;background:rgba(255,255,255,0.25);color:#FFFFFF;border:1px solid rgba(255,255,255,0.40);">35+</span>';
+	practiceBtn.style.cssText = 'width:100%;height:34px;padding:0 12px;border:1px solid rgba(2,132,199,0.55);border-radius:10px;background:linear-gradient(180deg,#38BDF8 0%,#0284C7 52%,#0369A1 100%);color:#FFFFFF;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between;box-shadow:0 6px 18px rgba(2,132,199,0.24),inset 0 1px 0 rgba(255,255,255,0.45);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);box-sizing:border-box;';
 
 	var practiceMenu = document.createElement('div');
 	practiceMenu.id = 'anexdraw-practice-menu';
-	practiceMenu.style.cssText = 'display:none;position:fixed;z-index:10002;box-sizing:border-box;flex-direction:column;border-radius:18px 18px 0 0;border:1px solid rgba(255,255,255,0.20);border-bottom:none;background:linear-gradient(180deg,rgba(255,255,255,0.16) 0%,rgba(14,22,42,0.82) 18%,rgba(5,8,15,0.95) 100%);backdrop-filter:blur(36px) saturate(215%) brightness(1.06);-webkit-backdrop-filter:blur(36px) saturate(215%) brightness(1.06);box-shadow:0 -16px 48px rgba(0,0,0,0.75),0 0 28px rgba(10,156,255,0.14),inset 0 1px 0 rgba(255,255,255,0.36);overflow:hidden;font-family:inherit;transition:transform 0.22s cubic-bezier(0.22,1,0.36,1),opacity 0.22s ease;';
+	practiceMenu.style.cssText = 'display:none;position:fixed;z-index:10002;box-sizing:border-box;flex-direction:column;border-radius:18px 18px 0 0;border:1px solid rgba(255,255,255,0.92);border-bottom:none;background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(244,249,255,0.95) 45%,rgba(235,243,253,0.96) 100%);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:0 -16px 48px rgba(15,23,42,0.16),0 0 28px rgba(2,132,199,0.08),inset 0 1px 0 rgba(255,255,255,1);overflow:hidden;font-family:inherit;transition:transform 0.22s cubic-bezier(0.22,1,0.36,1),opacity 0.22s ease;';
 
 	var drawerHeader = document.createElement('div');
 	drawerHeader.id = 'anexdraw-templates-drag';
 	drawerHeader.title = 'Drag down to close';
-	drawerHeader.style.cssText = 'display:flex;flex-direction:column;align-items:center;padding:8px 12px 8px 12px;background:linear-gradient(180deg,rgba(255,255,255,0.10) 0%,rgba(9,13,22,0.45) 100%);border-bottom:1px solid rgba(255,255,255,0.08);cursor:grab;user-select:none;touch-action:none;flex-shrink:0;';
-	drawerHeader.innerHTML = '<div style="width:38px;height:4px;border-radius:999px;background:rgba(255,255,255,0.34);margin-bottom:7px;"></div><div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;"><span style="font-size:12.5px;font-weight:700;color:#FFFFFF;letter-spacing:0.2px;">Templates</span><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;color:#94A3B8;">Drag down to close</span><button id="anexdraw-templates-close" type="button" aria-label="Close Templates" style="width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.08);color:#E2E8F0;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">&times;</button></div></div>';
+	drawerHeader.style.cssText = 'display:flex;flex-direction:column;align-items:center;padding:8px 12px 8px 12px;background:linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(239,246,255,0.85) 100%);border-bottom:1px solid rgba(148,163,184,0.24);cursor:grab;user-select:none;touch-action:none;flex-shrink:0;';
+	drawerHeader.innerHTML = '<div style="width:38px;height:4px;border-radius:999px;background:rgba(148,163,184,0.45);margin-bottom:7px;"></div><div style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;"><span style="font-size:12.5px;font-weight:700;color:#0F172A;letter-spacing:0.2px;">Templates</span><div style="display:flex;align-items:center;gap:6px;"><span style="font-size:10px;color:#64748B;">Drag down to close</span><button id="anexdraw-templates-close" type="button" aria-label="Close Templates" style="width:22px;height:22px;border-radius:6px;border:1px solid rgba(148,163,184,0.32);background:rgba(255,255,255,0.85);color:#334155;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;">&times;</button></div></div>';
 	practiceMenu.appendChild(drawerHeader);
 
 	var searchInput = document.createElement('input');
 	searchInput.type = 'text';
 	searchInput.placeholder = 'Search Basic, From Text, Business, Dept, Cloud...';
-	searchInput.style.cssText = 'width:100%;box-sizing:border-box;padding:9px 12px;border:none;border-bottom:1px solid rgba(255,255,255,0.08);background:rgba(9,13,22,0.72);color:#E2E8F0;font-size:11.5px;outline:none;flex-shrink:0;';
+	searchInput.style.cssText = 'width:100%;box-sizing:border-box;padding:9px 12px;border:none;border-bottom:1px solid rgba(148,163,184,0.24);background:rgba(255,255,255,0.88);color:#0F172A;font-size:11.5px;outline:none;flex-shrink:0;';
 	practiceMenu.appendChild(searchInput);
 
 	var toolbarBar = document.createElement('div');
-	toolbarBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-bottom:1px solid rgba(255,255,255,0.08);background:rgba(5,8,15,0.72);flex-shrink:0;font-size:10.5px;color:#94A3B8;';
-	toolbarBar.innerHTML = '<span id="anexdraw-templates-summary">Loading templates...</span><button id="anexdraw-toggle-all-groups" type="button" style="border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.07);color:#00F0FF;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:600;cursor:pointer;">Expand All</button>';
+	toolbarBar.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:5px 10px;border-bottom:1px solid rgba(148,163,184,0.22);background:rgba(241,247,255,0.88);flex-shrink:0;font-size:10.5px;color:#64748B;';
+	toolbarBar.innerHTML = '<span id="anexdraw-templates-summary">Loading templates...</span><button id="anexdraw-toggle-all-groups" type="button" style="border:1px solid rgba(2,132,199,0.25);background:rgba(255,255,255,0.92);color:#0284C7;border-radius:6px;padding:2px 8px;font-size:10px;font-weight:600;cursor:pointer;">Expand All</button>';
 	practiceMenu.appendChild(toolbarBar);
 
 	var listBox = document.createElement('div');
@@ -453,16 +453,16 @@ document.addEventListener('click', function(e) {
 	// Floating Right-Side Sample Hover Preview Card
 	var previewCard = document.createElement('div');
 	previewCard.id = 'anexdraw-preview-card';
-	previewCard.style.cssText = 'display:none;position:fixed;z-index:10005;width:296px;border-radius:16px;border:1px solid rgba(255,255,255,0.20);background:linear-gradient(180deg,rgba(255,255,255,0.16) 0%,rgba(14,22,42,0.88) 28%,rgba(5,8,15,0.96) 100%);backdrop-filter:blur(34px) saturate(210%);-webkit-backdrop-filter:blur(34px) saturate(210%);box-shadow:0 22px 54px rgba(0,0,0,0.78),0 0 24px rgba(10,156,255,0.18),inset 0 1px 0 rgba(255,255,255,0.34);overflow:hidden;pointer-events:none;font-family:inherit;transition:opacity 0.14s ease;';
+	previewCard.style.cssText = 'display:none;position:fixed;z-index:10005;width:296px;border-radius:16px;border:1px solid rgba(255,255,255,0.92);background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(241,247,255,0.96) 100%);backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);box-shadow:0 22px 54px rgba(15,23,42,0.16),0 0 24px rgba(2,132,199,0.10),inset 0 1px 0 rgba(255,255,255,1);overflow:hidden;pointer-events:none;font-family:inherit;transition:opacity 0.14s ease;';
 	previewCard.innerHTML = [
-		'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,0.09);background:linear-gradient(180deg,rgba(255,255,255,0.10) 0%,rgba(15,58,138,0.28) 100%);">',
-		'  <span id="anexdraw-preview-title" style="font-size:11.5px;font-weight:700;color:#FFFFFF;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>',
-		'  <span id="anexdraw-preview-tag" style="flex-shrink:0;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:700;background:rgba(10,156,255,0.22);color:#00F0FF;border:1px solid rgba(0,240,255,0.25);"></span>',
+		'<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(148,163,184,0.24);background:linear-gradient(180deg,rgba(255,255,255,0.95) 0%,rgba(232,242,255,0.85) 100%);">',
+		'  <span id="anexdraw-preview-title" style="font-size:11.5px;font-weight:700;color:#0F172A;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>',
+		'  <span id="anexdraw-preview-tag" style="flex-shrink:0;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:700;background:rgba(2,132,199,0.12);color:#0284C7;border:1px solid rgba(2,132,199,0.22);"></span>',
 		'</div>',
-		'<div id="anexdraw-preview-stage" style="width:100%;height:178px;padding:10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#05070B;background-image:linear-gradient(to right,rgba(10,156,255,0.06) 1px,transparent 1px),linear-gradient(to bottom,rgba(10,156,255,0.06) 1px,transparent 1px);background-size:18px 18px;overflow:hidden;"></div>',
-		'<div style="padding:6px 12px;border-top:1px solid rgba(255,255,255,0.08);font-size:10px;color:#94A3B8;display:flex;align-items:center;justify-content:space-between;">',
+		'<div id="anexdraw-preview-stage" style="width:100%;height:178px;padding:10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#F6FAFF;background-image:linear-gradient(to right,rgba(2,132,199,0.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(2,132,199,0.08) 1px,transparent 1px);background-size:18px 18px;overflow:hidden;"></div>',
+		'<div style="padding:6px 12px;border-top:1px solid rgba(148,163,184,0.22);font-size:10px;color:#64748B;display:flex;align-items:center;justify-content:space-between;">',
 		'  <span id="anexdraw-preview-dept"></span>',
-		'  <span style="color:#00F0FF;font-weight:600;">Click to open</span>',
+		'  <span style="color:#0284C7;font-weight:600;">Click to open</span>',
 		'</div>'
 	].join('');
 	document.body.appendChild(previewCard);
@@ -503,7 +503,7 @@ document.addEventListener('click', function(e) {
 
 	function buildBuilderPreviewMarkup(item) {
 		var snippets = {
-			blank: { title: 'Blank Cyber Canvas', code: 'Empty #05070B Grid\nReady for custom network & flow diagrams' },
+			blank: { title: 'Blank Light Glass Canvas', code: 'Clean #F6FAFF Blueprint Grid\nReady for custom network & flow diagrams' },
 			fromText: { title: 'Draw From Text', code: 'Client -> Router\nRouter -> Switch 1\nRouter -> Switch 2' },
 			mermaid: { title: 'Mermaid Syntax', code: 'flowchart LR\n  A[Client] --> B{Firewall}\n  B -->|Allow| C[Server]' },
 			plantUml: { title: 'PlantUML Sequence', code: '@startuml\nClient -> Server: SYN\nServer --> Client: SYN-ACK\n@enduml' },
@@ -513,7 +513,7 @@ document.addEventListener('click', function(e) {
 		};
 		var key = item.kind === 'blank' ? 'blank' : (item.kind === 'studio-topo' ? 'studio-topo' : (item.action || 'fromText'));
 		var info = snippets[key] || snippets.fromText;
-		return '<div style="width:100%;height:100%;border-radius:10px;border:1px solid rgba(0,240,255,0.25);background:rgba(9,13,22,0.9);padding:10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:6px;"><div style="font-size:11px;font-weight:700;color:#00F0FF;">' + info.title + '</div><pre style="margin:0;font-family:monospace;font-size:10.5px;line-height:1.45;color:#E2E8F0;white-space:pre-wrap;">' + info.code + '</pre></div>';
+		return '<div style="width:100%;height:100%;border-radius:10px;border:1px solid rgba(2,132,199,0.24);background:rgba(255,255,255,0.94);padding:10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:6px;box-shadow:inset 0 1px 0 rgba(255,255,255,1);"><div style="font-size:11px;font-weight:700;color:#0284C7;">' + info.title + '</div><pre style="margin:0;font-family:monospace;font-size:10.5px;line-height:1.45;color:#1E293B;white-space:pre-wrap;">' + info.code + '</pre></div>';
 	}
 
 	function showPreviewForItem(item, rowEl, deptTitle) {
@@ -536,7 +536,7 @@ document.addEventListener('click', function(e) {
 		document.getElementById('anexdraw-preview-dept').textContent = deptTitle || 'AnexDRAW';
 
 		var stage = document.getElementById('anexdraw-preview-stage');
-		stage.style.backgroundColor = item.kind === 'builtin' ? '#F8FAFC' : '#05070B';
+		stage.style.backgroundColor = item.kind === 'builtin' ? '#F8FAFC' : '#F6FAFF';
 
 		if (item.kind === 'blank' || item.kind === 'action' || item.kind === 'studio-topo') {
 			stage.innerHTML = buildBuilderPreviewMarkup(item);
@@ -553,7 +553,7 @@ document.addEventListener('click', function(e) {
 			return;
 		}
 
-		stage.innerHTML = '<span style="font-size:11px;color:#94A3B8;">Rendering preview...</span>';
+		stage.innerHTML = '<span style="font-size:11px;color:#64748B;">Rendering preview...</span>';
 		previewHoverTimer = setTimeout(function() {
 			fetch(item.file + '?t=' + Date.now(), { cache: 'no-store' })
 				.then(function(r) { return r.text(); })
@@ -571,7 +571,7 @@ document.addEventListener('click', function(e) {
 						pg.getModel().endUpdate();
 					}
 					pg.view.validate();
-					var svgEl = pg.getSvg('#05070B', 1, 14, true, null, true);
+					var svgEl = pg.getSvg('#F6FAFF', 1, 14, true, null, true);
 					svgEl.style.width = '100%';
 					svgEl.style.height = '100%';
 					svgEl.style.maxHeight = '158px';
@@ -609,8 +609,12 @@ document.addEventListener('click', function(e) {
 				graph.getModel().endUpdate();
 			}
 		}
-		if (isBuiltin && window.AnexTemplatesCatalog && typeof window.AnexTemplatesCatalog.adaptBuiltInTemplateForDark === 'function') {
-			window.AnexTemplatesCatalog.adaptBuiltInTemplateForDark(graph);
+		if (isBuiltin && window.AnexTemplatesCatalog) {
+			if (typeof window.AnexTemplatesCatalog.adaptBuiltInTemplateForLight === 'function') {
+				window.AnexTemplatesCatalog.adaptBuiltInTemplateForLight(graph);
+			} else if (typeof window.AnexTemplatesCatalog.adaptBuiltInTemplateForDark === 'function') {
+				window.AnexTemplatesCatalog.adaptBuiltInTemplateForDark(graph);
+			}
 		}
 		if (typeof activeUi.setPageVisible === 'function') {
 			activeUi.setPageVisible(false);
@@ -618,7 +622,7 @@ document.addEventListener('click', function(e) {
 		graph.setGridEnabled(true);
 		graph.autoExtend = true;
 		if (graph.container) {
-			graph.container.style.setProperty('background-color', '#05070B', 'important');
+			graph.container.style.setProperty('background-color', '#F6FAFF', 'important');
 		}
 		graph.view.validateBackground();
 		var parent = graph.getDefaultParent();
@@ -697,15 +701,15 @@ document.addEventListener('click', function(e) {
 				lastDept = grp.department;
 				var deptBanner = document.createElement('div');
 				deptBanner.textContent = grp.department;
-				deptBanner.style.cssText = 'padding:10px 8px 4px;font-size:9.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#8B5CF6;border-top:1px solid rgba(255,255,255,0.06);margin-top:4px;';
+				deptBanner.style.cssText = 'padding:10px 8px 4px;font-size:9.5px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#7C3AED;border-top:1px solid rgba(148,163,184,0.20);margin-top:4px;';
 				listBox.appendChild(deptBanner);
 			}
 
 			var isOpen = q ? true : grp.expanded;
 			var subHdr = document.createElement('button');
 			subHdr.type = 'button';
-			subHdr.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin:3px 0;border:1px solid rgba(255,255,255,0.08);border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.08) 0%,rgba(12,20,38,0.65) 100%);color:#F1F5F9;font-size:11px;font-weight:700;text-align:left;cursor:pointer;';
-			subHdr.innerHTML = '<span style="display:flex;align-items:center;gap:6px;overflow:hidden;"><span style="font-size:9px;color:#00F0FF;">' + (isOpen ? '&#9662;' : '&#9656;') + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + grp.title + '</span></span><span style="flex-shrink:0;padding:1px 6px;border-radius:999px;font-size:9.5px;background:rgba(10,156,255,0.20);color:#00F0FF;">' + matches.length + '</span>';
+			subHdr.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin:3px 0;border:1px solid rgba(255,255,255,0.92);border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.94) 0%,rgba(232,242,255,0.78) 100%);color:#0F172A;font-size:11px;font-weight:700;text-align:left;cursor:pointer;box-shadow:0 2px 6px rgba(15,23,42,0.05);';
+			subHdr.innerHTML = '<span style="display:flex;align-items:center;gap:6px;overflow:hidden;"><span style="font-size:9px;color:#0284C7;">' + (isOpen ? '&#9662;' : '&#9656;') + '</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + grp.title + '</span></span><span style="flex-shrink:0;padding:1px 6px;border-radius:999px;font-size:9.5px;background:rgba(2,132,199,0.12);color:#0284C7;">' + matches.length + '</span>';
 			subHdr.onclick = function(e) {
 				if (e) e.stopPropagation();
 				grp.expanded = !grp.expanded;
@@ -719,10 +723,10 @@ document.addEventListener('click', function(e) {
 			matches.forEach(function(it) {
 				var row = document.createElement('button');
 				row.type = 'button';
-				row.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 6px 18px;border:none;border-radius:8px;background:transparent;color:#E2E8F0;font-size:11.5px;text-align:left;cursor:pointer;transition:background 0.14s ease;';
-				row.innerHTML = '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + it.label + '</span><span style="flex-shrink:0;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:600;background:rgba(10,156,255,0.16);color:#00F0FF;border:1px solid rgba(0,240,255,0.16);">' + it.tag + '</span>';
+				row.style.cssText = 'width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px 6px 18px;border:none;border-radius:8px;background:transparent;color:#1E293B;font-size:11.5px;text-align:left;cursor:pointer;transition:background 0.14s ease;';
+				row.innerHTML = '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + it.label + '</span><span style="flex-shrink:0;padding:2px 6px;border-radius:5px;font-size:9.5px;font-weight:600;background:rgba(2,132,199,0.10);color:#0284C7;border:1px solid rgba(2,132,199,0.20);">' + it.tag + '</span>';
 				row.onmouseenter = function() {
-					row.style.background = 'rgba(10,156,255,0.22)';
+					row.style.background = 'rgba(2,132,199,0.12)';
 					showPreviewForItem(it, row, grp.title);
 				};
 				row.onmouseleave = function() {
@@ -737,7 +741,7 @@ document.addEventListener('click', function(e) {
 		});
 
 		if (matchTotal === 0) {
-			listBox.innerHTML = '<div style="padding:18px 10px;text-align:center;font-size:11.5px;color:#94A3B8;">No matching templates found.</div>';
+			listBox.innerHTML = '<div style="padding:18px 10px;text-align:center;font-size:11.5px;color:#64748B;">No matching templates found.</div>';
 		}
 		updateTemplateSummary();
 	};
@@ -896,8 +900,8 @@ body.geEditor,
 body.geEditor .geEditor,
 html body.geEditor,
 .geDiagramContainer {
-	background-color: #05070B !important;
-	color: #E2E8F0 !important;
+	background-color: #F6FAFF !important;
+	color: #0F172A !important;
 }
 body.geEditor .geMenubarContainer,
 body.geEditor .geToolbarContainer,
@@ -907,31 +911,31 @@ body.geEditor .geSidebarContainer,
 body.geEditor .geFormatContainer,
 body.geEditor .geHsplit,
 body.geEditor .geVsplit {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(15, 24, 44, 0.72) 26%, rgba(6, 10, 18, 0.84) 72%, rgba(4, 7, 13, 0.90) 100%) !important;
-	backdrop-filter: blur(34px) saturate(210%) brightness(1.06) !important;
-	-webkit-backdrop-filter: blur(34px) saturate(210%) brightness(1.06) !important;
-	border-color: rgba(255, 255, 255, 0.14) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(0, 240, 255, 0.08), 0 10px 36px rgba(0, 0, 0, 0.45) !important;
-	color: #E2E8F0 !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 247, 255, 0.88) 55%, rgba(232, 241, 253, 0.90) 100%) !important;
+	backdrop-filter: blur(28px) saturate(185%) !important;
+	-webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+	border-color: rgba(148, 163, 184, 0.28) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 24px rgba(15, 23, 42, 0.06) !important;
+	color: #0F172A !important;
 	transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 body.geEditor .geMenubarContainer {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(16, 28, 52, 0.78) 42%, rgba(7, 11, 20, 0.88) 100%) !important;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.15) !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.92) 100%) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.28) !important;
 }
 body.geEditor .geToolbarContainer {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 20, 36, 0.74) 48%, rgba(6, 10, 18, 0.86) 100%) !important;
-	border-bottom: 1px solid rgba(0, 240, 255, 0.14) !important;
+	background: linear-gradient(180deg, rgba(252, 254, 255, 0.94) 0%, rgba(236, 244, 255, 0.90) 100%) !important;
+	border-bottom: 1px solid rgba(2, 132, 199, 0.16) !important;
 }
 body.geEditor .geDiagramContainer {
-	background-color: #05070B !important;
+	background-color: #F6FAFF !important;
 	background-image:
-		radial-gradient(circle at 18% 20%, rgba(10, 156, 255, 0.10) 0%, transparent 45%),
-		radial-gradient(circle at 82% 78%, rgba(139, 92, 246, 0.09) 0%, transparent 48%),
-		linear-gradient(to right, rgba(0, 240, 255, 0.09) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(0, 240, 255, 0.09) 1px, transparent 1px),
-		linear-gradient(to right, rgba(10, 156, 255, 0.045) 1px, transparent 1px),
-		linear-gradient(to bottom, rgba(10, 156, 255, 0.045) 1px, transparent 1px) !important;
+		radial-gradient(circle at 18% 20%, rgba(10, 156, 255, 0.08) 0%, transparent 45%),
+		radial-gradient(circle at 82% 78%, rgba(124, 58, 237, 0.06) 0%, transparent 48%),
+		linear-gradient(to right, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(2, 132, 199, 0.08) 1px, transparent 1px),
+		linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+		linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px) !important;
 	background-size: 100% 100%, 100% 100%, 100px 100px, 100px 100px, 20px 20px, 20px 20px !important;
 }
 body.geEditor .geDiagramContainer > svg {
@@ -942,102 +946,102 @@ body.geEditor .geMenubarContainer .geItem:hover,
 body.geEditor .geToolbarButton:hover,
 body.geEditor .geSidebar .geItem:hover,
 body.geEditor .geFormatSection:hover {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(10, 156, 255, 0.24) 100%) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 0 12px rgba(0, 240, 255, 0.16) !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(219, 234, 254, 0.85) 100%) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 8px rgba(2, 132, 199, 0.12) !important;
 	border-radius: 7px !important;
 }
 body.geEditor .geToolbarButton.geSelected,
 body.geEditor .geToolbarButton:active {
-	background: linear-gradient(180deg, rgba(0, 240, 255, 0.26) 0%, rgba(15, 58, 138, 0.48) 100%) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 0 14px rgba(0, 240, 255, 0.25) !important;
+	background: linear-gradient(180deg, rgba(224, 242, 254, 0.98) 0%, rgba(186, 230, 253, 0.92) 100%) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 10px rgba(2, 132, 199, 0.18) !important;
 	border-radius: 7px !important;
 }
 body.geEditor .geActivePage,
 body.geEditor .geTabItem.geActiveTab {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.20) 0%, rgba(10, 156, 255, 0.28) 55%, rgba(15, 58, 138, 0.38) 100%) !important;
-	border-bottom: 2px solid #00F0FF !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 0 16px rgba(0, 240, 255, 0.22) !important;
-	color: #FFFFFF !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.92) 100%) !important;
+	border-bottom: 2px solid #0284C7 !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 12px rgba(2, 132, 199, 0.12) !important;
+	color: #0F172A !important;
 }
 body.geEditor .geBtn,
 body.geEditor button.geBtn {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(20, 32, 58, 0.72) 48%, rgba(8, 14, 28, 0.88) 100%) !important;
-	border: 1px solid rgba(255, 255, 255, 0.18) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 12px rgba(0, 0, 0, 0.38) !important;
-	color: #F1F5F9 !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.95) 100%) !important;
+	border: 1px solid rgba(148, 163, 184, 0.36) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 8px rgba(15, 23, 42, 0.06) !important;
+	color: #0F172A !important;
 	border-radius: 9px !important;
 	transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 body.geEditor .geBtn:hover,
 body.geEditor button.geBtn:hover {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(14, 78, 158, 0.68) 48%, rgba(8, 18, 38, 0.90) 100%) !important;
-	border-color: rgba(0, 240, 255, 0.55) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 6px 18px rgba(0, 240, 255, 0.22) !important;
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
+	border-color: rgba(2, 132, 199, 0.45) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 14px rgba(2, 132, 199, 0.14) !important;
 	transform: translateY(-0.5px);
 }
 body.geEditor .gePrimaryBtn,
 body.geEditor .geBtn.gePrimaryBtn,
 body.geEditor button.gePrimaryBtn {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(10, 156, 255, 0.58) 44%, rgba(15, 58, 138, 0.92) 100%) !important;
-	border: 1px solid rgba(0, 240, 255, 0.58) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 240, 255, 0.28), 0 6px 18px rgba(10, 156, 255, 0.32) !important;
+	background: linear-gradient(180deg, #38BDF8 0%, #0284C7 52%, #0369A1 100%) !important;
+	border: 1px solid rgba(2, 132, 199, 0.65) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 16px rgba(2, 132, 199, 0.24) !important;
 	color: #FFFFFF !important;
 	border-radius: 9px !important;
 }
 body.geEditor .gePrimaryBtn:hover,
 body.geEditor .geBtn.gePrimaryBtn:hover,
 body.geEditor button.gePrimaryBtn:hover {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(0, 240, 255, 0.62) 45%, rgba(20, 74, 170, 0.95) 100%) !important;
-	border-color: #00F0FF !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 24px rgba(0, 240, 255, 0.42) !important;
+	background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 48%, #0284C7 100%) !important;
+	border-color: #0284C7 !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(2, 132, 199, 0.32) !important;
 }
 body.geEditor input,
 body.geEditor select,
 body.geEditor textarea {
-	background: linear-gradient(180deg, rgba(4, 7, 14, 0.82) 0%, rgba(10, 16, 30, 0.88) 100%) !important;
-	border: 1px solid rgba(255, 255, 255, 0.14) !important;
-	box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.45), inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+	background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+	border: 1px solid rgba(148, 163, 184, 0.38) !important;
+	box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05) !important;
 	border-radius: 8px !important;
-	color: #F1F5F9 !important;
+	color: #0F172A !important;
 	transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
 body.geEditor input:focus,
 body.geEditor select:focus,
 body.geEditor textarea:focus {
-	border-color: rgba(0, 240, 255, 0.65) !important;
-	box-shadow: 0 0 0 2px rgba(0, 240, 255, 0.18), inset 0 2px 5px rgba(0, 0, 0, 0.45) !important;
+	border-color: rgba(2, 132, 199, 0.65) !important;
+	box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16), inset 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 	outline: none !important;
 }
 body.geEditor .geDialog,
 body.geEditor .mxWindow,
 body.geEditor .mxPopupMenu {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(14, 22, 42, 0.78) 28%, rgba(5, 8, 15, 0.90) 100%) !important;
-	backdrop-filter: blur(36px) saturate(215%) brightness(1.06) !important;
-	-webkit-backdrop-filter: blur(36px) saturate(215%) brightness(1.06) !important;
-	border: 1px solid rgba(255, 255, 255, 0.18) !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 247, 255, 0.95) 100%) !important;
+	backdrop-filter: blur(34px) saturate(190%) !important;
+	-webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+	border: 1px solid rgba(255, 255, 255, 0.92) !important;
 	border-radius: 18px !important;
-	box-shadow: 0 26px 72px rgba(0, 0, 0, 0.72), 0 0 24px rgba(10, 156, 255, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.34), inset 0 -1px 0 rgba(0, 240, 255, 0.10) !important;
-	color: #E2E8F0 !important;
+	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16), 0 0 24px rgba(2, 132, 199, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+	color: #0F172A !important;
 }
 body.geEditor .mxWindowTitle,
 body.geEditor .geDialogTitle {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(16, 44, 96, 0.38) 100%) !important;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
-	color: #FFFFFF !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 238, 255, 0.85) 100%) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+	color: #0F172A !important;
 }
 body.geEditor .mxPopupMenuItemHover {
-	background: linear-gradient(90deg, rgba(0, 240, 255, 0.22) 0%, rgba(10, 156, 255, 0.28) 55%, rgba(139, 92, 246, 0.24) 100%) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
-	color: #FFFFFF !important;
+	background: linear-gradient(90deg, rgba(2, 132, 199, 0.12) 0%, rgba(10, 156, 255, 0.16) 55%, rgba(124, 58, 237, 0.12) 100%) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+	color: #0F172A !important;
 }
 body.geEditor .geSidebar .geTitle {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(12, 20, 38, 0.56) 100%) !important;
-	border-bottom: 1px solid rgba(255, 255, 255, 0.09) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-	color: #F1F5F9 !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 243, 254, 0.86) 100%) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+	color: #0F172A !important;
 }
 body.geEditor .geSidebar .geTitle:hover {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(10, 156, 255, 0.22) 100%) !important;
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
 }
 body.geEditor .geSidebarContainer:not(.geFormatContainer):not([style*="display: none"]):not([style*="display:none"]) {
 	display: flex !important;
@@ -1067,11 +1071,11 @@ body.geEditor .geSidebarFooter {
 	margin-top: 0 !important;
 	padding: 8px 10px !important;
 	box-sizing: border-box !important;
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(12, 20, 38, 0.86) 45%, rgba(5, 8, 16, 0.96) 100%) !important;
-	backdrop-filter: blur(28px) saturate(200%) !important;
-	-webkit-backdrop-filter: blur(28px) saturate(200%) !important;
-	border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 243, 254, 0.95) 100%) !important;
+	backdrop-filter: blur(28px) saturate(185%) !important;
+	-webkit-backdrop-filter: blur(28px) saturate(185%) !important;
+	border-top: 1px solid rgba(148, 163, 184, 0.26) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 	display: flex !important;
 	flex-direction: column !important;
 	justify-content: flex-start !important;
@@ -1093,15 +1097,15 @@ body.geEditor .geSidebarFooter > a {
 	margin: 0 !important;
 }
 body.geEditor #anexdraw-practice-btn:hover {
-	border-color: rgba(0, 240, 255, 0.65) !important;
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(10, 156, 255, 0.50) 48%, rgba(15, 58, 138, 0.85) 100%) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 6px 20px rgba(0, 240, 255, 0.28) !important;
+	border-color: #0284C7 !important;
+	background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 48%, #0284C7 100%) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(2, 132, 199, 0.30) !important;
 }
 #anexdraw-templates-list::-webkit-scrollbar {
 	width: 6px;
 }
 #anexdraw-templates-list::-webkit-scrollbar-thumb {
-	background: rgba(148, 163, 184, 0.28);
+	background: rgba(100, 116, 139, 0.28);
 	border-radius: 999px;
 }
 </style>

@@ -103,14 +103,14 @@
 	AnexStudioController.prototype.updateDarkStyleButton = function() {
 		var btn = document.getElementById('anex-dark-btn');
 		if (!btn) return;
-		var isDark = Boolean(this.darkStyleState && this.darkStyleState.active);
-		btn.classList.toggle('active', isDark);
-		if (isDark) {
+		var isStyled = Boolean(this.darkStyleState && this.darkStyleState.active);
+		btn.classList.toggle('active', isStyled);
+		if (isStyled) {
 			btn.innerHTML = '&#8617; Restore Original';
 			btn.title = 'Click to return shapes back to their previous original style';
 		} else {
-			btn.innerHTML = '&#10024; Dark Style';
-			btn.title = 'Convert selected or light shapes to Cyber Dark';
+			btn.innerHTML = '&#10024; Light Glass';
+			btn.title = 'Apply AnexGATE Light Glass style to selected or all shapes';
 		}
 		this.syncPositions();
 	};
@@ -182,15 +182,15 @@
 		model.beginUpdate();
 		try {
 			if (vertices.length > 0) {
-				g.setCellStyles('fillColor', '#090D16', vertices);
-				g.setCellStyles('strokeColor', '#00F0FF', vertices);
-				g.setCellStyles('fontColor', '#E2E8F0', vertices);
+				g.setCellStyles('fillColor', '#FFFFFF', vertices);
+				g.setCellStyles('strokeColor', '#0284C7', vertices);
+				g.setCellStyles('fontColor', '#0F172A', vertices);
 				g.setCellStyles('strokeWidth', '2', vertices);
 				g.setCellStyles('rounded', '1', vertices);
 			}
 			if (edges.length > 0) {
-				g.setCellStyles('strokeColor', '#00F0FF', edges);
-				g.setCellStyles('fontColor', '#00F0FF', edges);
+				g.setCellStyles('strokeColor', '#0284C7', edges);
+				g.setCellStyles('fontColor', '#0284C7', edges);
 				g.setCellStyles('strokeWidth', '2', edges);
 				g.setCellStyles('flowAnimation', '1', edges);
 				g.setCellStyles('defaultLabelBackgroundColor', 'page', edges);
@@ -203,7 +203,7 @@
 		g.refresh();
 		this.darkStyleState = { active: true, snapshots: snapshots };
 		this.updateDarkStyleButton();
-		this.showToast('Cyber Dark style applied (' + targets.length + ' items) — click Restore Original to revert');
+		this.showToast('Light Glass style applied (' + targets.length + ' items) — click Restore Original to revert');
 	};
 
 	// --- 3. Step-by-Step Packet Walkthrough ---
@@ -394,9 +394,9 @@
 		this.updateModeButtons();
 	};
 
-	// --- 5. Dark Export (PNG / SVG / .anexdraw) ---
+	// --- 5. Light Blueprint Export (PNG / SVG / .anexdraw) ---
 	AnexStudioController.prototype.buildDarkSvgElement = function() {
-		var svg = this.graph.getSvg('#05070B', 2, 28, true, null, true);
+		var svg = this.graph.getSvg('#F6FAFF', 2, 28, true, null, true);
 		var ns = 'http://www.w3.org/2000/svg';
 		var defs = svg.querySelector('defs') || svg.insertBefore(document.createElementNS(ns, 'defs'), svg.firstChild);
 		var pat = document.createElementNS(ns, 'pattern');
@@ -407,7 +407,7 @@
 		var pPath = document.createElementNS(ns, 'path');
 		pPath.setAttribute('d', 'M 40 0 L 0 0 0 40');
 		pPath.setAttribute('fill', 'none');
-		pPath.setAttribute('stroke', 'rgba(10,156,255,0.12)');
+		pPath.setAttribute('stroke', 'rgba(2,132,199,0.10)');
 		pPath.setAttribute('stroke-width', '1');
 		pat.appendChild(pPath);
 		defs.appendChild(pat);
@@ -422,7 +422,7 @@
 			var bg = document.createElementNS(ns, 'rect');
 			bg.setAttribute('width', '100%');
 			bg.setAttribute('height', '100%');
-			bg.setAttribute('fill', '#05070B');
+			bg.setAttribute('fill', '#F6FAFF');
 			svg.insertBefore(bg, firstGroup);
 		}
 		svg.insertBefore(gridBg, firstGroup);
@@ -442,8 +442,8 @@
 		var svgMarkup = new XMLSerializer().serializeToString(svg);
 		if (format === 'svg') {
 			var svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
-			triggerDownload(svgBlob, baseName + '-dark.svg');
-			this.showToast('Downloaded ' + baseName + '-dark.svg');
+			triggerDownload(svgBlob, baseName + '-light.svg');
+			this.showToast('Downloaded ' + baseName + '-light.svg');
 			return;
 		}
 
@@ -457,13 +457,13 @@
 			canvas.width = Math.max(1, Math.round(w));
 			canvas.height = Math.max(1, Math.round(h));
 			var ctx = canvas.getContext('2d');
-			ctx.fillStyle = '#05070B';
+			ctx.fillStyle = '#F6FAFF';
 			ctx.fillRect(0, 0, canvas.width, canvas.height);
 			ctx.drawImage(img, 0, 0);
 			canvas.toBlob(function(blob) {
 				if (blob) {
-					triggerDownload(blob, baseName + '-dark.png');
-					self.showToast('Downloaded ' + baseName + '-dark.png');
+					triggerDownload(blob, baseName + '-light.png');
+					self.showToast('Downloaded ' + baseName + '-light.png');
 				}
 			}, 'image/png');
 		};
@@ -544,14 +544,14 @@
 		model.beginUpdate();
 		try {
 			parsed.nodes.forEach(function(n) {
-				var style = 'rounded=1;whiteSpace=wrap;html=1;fillColor=#090D16;strokeColor=' + n.color + ';fontColor=#E2E8F0;fontStyle=1;strokeWidth=2;';
+				var style = 'rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=' + n.color + ';fontColor=#0F172A;fontStyle=1;strokeWidth=2;';
 				insertedByName[n.label] = g.insertVertex(parent, null, n.label, n.x, n.y, n.w, n.h, style);
 			});
 			parsed.edges.forEach(function(e) {
 				var src = insertedByName[e.from];
 				var dst = insertedByName[e.to];
 				if (src && dst) {
-					var edgeStyle = 'edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#00F0FF;fontColor=#00F0FF;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;';
+					var edgeStyle = 'edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#0284C7;fontColor=#0284C7;strokeWidth=2;flowAnimation=1;defaultLabelBackgroundColor=page;labelBackgroundColor=default;labelPadding=2 6;';
 					g.insertEdge(parent, null, '', src, dst, edgeStyle);
 				}
 			});
@@ -586,9 +586,9 @@
 			'<span class="anex-dock-sep"></span>',
 			'<button type="button" class="anex-pill-btn accent-emerald" id="anex-walk-btn" title="Step-by-step packet walkthrough">&#127916; Walkthrough</button>',
 			'<button type="button" class="anex-pill-btn accent-amber" id="anex-quiz-btn" title="Hide labels to test yourself">&#127891; Quiz</button>',
-			'<button type="button" class="anex-pill-btn" id="anex-dark-btn" title="Convert selected or light shapes to Cyber Dark">&#10024; Dark Style</button>',
+			'<button type="button" class="anex-pill-btn" id="anex-dark-btn" title="Apply Light Glass style to selected or all shapes">&#10024; Light Glass</button>',
 			'<span class="anex-dock-sep"></span>',
-			'<button type="button" class="anex-pill-btn" id="anex-tools-btn" title="CIDR, Topology Builder, Dark Export & Share">&#9881; Lab Tools</button>'
+			'<button type="button" class="anex-pill-btn" id="anex-tools-btn" title="CIDR, Topology Builder, Export & Share">&#9881; Lab Tools</button>'
 		].join('');
 		document.body.appendChild(dock);
 		this.dockEl = dock;
@@ -631,7 +631,7 @@
 			'<div class="anex-tabs">',
 			'  <button type="button" class="anex-tab-btn active" data-tab="cidr">CIDR &amp; Ports</button>',
 			'  <button type="button" class="anex-tab-btn" data-tab="topo">Auto Topology</button>',
-			'  <button type="button" class="anex-tab-btn" data-tab="export">Dark Export</button>',
+			'  <button type="button" class="anex-tab-btn" data-tab="export">Light Export</button>',
 			'  <button type="button" class="anex-tab-btn" data-tab="share">Save &amp; Share</button>',
 			'</div>',
 			'<div class="anex-panel-body" id="anex-panel-body"></div>'
@@ -932,11 +932,11 @@
 		var self = this;
 		this.panelBody.innerHTML = [
 			'<div class="anex-card">',
-			'  <div class="anex-label">High-Res Dark Cyber Grid Exports</div>',
-			'  <div style="font-size:11.5px;color:#94A3B8;line-height:1.45;">Exports your diagram with the #05070B cyber grid background baked in cleanly for lab records, reports, and slides.</div>',
+			'  <div class="anex-label">High-Res Light Blueprint Exports</div>',
+			'  <div style="font-size:11.5px;color:#475569;line-height:1.45;">Exports your diagram with the #F6FAFF glossy blueprint grid background baked in cleanly for lab records, reports, and slides.</div>',
 			'  <div class="anex-row">',
-			'    <button type="button" class="anex-btn" id="anex-exp-png" style="flex:1">Export Dark PNG (2x)</button>',
-			'    <button type="button" class="anex-btn secondary" id="anex-exp-svg" style="flex:1">Export Dark SVG</button>',
+			'    <button type="button" class="anex-btn" id="anex-exp-png" style="flex:1">Export Light PNG (2x)</button>',
+			'    <button type="button" class="anex-btn secondary" id="anex-exp-svg" style="flex:1">Export Light SVG</button>',
 			'  </div>',
 			'  <button type="button" class="anex-btn secondary" id="anex-exp-xml">Download .anexdraw Project File</button>',
 			'</div>'
@@ -958,7 +958,7 @@
 			'    <button type="button" class="anex-btn" id="anex-save-btn">Save &amp; Copy Link</button>',
 			'    <button type="button" class="anex-btn secondary" id="anex-share-print-btn" title="Open Printer Setup">&#128424; Print</button>',
 			'  </div>',
-			'  <div id="anex-share-url-box" style="font-size:11px;color:#00F0FF;word-break:break-all;"></div>',
+			'  <div id="anex-share-url-box" style="font-size:11px;color:#0284C7;word-break:break-all;"></div>',
 			'</div>',
 			'<div class="anex-card">',
 			'  <div class="anex-label">Saved Workspace Diagrams</div>',
@@ -980,7 +980,7 @@
 					var items = (data && data.diagrams) || [];
 					box.innerHTML = '';
 					if (!items.length) {
-						box.innerHTML = '<div style="font-size:11px;color:#94A3B8;">No diagrams saved on server yet.</div>';
+						box.innerHTML = '<div style="font-size:11px;color:#64748B;">No diagrams saved on server yet.</div>';
 						return;
 					}
 					items.forEach(function(item) {
@@ -1010,7 +1010,7 @@
 					});
 				})
 				.catch(function() {
-					box.innerHTML = '<div style="font-size:11px;color:#EF4444;">Failed to fetch diagrams.</div>';
+					box.innerHTML = '<div style="font-size:11px;color:#DC2626;">Failed to fetch diagrams.</div>';
 				});
 		};
 		refreshList();

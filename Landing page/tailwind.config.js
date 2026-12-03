@@ -1,21 +1,23 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx}', './app/**/*.{js,ts,jsx,tsx}'],
-  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        darkBg: '#05070B',
-        darkCard: '#090D16',
-        darkBorder: '#1A2333',
+        lightBg: '#F4F8FD',
+        lightCard: '#FFFFFF',
+        lightBorder: '#DCE6F4',
+        darkBg: '#F4F8FD',
+        darkCard: '#FFFFFF',
+        darkBorder: '#DCE6F4',
         electricBlue: '#0A9CFF',
-        cyberCyan: '#00F0FF',
-        neonPurple: '#8B5CF6',
+        cyberCyan: '#0284C7',
+        neonPurple: '#7C3AED',
         deepPurple: '#581C87',
         magentaPink: '#D946EF',
         crimsonRed: '#E11D48',
         alertRed: '#EF4444',
-        emeraldGreen: '#10B981',
+        emeraldGreen: '#059669',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],

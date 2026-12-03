@@ -29,7 +29,7 @@
 			department: 'Create & Generate',
 			expanded: true,
 			items: [
-				{ label: 'Blank Diagram (Dark Cyber Canvas)', tag: 'Blank', kind: 'blank', file: '' },
+				{ label: 'Blank Diagram (Light Glass Canvas)', tag: 'Blank', kind: 'blank', file: '' },
 				{ label: 'Draw From Text (List / Diagram)', tag: 'From Text', kind: 'action', action: 'fromText' },
 				{ label: 'Mermaid Diagram Generator', tag: 'Mermaid', kind: 'action', action: 'mermaid' },
 				{ label: 'PlantUML Diagram Generator', tag: 'PlantUML', kind: 'action', action: 'plantUml' },
@@ -191,19 +191,12 @@
 		return order.map(function(id) { return groupsById[id]; });
 	}
 
-	function isDarkOrDefaultColor(val) {
-		if (!val) return true;
-		var low = String(val).trim().toLowerCase();
-		return low === 'default' || low === '#000000' || low === '#000' || low === '#111111' || low === '#222222' || low === '#333333' || low === 'black';
-	}
-
-	function adaptBuiltInTemplateForDark(graph) {
+	function adaptBuiltInTemplateForLight(graph) {
 		if (!graph || !graph.getModel) return;
 		var model = graph.getModel();
 		var cellsObj = model.cells || {};
-		var darkEdges = [];
+		var defaultEdges = [];
 		var allEdges = [];
-		var plainDarkTexts = [];
 
 		Object.keys(cellsObj).forEach(function(id) {
 			if (id === '0' || id === '1') return;
@@ -212,33 +205,24 @@
 			var st = graph.getCellStyle(c) || {};
 			if (model.isEdge(c)) {
 				allEdges.push(c);
-				if (isDarkOrDefaultColor(st.strokeColor) || isDarkOrDefaultColor(st.fontColor)) {
-					darkEdges.push(c);
-				}
-			} else if (model.isVertex(c)) {
-				var fill = String(st.fillColor || '').trim().toLowerCase();
-				var noFill = !fill || fill === 'none' || fill === 'transparent';
-				if (noFill && isDarkOrDefaultColor(st.fontColor)) {
-					plainDarkTexts.push(c);
+				var sc = String(st.strokeColor || '').trim().toLowerCase();
+				if (!sc || sc === 'default' || sc === '#00f0ff') {
+					defaultEdges.push(c);
 				}
 			}
 		});
 
 		model.beginUpdate();
 		try {
-			if (darkEdges.length) {
-				graph.setCellStyles('strokeColor', '#38BDF8', darkEdges);
-				graph.setCellStyles('fontColor', '#E2E8F0', darkEdges);
+			if (defaultEdges.length) {
+				graph.setCellStyles('strokeColor', '#0284C7', defaultEdges);
+				graph.setCellStyles('fontColor', '#0F172A', defaultEdges);
 			}
 			if (allEdges.length) {
 				graph.setCellStyles('flowAnimation', '1', allEdges);
 				graph.setCellStyles('defaultLabelBackgroundColor', 'page', allEdges);
 				graph.setCellStyles('labelBackgroundColor', 'default', allEdges);
 				graph.setCellStyles('labelPadding', '2 6', allEdges);
-			}
-			if (plainDarkTexts.length) {
-				graph.setCellStyles('fontColor', '#E2E8F0', plainDarkTexts);
-				graph.setCellStyles('strokeColor', '#38BDF8', plainDarkTexts);
 			}
 		} finally {
 			model.endUpdate();
@@ -250,6 +234,7 @@
 			return CURATED_GROUPS;
 		},
 		parseTemplatesIndexXml: parseTemplatesIndexXml,
-		adaptBuiltInTemplateForDark: adaptBuiltInTemplateForDark
+		adaptBuiltInTemplateForLight: adaptBuiltInTemplateForLight,
+		adaptBuiltInTemplateForDark: adaptBuiltInTemplateForLight
 	};
 })(window);

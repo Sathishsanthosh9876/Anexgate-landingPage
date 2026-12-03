@@ -16,32 +16,32 @@ export default function AnexDrawLauncher({ heading = 'Launching AnexDRAW Learnin
   return (
     <main
       id="main-content"
-      className="min-h-[75vh] bg-[#05070B] text-slate-100 cyber-grid flex items-center justify-center px-6 py-16"
+      className="min-h-[75vh] bg-[#F4F8FD] text-slate-900 cyber-grid flex items-center justify-center px-6 py-16"
     >
       <div className="max-w-lg w-full rounded-3xl cyber-card cmd-animated-border p-8 text-center space-y-5">
-        <div className="w-14 h-14 rounded-2xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 text-[#38BDF8] flex items-center justify-center mx-auto">
+        <div className="w-14 h-14 rounded-2xl bg-violet-50 border border-violet-200/80 text-[#7C3AED] flex items-center justify-center mx-auto shadow-sm">
           <GraduationCap className="w-7 h-7" />
         </div>
         <div className="space-y-2">
-          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#38BDF8] font-semibold">
+          <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-[#0284C7] font-bold">
             AnexDRAW Studio
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">{heading}</h1>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Redirecting you to our interactive AnexDRAW topology &amp; learning workspace (<code className="text-[#38BDF8]">{ANEXDRAW_URL}</code>).
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">{heading}</h1>
+          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Redirecting you to our interactive AnexDRAW topology &amp; learning workspace (<code className="text-[#0284C7] font-semibold">{ANEXDRAW_URL}</code>).
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
             href={ANEXDRAW_URL}
-            className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#8B5CF6] to-[#0A9CFF] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all"
+            className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#7C3AED] to-[#0A9CFF] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
           >
             <span>Open AnexDRAW Now</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
           <Link
             href="/"
-            className="px-5 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs sm:text-sm font-semibold text-slate-200 inline-flex items-center gap-2 transition-colors"
+            className="px-5 py-3 rounded-xl glossy-pill text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-900 inline-flex items-center gap-2 transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Home</span>

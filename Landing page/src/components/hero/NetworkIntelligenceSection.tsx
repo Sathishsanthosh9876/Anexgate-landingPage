@@ -90,18 +90,18 @@ export default function NetworkIntelligenceSection() {
     : '#10B981';
 
   return (
-    <section id="network-intelligence" className="py-12 md:py-16 bg-[#070A12]">
+    <section id="network-intelligence" className="py-12 md:py-16 bg-[#EEF4FC]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
           <div>
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#10B981] font-semibold">
+            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#059669] font-bold">
               Network Intelligence Visualisation
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
               Live NOC Telemetry Path Deck
             </h2>
           </div>
-          <p className="text-sm text-slate-300 max-w-md leading-relaxed">
+          <p className="text-sm text-slate-600 max-w-md leading-relaxed">
             Trigger operational events below to watch how branch routers, encrypted tunnels, USG firewalls, and
             AnexConnect NMS react in real time.
           </p>
@@ -116,12 +116,12 @@ export default function NetworkIntelligenceSection() {
                 key={sc.id}
                 type="button"
                 onClick={() => setScenarioId(sc.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-colors ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
                   active
                     ? sc.id === 'intrusion'
-                      ? 'bg-[#E11D48]/20 text-white border-[#E11D48]'
-                      : 'bg-[#0C172B] text-white border-[#10B981]'
-                    : 'bg-white/[0.03] text-slate-300 border-white/10 hover:text-white'
+                      ? 'bg-rose-50 text-[#BE123C] border-[#E11D48] shadow-[0_6px_16px_rgba(225,29,72,0.16)]'
+                      : 'bg-white text-[#059669] border-[#10B981] shadow-[0_6px_16px_rgba(16,185,129,0.16)]'
+                    : 'glossy-pill text-slate-600 hover:text-slate-900'
                 }`}
               >
                 {sc.label}
@@ -131,27 +131,27 @@ export default function NetworkIntelligenceSection() {
         </div>
 
         {/* Connected NOC Deck (.noc-deck scales in smoothly on scroll, Zero Card Hover) */}
-        <div className="noc-deck rounded-2xl bg-[#050811] border border-white/15 p-6 sm:p-8 lg:p-10 space-y-8 shadow-[0_24px_60px_rgba(0,0,0,0.8)]">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-white/10">
+        <div className="noc-deck rounded-2xl glossy-surface p-6 sm:p-8 lg:p-10 space-y-8 shadow-[0_24px_56px_-14px_rgba(15,23,42,0.14)]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/80">
             <div>
               <span
-                className={`inline-flex items-center gap-1.5 text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full border ${
+                className={`inline-flex items-center gap-1.5 text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full border font-semibold ${
                   current.alertBlocked
-                    ? 'text-[#E11D48] bg-[#E11D48]/10 border-[#E11D48]/35'
-                    : 'text-[#10B981] bg-[#10B981]/10 border-[#10B981]/35'
+                    ? 'text-[#BE123C] bg-rose-50 border-rose-200'
+                    : 'text-[#059669] bg-emerald-50 border-emerald-200'
                 }`}
               >
                 <Radio className="w-3 h-3 animate-pulse" />
                 <span>{current.badge}</span>
               </span>
-              <h3 className="text-lg sm:text-xl font-bold text-white mt-2">{current.headline}</h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1">{current.detail}</p>
+              <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-2">{current.headline}</h3>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1">{current.detail}</p>
             </div>
             <a
               href={ANEXDRAW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-white/10 hover:bg-[#10B981] text-white hover:text-[#05070B] text-xs font-bold shrink-0 transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#059669] to-[#0A9CFF] hover:brightness-110 text-white text-xs font-bold shrink-0 transition-all glossy-btn-primary"
             >
               <span>Practice in AnexDRAW</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -167,7 +167,7 @@ export default function NetworkIntelligenceSection() {
               preserveAspectRatio="none"
               aria-hidden="true"
             >
-              <line x1="0" y1="12" x2="800" y2="12" stroke="rgba(255,255,255,0.12)" strokeWidth="2" />
+              <line x1="0" y1="12" x2="800" y2="12" stroke="rgba(15,23,42,0.12)" strokeWidth="2" />
               <line
                 x1="0"
                 y1="12"
@@ -185,23 +185,23 @@ export default function NetworkIntelligenceSection() {
                 {
                   title: 'Branch + ACE SD-WAN',
                   status: current.branchStatus,
-                  ring: current.lteBackupActive ? '#F59E0B' : '#38BDF8',
-                  icon: <Router className="w-6 h-6 text-[#38BDF8]" />,
+                  ring: current.lteBackupActive ? '#D97706' : '#0284C7',
+                  icon: <Router className="w-6 h-6 text-[#0284C7]" />,
                 },
                 {
                   title: 'IPsec / SSL VPN Mesh',
                   status: current.tunnelStatus,
-                  ring: '#8B5CF6',
-                  icon: <Server className="w-6 h-6 text-[#8B5CF6]" />,
+                  ring: '#7C3AED',
+                  icon: <Server className="w-6 h-6 text-[#7C3AED]" />,
                 },
                 {
                   title: 'HQ USG Firewall',
                   status: current.firewallVerdict,
-                  ring: current.alertBlocked ? '#E11D48' : '#10B981',
+                  ring: current.alertBlocked ? '#E11D48' : '#059669',
                   icon: current.alertBlocked ? (
                     <ShieldAlert className="w-6 h-6 text-[#E11D48]" />
                   ) : (
-                    <ShieldCheck className="w-6 h-6 text-[#10B981]" />
+                    <ShieldCheck className="w-6 h-6 text-[#059669]" />
                   ),
                 },
                 {
@@ -213,14 +213,14 @@ export default function NetworkIntelligenceSection() {
               ].map((node) => (
                 <div key={node.title} className="flex flex-col items-center space-y-3">
                   <div
-                    className="w-[88px] h-[88px] rounded-full bg-[#090F1E] border-2 flex items-center justify-center shadow-[0_0_26px_rgba(0,0,0,0.75)]"
+                    className="w-[88px] h-[88px] rounded-full bg-white border-2 flex items-center justify-center shadow-[0_12px_28px_rgba(15,23,42,0.12),inset_0_2px_0_rgba(255,255,255,1)]"
                     style={{ borderColor: node.ring }}
                   >
                     {node.icon}
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-white">{node.title}</h4>
-                    <p className="text-[11px] font-mono text-slate-300 mt-1">{node.status}</p>
+                    <h4 className="text-sm font-bold text-slate-900">{node.title}</h4>
+                    <p className="text-[11px] font-mono text-slate-600 mt-1">{node.status}</p>
                   </div>
                 </div>
               ))}

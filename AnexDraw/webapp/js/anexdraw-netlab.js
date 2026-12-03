@@ -81,10 +81,10 @@
 
 	function getTierColor(name) {
 		var lower = name.toLowerCase();
-		if (/firewall|waf|ddos|ids|sec|auth/.test(lower)) return '#EF4444';
-		if (/db|database|sql|redis|storage|cache/.test(lower)) return '#10B981';
-		if (/router|gateway|bgp|ospf|wan|vpn|tunnel/.test(lower)) return '#8B5CF6';
-		if (/switch|vlan|pc|client|user|branch|wifi|ap/.test(lower)) return '#00F0FF';
+		if (/firewall|waf|ddos|ids|sec|auth/.test(lower)) return '#E11D48';
+		if (/db|database|sql|redis|storage|cache/.test(lower)) return '#059669';
+		if (/router|gateway|bgp|ospf|wan|vpn|tunnel/.test(lower)) return '#7C3AED';
+		if (/switch|vlan|pc|client|user|branch|wifi|ap/.test(lower)) return '#0284C7';
 		return '#0A9CFF';
 	}
 

@@ -27,8 +27,8 @@ const HERITAGE_PILLARS = [
   },
   {
     code: '04',
-    accent: '#38BDF8',
-    icon: <MapPin className="w-5 h-5 text-[#38BDF8]" />,
+    accent: '#0284C7',
+    icon: <MapPin className="w-5 h-5 text-[#0284C7]" />,
     title: 'Bengaluru & Delhi',
     detail: 'Headquarters & North India branch office with dedicated sales & support.',
   },
@@ -36,35 +36,35 @@ const HERITAGE_PILLARS = [
 
 const MILESTONES = [
   { year: '2004', label: 'AnexGATE Founded', sub: 'Initiated by MD Rahul Gupta', color: '#E11D48' },
-  { year: '2006+', label: 'SSSPL Integration Umbrella', sub: 'Bengaluru Corporate Platform', color: '#8B5CF6' },
-  { year: 'CLASS-1', label: 'Make in India OEM', sub: 'Domestic Hardware & R&D', color: '#10B981' },
-  { year: 'NOW', label: 'USG + ACE + Cloud Stack', sub: 'Perimeter, SD-WAN & Learning Lab', color: '#38BDF8' },
+  { year: '2006+', label: 'SSSPL Integration Umbrella', sub: 'Bengaluru Corporate Platform', color: '#7C3AED' },
+  { year: 'CLASS-1', label: 'Make in India OEM', sub: 'Domestic Hardware & R&D', color: '#059669' },
+  { year: 'NOW', label: 'USG + ACE + Cloud Stack', sub: 'Perimeter, SD-WAN & Learning Lab', color: '#0284C7' },
 ];
 
 export default function TrustIntroSection() {
   return (
-    <section className="py-12 md:py-16 bg-[#070A12] overflow-hidden">
+    <section className="py-12 md:py-16 bg-[#EEF4FC]/80 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Typographic Manifesto */}
           <div className="lg:col-span-5 space-y-3.5 trust-manifesto">
-            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#38BDF8] font-semibold">
-              <span className="w-6 h-px bg-[#38BDF8]" />
+            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#0284C7] font-bold">
+              <span className="w-6 h-px bg-[#0284C7]" />
               <span>Who We Are &amp; Origin</span>
             </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white leading-tight">
+            <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
               Flagship Cyber &amp; Edge Brand Under <span className="text-gradient-cyan">SSSPL</span>
             </h2>
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-600 leading-relaxed">
               Established in {COMPANY_INFO.foundedYear} by {COMPANY_INFO.founderAndMd} under{' '}
-              <strong className="text-white">{COMPANY_INFO.parentCompany}</strong>, AnexGATE anchors our group&apos;s
+              <strong className="text-slate-900">{COMPANY_INFO.parentCompany}</strong>, AnexGATE anchors our group&apos;s
               networking &amp; cybersecurity engineering—alongside specialized sister initiatives in physical security
-              (<strong className="text-slate-100">AnexSECURE</strong>), electronics manufacturing (<strong className="text-slate-100">AnexTECH</strong>), and automated logistics dimensioning (<strong className="text-slate-100">AnexVM</strong>).
+              (<strong className="text-slate-900">AnexSECURE</strong>), electronics manufacturing (<strong className="text-slate-900">AnexTECH</strong>), and automated logistics dimensioning (<strong className="text-slate-900">AnexVM</strong>).
             </p>
             <div className="pt-1">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#38BDF8] hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0284C7] hover:text-slate-900 transition-colors"
               >
                 <span>Explore Who We Are</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -73,42 +73,42 @@ export default function TrustIntroSection() {
           </div>
 
           {/* Right Interlocking Architectural Monolith Grid */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-[1px] bg-white/10 border border-white/10">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {HERITAGE_PILLARS.map((item) => (
               <div
                 key={item.code}
-                className="trust-pillar relative p-6 bg-[#070B14] overflow-hidden"
+                className="trust-pillar cmd-monolith relative p-6 rounded-2xl overflow-hidden"
               >
                 <span
                   className="cmd-scan-line pointer-events-none absolute top-0 left-0 w-1/2 h-[2px]"
                   style={{ background: `linear-gradient(90deg, transparent, ${item.accent}, transparent)` }}
                   aria-hidden="true"
                 />
-                <span className="absolute top-2.5 right-3 text-[10px] font-mono text-slate-500">
+                <span className="absolute top-3 right-3.5 text-[10px] font-mono text-slate-400 font-semibold">
                   +{item.code}
                 </span>
 
                 <div className="mb-3">{item.icon}</div>
-                <h3 className="text-base font-bold text-white">{item.title}</h3>
-                <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">{item.detail}</p>
+                <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
+                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Visual Timeline Infographic Strip */}
-        <div className="rounded-2xl bg-[#050811] border border-white/10 p-5 sm:p-6">
-          <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-400 mb-4">
+        <div className="rounded-2xl glossy-surface p-5 sm:p-6">
+          <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-500 font-semibold mb-4">
             Evolution Infographic · Indigenous Security Timeline
           </div>
           <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="hidden lg:block absolute top-3.5 left-[8%] right-[8%] h-px bg-gradient-to-r from-[#E11D48] via-[#8B5CF6] to-[#38BDF8] opacity-55" aria-hidden="true" />
+            <div className="hidden lg:block absolute top-3.5 left-[8%] right-[8%] h-px bg-gradient-to-r from-[#E11D48] via-[#7C3AED] to-[#0284C7] opacity-45" aria-hidden="true" />
             {MILESTONES.map((ms) => (
               <div key={ms.year} className="relative flex flex-col items-start space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="w-7 h-7 rounded-full bg-[#070B14] border-2 flex items-center justify-center text-[9px] font-mono font-bold text-white z-10"
-                    style={{ borderColor: ms.color }}
+                    className="w-7 h-7 rounded-full bg-white border-2 flex items-center justify-center text-[9px] font-mono font-bold z-10 shadow-sm"
+                    style={{ borderColor: ms.color, color: ms.color }}
                   >
                     ●
                   </span>
@@ -117,8 +117,8 @@ export default function TrustIntroSection() {
                   </span>
                 </div>
                 <div className="pl-9 sm:pl-0">
-                  <h3 className="text-sm font-bold text-white">{ms.label}</h3>
-                  <p className="text-xs text-slate-400">{ms.sub}</p>
+                  <h3 className="text-sm font-bold text-slate-900">{ms.label}</h3>
+                  <p className="text-xs text-slate-600">{ms.sub}</p>
                 </div>
               </div>
             ))}

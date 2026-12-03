@@ -31,14 +31,14 @@ export default function HeroCanvasBg() {
     };
     window.addEventListener('resize', onResize, { passive: true });
 
-    const colors = ['#0A9CFF', '#38BDF8', '#8B5CF6', '#10B981', '#E11D48'];
+    const colors = ['#0A9CFF', '#0284C7', '#7C3AED', '#059669', '#E11D48'];
     const count = width < 768 ? 16 : 30;
     const nodes: PulseNode[] = Array.from({ length: count }, (_, i) => ({
       x: Math.random() * width,
       y: Math.random() * height,
       vx: (Math.random() - 0.5) * 0.28,
       vy: (Math.random() - 0.5) * 0.28,
-      radius: 1.3 + (i % 3) * 0.55,
+      radius: 1.5 + (i % 3) * 0.55,
       color: colors[i % colors.length],
     }));
 
@@ -69,7 +69,7 @@ export default function HeroCanvasBg() {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 145) * 0.14})`;
+            ctx.strokeStyle = `rgba(2, 132, 199, ${(1 - dist / 145) * 0.18})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -78,7 +78,7 @@ export default function HeroCanvasBg() {
         ctx.beginPath();
         ctx.arc(a.x, a.y, a.radius, 0, Math.PI * 2);
         ctx.fillStyle = a.color;
-        ctx.globalAlpha = 0.52;
+        ctx.globalAlpha = 0.45;
         ctx.fill();
         ctx.globalAlpha = 1;
       }
