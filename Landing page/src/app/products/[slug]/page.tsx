@@ -41,10 +41,10 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           </Link>
 
           <div className="flex flex-wrap items-center gap-3 mb-3">
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#0284C7] bg-sky-50 border border-sky-200/80 px-3 py-1 rounded-full">
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#0284C7] bg-sky-50 border border-sky-200/80 px-3 py-1 rounded-full">
               {product.numberTag}
             </span>
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#059669] bg-emerald-50 border border-emerald-200/80 px-3 py-1 rounded-full">
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#059669] bg-emerald-50 border border-emerald-200/80 px-3 py-1 rounded-full">
               {product.family}
             </span>
           </div>
@@ -55,6 +55,37 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           <p className="text-base sm:text-lg text-slate-600 mb-8 leading-relaxed max-w-3xl">
             {product.tagline}
           </p>
+
+          {/* Hardware Studio Gallery / OT Architecture Showcase */}
+          {product.gallery && product.gallery.length > 0 && (
+            <div className="mb-8 p-5 sm:p-6 rounded-2xl cyber-card">
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <h2 className="text-sm font-mono uppercase tracking-wider font-bold text-[#0284C7]">
+                  Verified Hardware &amp; Architecture Visuals
+                </h2>
+                <span className="text-xs font-mono text-slate-500 uppercase">Make in India OEM</span>
+              </div>
+              <div className={`grid grid-cols-1 ${product.gallery.length > 1 ? 'md:grid-cols-2' : ''} gap-4`}>
+                {product.gallery.map((item) => (
+                  <div
+                    key={item.src}
+                    className="rounded-xl bg-white/95 border border-slate-200/80 overflow-hidden shadow-sm flex flex-col"
+                  >
+                    <div className="h-56 sm:h-64 p-3 flex items-center justify-center bg-gradient-to-b from-white to-slate-50/80">
+                      <img
+                        src={item.src}
+                        alt={item.caption}
+                        className="max-h-full max-w-full object-contain rounded-lg"
+                      />
+                    </div>
+                    <div className="px-3.5 py-2.5 border-t border-slate-200/70 bg-sky-50/40 text-xs text-slate-700 leading-snug">
+                      {item.caption}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Overview + Architecture Flow */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-8">
@@ -91,7 +122,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                     className="p-3.5 rounded-xl glossy-inset flex items-start gap-3"
                   >
                     <span className="text-xs font-mono font-bold text-[#0284C7]">0{idx + 1}</span>
-                    <span className="text-xs text-slate-700 leading-relaxed">{layer}</span>
+                    <span className="text-sm text-slate-700 leading-relaxed">{layer}</span>
                   </div>
                 ))}
               </div>
@@ -143,7 +174,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                     className="p-4 rounded-xl cyber-card hover:border-[#0A9CFF]/60 flex items-center justify-between gap-2"
                   >
                     <div>
-                      <span className="text-[10px] font-mono font-semibold text-[#0284C7] block">{sol.category}</span>
+                      <span className="text-xs font-mono font-semibold text-[#0284C7] block">{sol.category}</span>
                       <span className="text-sm font-bold text-slate-900">{sol.title}</span>
                     </div>
                     <ArrowRight className="w-4 h-4 text-[#0284C7] shrink-0" />

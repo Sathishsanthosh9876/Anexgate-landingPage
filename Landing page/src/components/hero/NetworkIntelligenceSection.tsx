@@ -91,17 +91,17 @@ export default function NetworkIntelligenceSection() {
 
   return (
     <section id="network-intelligence" className="py-12 md:py-16 bg-[#EEF4FC]/80">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
           <div>
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#059669] font-bold">
+            <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.15em] text-[#059669] font-bold">
               Network Intelligence Visualisation
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
               Live NOC Telemetry Path Deck
             </h2>
           </div>
-          <p className="text-sm text-slate-600 max-w-md leading-relaxed">
+          <p className="text-base text-slate-600 max-w-lg leading-relaxed">
             Trigger operational events below to watch how branch routers, encrypted tunnels, USG firewalls, and
             AnexConnect NMS react in real time.
           </p>
@@ -116,7 +116,7 @@ export default function NetworkIntelligenceSection() {
                 key={sc.id}
                 type="button"
                 onClick={() => setScenarioId(sc.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold border transition-all ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-semibold border transition-all ${
                   active
                     ? sc.id === 'intrusion'
                       ? 'bg-rose-50 text-[#BE123C] border-[#E11D48] shadow-[0_6px_16px_rgba(225,29,72,0.16)]'
@@ -135,26 +135,26 @@ export default function NetworkIntelligenceSection() {
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-200/80">
             <div>
               <span
-                className={`inline-flex items-center gap-1.5 text-[11px] font-mono uppercase px-2.5 py-0.5 rounded-full border font-semibold ${
+                className={`inline-flex items-center gap-1.5 text-xs font-mono uppercase px-3 py-1 rounded-full border font-semibold ${
                   current.alertBlocked
                     ? 'text-[#BE123C] bg-rose-50 border-rose-200'
                     : 'text-[#059669] bg-emerald-50 border-emerald-200'
                 }`}
               >
-                <Radio className="w-3 h-3 animate-pulse" />
+                <Radio className="w-3.5 h-3.5 animate-pulse" />
                 <span>{current.badge}</span>
               </span>
-              <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-2">{current.headline}</h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1">{current.detail}</p>
+              <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mt-2">{current.headline}</h3>
+              <p className="text-sm sm:text-base text-slate-600 mt-1">{current.detail}</p>
             </div>
             <a
               href={ANEXDRAW_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#059669] to-[#0A9CFF] hover:brightness-110 text-white text-xs font-bold shrink-0 transition-all glossy-btn-primary"
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-r from-[#059669] to-[#0A9CFF] hover:brightness-110 text-white text-sm font-bold shrink-0 transition-all glossy-btn-primary"
             >
               <span>Practice in AnexDRAW</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
+              <ArrowUpRight className="w-4 h-4" />
             </a>
           </div>
 
@@ -219,8 +219,8 @@ export default function NetworkIntelligenceSection() {
                     {node.icon}
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-slate-900">{node.title}</h4>
-                    <p className="text-[11px] font-mono text-slate-600 mt-1">{node.status}</p>
+                    <h4 className="text-base font-bold text-slate-900">{node.title}</h4>
+                    <p className="text-xs sm:text-sm font-mono text-slate-600 mt-1">{node.status}</p>
                   </div>
                 </div>
               ))}

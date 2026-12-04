@@ -36,7 +36,7 @@ export default function IndustryDetailPage({ params }: { params: { slug: string 
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Industries
           </Link>
 
-          <span className="inline-block text-[11px] font-mono font-semibold uppercase tracking-widest text-[#0284C7] bg-sky-50 border border-sky-200/80 px-3 py-1 rounded-full mb-3">
+          <span className="inline-block text-xs font-mono font-semibold uppercase tracking-widest text-[#0284C7] bg-sky-50 border border-sky-200/80 px-3 py-1 rounded-full mb-3">
             {ind.kicker}
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mb-4">

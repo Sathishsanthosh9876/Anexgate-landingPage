@@ -66,7 +66,7 @@ export default function PracticalLabsPanel() {
             <Calculator className="w-4 h-4" />
             <span>Exercise 01 · IPv4 &amp; Subnet Mask</span>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 leading-relaxed">
             Test any IPv4 CIDR address (like <code className="text-slate-900 font-semibold">10.0.4.5/24</code> or{' '}
             <code className="text-slate-900 font-semibold">172.16.8.14/28</code>) to see subnet boundaries live.
           </p>
@@ -114,7 +114,7 @@ export default function PracticalLabsPanel() {
             <Layers className="w-4 h-4" />
             <span>Exercise 02 · Switch VLAN Lab</span>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 leading-relaxed">
             Assign switch ports to VLANs and see when hosts can communicate directly vs requiring Layer-3 routing.
           </p>
 
@@ -179,11 +179,11 @@ export default function PracticalLabsPanel() {
             <ShieldAlert className="w-4 h-4" />
             <span>Exercise 03 · Firewall Rule Order</span>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-600 leading-relaxed">
             Firewalls match top-to-bottom first-hit wins. Swap rule order and test insecure Telnet (Port 23) vs HTTPS (443).
           </p>
 
-          <div className="space-y-2 text-[11px] font-mono">
+          <div className="space-y-2 text-xs font-mono">
             <div className="p-2.5 rounded-lg glossy-inset text-slate-800">
               {ruleOrderNormal ? 'Rule 1: DENY TCP Port 23 (Telnet)' : 'Rule 1: ALLOW ANY TCP → WAN'}
             </div>

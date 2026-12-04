@@ -170,17 +170,17 @@ export default function CapabilitiesSection() {
 
   return (
     <section id="capabilities" className="py-12 md:py-16 bg-[#F4F8FD] [perspective:1200px]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#0284C7] font-bold">
+            <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.15em] text-[#0284C7] font-bold">
               Core Platform Capabilities
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
               Command Console Architecture
             </h2>
           </div>
-          <p className="text-sm text-slate-600 max-w-md leading-relaxed">
+          <p className="text-base text-slate-600 max-w-lg leading-relaxed">
             Switch operational layers to inspect how AnexGATE sequences perimeter screening, failover routing,
             and centralized cloud control.
           </p>
@@ -203,7 +203,7 @@ export default function CapabilitiesSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveId(tab.id)}
-                  className={`text-left px-3.5 py-3 rounded-xl text-xs font-semibold flex items-center gap-2.5 transition-all border-l-2 ${
+                  className={`text-left px-3.5 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2.5 transition-all border-l-2 ${
                     active
                       ? 'bg-white text-slate-900 shadow-[0_4px_14px_rgba(15,23,42,0.08),inset_0_1px_0_rgba(255,255,255,1)]'
                       : 'bg-transparent text-slate-600 border-transparent hover:bg-white/60 hover:text-slate-900'
@@ -224,7 +224,7 @@ export default function CapabilitiesSection() {
           >
             <div className="xl:col-span-6 space-y-4">
               <span
-                className="inline-block text-[11px] font-mono uppercase tracking-wider px-3 py-1 rounded-full border font-semibold"
+                className="inline-block text-xs font-mono uppercase tracking-wider px-3.5 py-1 rounded-full border font-semibold"
                 style={{
                   color: current.accentHex === '#38BDF8' ? '#0284C7' : current.accentHex,
                   borderColor: `${current.accentHex}44`,
@@ -233,13 +233,13 @@ export default function CapabilitiesSection() {
               >
                 {current.productLabel}
               </span>
-              <h3 className="text-xl sm:text-3xl font-bold text-slate-900">{current.title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{current.summary}</p>
+              <h3 className="text-2xl sm:text-3xl font-bold text-slate-900">{current.title}</h3>
+              <p className="text-base text-slate-600 leading-relaxed">{current.summary}</p>
 
-              <ul className="space-y-2.5 pt-2">
+              <ul className="space-y-3 pt-2">
                 {current.bullets.map((b) => (
-                  <li key={b} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700">
-                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
+                  <li key={b} className="flex items-start gap-2.5 text-sm sm:text-[15px] text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-1" />
                     <span>{b}</span>
                   </li>
                 ))}
@@ -248,7 +248,7 @@ export default function CapabilitiesSection() {
               <div className="pt-2">
                 <Link
                   href={current.href}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white font-bold text-xs uppercase tracking-wider transition-all glossy-btn-primary"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white font-bold text-sm uppercase tracking-wider transition-all glossy-btn-primary"
                 >
                   <span>Explore Architecture</span>
                   <ArrowRight className="w-4 h-4" />
@@ -258,7 +258,7 @@ export default function CapabilitiesSection() {
 
             {/* Ambient Sequenced Pipeline Stages + 5-Layer Inspection Stack Infographic */}
             <div className="xl:col-span-6 space-y-4">
-              <div className="flex items-center justify-between text-[11px] font-mono text-slate-500 font-semibold px-1">
+              <div className="flex items-center justify-between text-xs font-mono text-slate-500 font-semibold px-1">
                 <span>DATAPATH EXECUTION SEQUENCE</span>
                 <span className="text-[#059669]">LIVE SEQUENCE</span>
               </div>
@@ -277,7 +277,7 @@ export default function CapabilitiesSection() {
                     }}
                   >
                     <div
-                      className="w-8 h-8 rounded-lg font-mono text-xs font-bold flex items-center justify-center shrink-0 border"
+                      className="w-9 h-9 rounded-lg font-mono text-sm font-bold flex items-center justify-center shrink-0 border"
                       style={{
                         color: stageLit ? displayAccent : '#64748B',
                         borderColor: stageLit ? displayAccent : 'rgba(148,163,184,0.35)',
@@ -287,8 +287,8 @@ export default function CapabilitiesSection() {
                       0{index + 1}
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-900">{layer.stage}</h4>
-                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">{layer.detail}</p>
+                      <h4 className="text-base font-bold text-slate-900">{layer.stage}</h4>
+                      <p className="text-sm text-slate-600 mt-1 leading-relaxed">{layer.detail}</p>
                     </div>
                   </div>
                 );
@@ -296,10 +296,10 @@ export default function CapabilitiesSection() {
 
               {/* Compact Multi-Layer Visual Stack Diagram */}
               <div className="p-3.5 rounded-xl glossy-inset">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-500 font-semibold block mb-2">
+                <span className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold block mb-2">
                   Defense-in-Depth Flow Map
                 </span>
-                <div className="grid grid-cols-5 gap-1.5 text-center text-[10px] font-mono">
+                <div className="grid grid-cols-5 gap-1.5 text-center text-xs font-mono">
                   {[
                     { label: 'WAN / LTE', c: '#0284C7' },
                     { label: 'L3/4 FW', c: '#E11D48' },

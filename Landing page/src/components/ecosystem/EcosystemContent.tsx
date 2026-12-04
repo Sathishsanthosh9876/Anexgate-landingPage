@@ -6,7 +6,7 @@ import { Network, Handshake, ArrowRight, CheckCircle2, Mail } from 'lucide-react
 export default function EcosystemContent() {
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-10 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             <Network className="w-3.5 h-3.5" />
@@ -35,16 +35,16 @@ export default function EcosystemContent() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
+                    <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
                       {company.relationship}
                     </span>
-                    <span className="text-[10px] font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
                       {company.domain}
                     </span>
                   </div>
                   <h3 className="text-lg font-bold text-slate-900 mt-3">{company.name}</h3>
-                  <p className="text-[11px] font-mono text-slate-500 mb-2">{company.focus}</p>
-                  <p className="text-xs text-slate-600 leading-relaxed">{company.description}</p>
+                  <p className="text-xs font-mono text-slate-500 mb-2">{company.focus}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed">{company.description}</p>
                 </div>
 
                 <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs font-mono">
@@ -80,10 +80,10 @@ export default function EcosystemContent() {
               <div key={tier.title} className="p-6 rounded-2xl cyber-card cyber-card-purple flex flex-col justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 mb-1">{tier.title}</h3>
-                  <p className="text-[11px] font-mono font-semibold text-[#7C3AED] mb-4">{tier.audience}</p>
+                  <p className="text-xs font-mono font-semibold text-[#7C3AED] mb-4">{tier.audience}</p>
                   <ul className="space-y-2.5">
                     {tier.benefits.map((b) => (
-                      <li key={b} className="flex items-start gap-2 text-xs text-slate-600 leading-relaxed">
+                      <li key={b} className="flex items-start gap-2 text-sm text-slate-600 leading-relaxed">
                         <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0 mt-0.5" />
                         <span>{b}</span>
                       </li>

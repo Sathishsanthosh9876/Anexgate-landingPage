@@ -40,7 +40,7 @@ export default function FeaturedProducts() {
       ref={sectionRef}
       className="relative py-20 bg-gradient-to-b from-[#05070B] via-[#0B1120] to-[#05070B] border-b border-white/10"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-[#0A9CFF] mb-2">

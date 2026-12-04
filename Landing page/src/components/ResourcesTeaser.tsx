@@ -26,7 +26,7 @@ const FEATURED_RESOURCES = [
 export default function ResourcesTeaser() {
   return (
     <section className="py-20 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-[#0284C7] mb-2">

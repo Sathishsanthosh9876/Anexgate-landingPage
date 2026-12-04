@@ -14,7 +14,7 @@ export default function SolutionsContent() {
 
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-12 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#7C3AED] bg-violet-50 border border-violet-200/80 px-3 py-1 rounded-full shadow-sm">
             <Layers className="w-3.5 h-3.5" />
@@ -80,10 +80,10 @@ export default function SolutionsContent() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 px-2.5 py-1 rounded border border-sky-200/80">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 px-2.5 py-1 rounded border border-sky-200/80">
                     {sol.numberTag}
                   </span>
-                  <span className="text-[10px] font-mono text-slate-500 font-semibold">{sol.blueprintDetails.length} STAGES</span>
+                  <span className="text-xs font-mono text-slate-500 font-semibold">{sol.blueprintDetails.length} STAGES</span>
                 </div>
                 <h2 className="text-lg font-bold text-slate-900 mt-3 mb-2 group-hover:text-[#0284C7] transition-colors">
                   {sol.title}
@@ -96,7 +96,7 @@ export default function SolutionsContent() {
                   {sol.products.slice(0, 3).map((p) => (
                     <span
                       key={p}
-                      className="text-[10px] font-mono text-slate-700 glossy-inset px-2 py-0.5 rounded"
+                      className="text-xs font-mono text-slate-700 glossy-inset px-2 py-0.5 rounded"
                     >
                       {p}
                     </span>

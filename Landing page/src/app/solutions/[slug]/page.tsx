@@ -39,10 +39,10 @@ export default function SolutionDetailPage({ params }: { params: { slug: string 
           </Link>
 
           <div className="flex flex-wrap items-center gap-2.5 mb-3">
-            <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-[#7C3AED] bg-violet-50 border border-violet-200/80 px-3 py-1 rounded-full">
+            <span className="text-xs font-mono font-semibold uppercase tracking-widest text-[#7C3AED] bg-violet-50 border border-violet-200/80 px-3 py-1 rounded-full">
               {sol.numberTag}
             </span>
-            <span className="text-[11px] font-mono uppercase tracking-widest text-slate-600 glossy-pill px-3 py-1 rounded-full">
+            <span className="text-xs font-mono uppercase tracking-widest text-slate-600 glossy-pill px-3 py-1 rounded-full">
               {sol.category}
             </span>
           </div>

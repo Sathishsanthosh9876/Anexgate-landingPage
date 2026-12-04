@@ -26,7 +26,7 @@ export default function PartnersSection() {
 
   return (
         <section className="py-16 px-6 md:px-12 bg-[#070A12] border-t border-white/10">
-          <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+          <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="text-center mb-10">
               <span className="text-xs font-mono uppercase tracking-widest text-slate-500">
                 Strategic Telecom &amp; System Integration Network

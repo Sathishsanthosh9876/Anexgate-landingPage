@@ -25,7 +25,7 @@ import {
 export default function NetworkSketchSection() {
 
   return (
-        <section id="sketch" className="py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto border-t border-white/10">
+        <section id="sketch" className="py-24 px-6 sm:px-10 lg:px-16 max-w-[1440px] mx-auto border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-5 space-y-5">
               <span className="text-xs font-mono uppercase tracking-widest text-gradient-cyan">

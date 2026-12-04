@@ -44,18 +44,18 @@ const MILESTONES = [
 export default function TrustIntroSection() {
   return (
     <section className="py-12 md:py-16 bg-[#EEF4FC]/80 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Typographic Manifesto */}
           <div className="lg:col-span-5 space-y-3.5 trust-manifesto">
-            <span className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.16em] text-[#0284C7] font-bold">
+            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.16em] text-[#0284C7] font-bold">
               <span className="w-6 h-px bg-[#0284C7]" />
               <span>Who We Are &amp; Origin</span>
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
               Flagship Cyber &amp; Edge Brand Under <span className="text-gradient-cyan">SSSPL</span>
             </h2>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed">
               Established in {COMPANY_INFO.foundedYear} by {COMPANY_INFO.founderAndMd} under{' '}
               <strong className="text-slate-900">{COMPANY_INFO.parentCompany}</strong>, AnexGATE anchors our group&apos;s
               networking &amp; cybersecurity engineering—alongside specialized sister initiatives in physical security
@@ -64,10 +64,10 @@ export default function TrustIntroSection() {
             <div className="pt-1">
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#0284C7] hover:text-slate-900 transition-colors"
+                className="inline-flex items-center gap-2 text-sm font-mono font-bold text-[#0284C7] hover:text-slate-900 transition-colors"
               >
                 <span>Explore Who We Are</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
@@ -84,13 +84,13 @@ export default function TrustIntroSection() {
                   style={{ background: `linear-gradient(90deg, transparent, ${item.accent}, transparent)` }}
                   aria-hidden="true"
                 />
-                <span className="absolute top-3 right-3.5 text-[10px] font-mono text-slate-400 font-semibold">
+                <span className="absolute top-3 right-3.5 text-xs font-mono text-slate-400 font-semibold">
                   +{item.code}
                 </span>
 
                 <div className="mb-3">{item.icon}</div>
-                <h3 className="text-base font-bold text-slate-900">{item.title}</h3>
-                <p className="text-xs text-slate-600 mt-1.5 leading-relaxed">{item.detail}</p>
+                <h3 className="text-lg font-bold text-slate-900">{item.title}</h3>
+                <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">{item.detail}</p>
               </div>
             ))}
           </div>
@@ -98,7 +98,7 @@ export default function TrustIntroSection() {
 
         {/* Visual Timeline Infographic Strip */}
         <div className="rounded-2xl glossy-surface p-5 sm:p-6">
-          <div className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-500 font-semibold mb-4">
+          <div className="text-xs sm:text-sm font-mono uppercase tracking-[0.14em] text-slate-500 font-semibold mb-4">
             Evolution Infographic · Indigenous Security Timeline
           </div>
           <div className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -107,18 +107,18 @@ export default function TrustIntroSection() {
               <div key={ms.year} className="relative flex flex-col items-start space-y-2">
                 <div className="flex items-center gap-2.5">
                   <span
-                    className="w-7 h-7 rounded-full bg-white border-2 flex items-center justify-center text-[9px] font-mono font-bold z-10 shadow-sm"
+                    className="w-7 h-7 rounded-full bg-white border-2 flex items-center justify-center text-xs font-mono font-bold z-10 shadow-sm"
                     style={{ borderColor: ms.color, color: ms.color }}
                   >
                     ●
                   </span>
-                  <span className="text-xs font-mono font-bold" style={{ color: ms.color }}>
+                  <span className="text-sm font-mono font-bold" style={{ color: ms.color }}>
                     {ms.year}
                   </span>
                 </div>
                 <div className="pl-9 sm:pl-0">
-                  <h3 className="text-sm font-bold text-slate-900">{ms.label}</h3>
-                  <p className="text-xs text-slate-600">{ms.sub}</p>
+                  <h3 className="text-base font-bold text-slate-900">{ms.label}</h3>
+                  <p className="text-sm text-slate-600">{ms.sub}</p>
                 </div>
               </div>
             ))}

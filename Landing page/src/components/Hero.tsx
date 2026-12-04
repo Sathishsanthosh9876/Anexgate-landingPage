@@ -56,7 +56,7 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left: Futuristic Command Messaging */}
         <div className="lg:col-span-7 space-y-6">
           <div className="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card text-xs font-mono text-slate-200">

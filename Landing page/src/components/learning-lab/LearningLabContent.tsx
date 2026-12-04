@@ -11,7 +11,7 @@ import { GraduationCap, Cpu, Network, BookOpen, Calculator, ArrowRight } from 'l
 export default function LearningLabContent() {
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-10 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-16">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {/* Learning Lab Hero Banner */}
         <section className="rounded-3xl cyber-card cmd-animated-border p-6 sm:p-10 space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">

@@ -3,22 +3,38 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
-import { ShieldCheck, ArrowRight, Router, Layers, Lock } from 'lucide-react';
-import HeroCanvasBg from '@/components/hero/HeroCanvasBg';
-import HeroRightVisual, { HeroFocusMode } from '@/components/hero/HeroRightVisual';
-
-const HERO_LENSES: {
-  id: HeroFocusMode;
-  label: string;
-  icon: React.ReactNode;
-}[] = [
-  { id: 'usg', label: 'Perimeter USG', icon: <Lock className="w-3.5 h-3.5" /> },
-  { id: 'sdwan', label: 'ACE SD-WAN', icon: <Router className="w-3.5 h-3.5" /> },
-  { id: 'cloud', label: 'Cloud & Access', icon: <Layers className="w-3.5 h-3.5" /> },
-];
+import {
+  ShieldCheck,
+  ArrowRight,
+  Sparkles,
+  SlidersHorizontal,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause,
+} from 'lucide-react';
+import HeroLogoWaveBg from '@/components/hero/HeroLogoWaveBg';
+import { HERO_BG_PRESETS, HeroBgPresetId } from '@/components/hero/heroBgPresets';
 
 export default function HeroSection() {
-  const [focusMode, setFocusMode] = useState<HeroFocusMode>('usg');
+  const [bgPreset, setBgPreset] = useState<HeroBgPresetId>(1);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(false);
+
+  const cyclePreset = (delta: number) => {
+    setBgPreset((prev) => {
+      const next = ((prev - 1 + delta + HERO_BG_PRESETS.length) % HERO_BG_PRESETS.length) + 1;
+      return next as HeroBgPresetId;
+    });
+  };
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = window.setInterval(() => {
+      setBgPreset((prev) => (((prev % HERO_BG_PRESETS.length) + 1) as HeroBgPresetId));
+    }, 3200);
+    return () => window.clearInterval(timer);
+  }, [autoPlay]);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,105 +63,149 @@ export default function HeroSection() {
     }
   }, []);
 
+  const currentMeta = HERO_BG_PRESETS[bgPreset - 1];
+
   return (
     <section
       id="home"
-      className="relative overflow-hidden gradient-hero-glow pt-8 pb-10 md:pt-12 md:pb-12 flex flex-col justify-between"
+      className="relative overflow-hidden gradient-hero-glow min-h-[78vh] sm:min-h-[82vh] py-20 sm:py-28 flex items-center justify-center"
     >
-      {/* Full-Bleed Animated Fiber Constellation Canvas Backdrop */}
-      <HeroCanvasBg />
+      {/* Full-Screen 30-Style Futuristic Glossy Water, Wave & Optical Backdrops */}
+      <HeroLogoWaveBg preset={bgPreset} />
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 my-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* Left Editorial Command Column */}
-        <div className="lg:col-span-6 space-y-6">
-          <div className="hero-fade-item inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glossy-pill">
-            <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
-            <span className="text-[11px] font-mono tracking-[0.14em] uppercase text-[#0284C7] font-bold">
-              Make in India Class-1 OEM · Engineered Since 2004
-            </span>
-          </div>
+      {/* Centered Minimal Hero Copy */}
+      <div className="relative z-10 max-w-4xl mx-auto w-full px-5 sm:px-8 text-center flex flex-col items-center space-y-6 sm:space-y-7">
+        <div className="hero-fade-item inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glossy-pill">
+          <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+          <span className="text-xs sm:text-sm font-mono tracking-[0.14em] uppercase text-[#0284C7] font-bold">
+            Make in India Class-1 OEM · Since 2004
+          </span>
+        </div>
 
-          <h1 className="text-4xl sm:text-5xl xl:text-[60px] font-extrabold tracking-tight text-slate-900 leading-[1.04]">
-            <span className="hero-mask-line block">Secure Every</span>
-            <span className="hero-mask-line block">Connection.</span>
-            <span className="hero-mask-line block text-gradient-tricolor mt-1">Empower Every Network.</span>
-          </h1>
+        <h1 className="text-4xl sm:text-6xl xl:text-[66px] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
+          <span className="hero-mask-line block">Secure Every Connection.</span>
+          <span className="hero-mask-line block text-gradient-tricolor mt-1.5">
+            Empower Every Network.
+          </span>
+        </h1>
 
-          <p className="hero-fade-item text-sm sm:text-base md:text-lg text-slate-600 leading-relaxed max-w-xl">
-            Intelligent networking and cybersecurity solutions engineered to connect, protect and simplify modern
-            digital infrastructure across enterprises, dispersed branches, and industrial networks.
-          </p>
+        <p className="hero-fade-item text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+          Intelligent networking and cybersecurity engineered for enterprises, dispersed branches,
+          and industrial networks.
+        </p>
 
-          {/* Interactive Hardware/Stack Architecture Lens Switcher */}
-          <div className="hero-fade-item space-y-2 pt-1">
-            <span className="text-[10px] font-mono uppercase tracking-[0.16em] text-slate-500 font-semibold block">
-              Inspect Live Appliance Architecture
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {HERO_LENSES.map((lens) => {
-                const active = lens.id === focusMode;
+        {/* Minimal Primary & Secondary CTAs */}
+        <div className="hero-fade-item flex flex-wrap items-center justify-center gap-3.5 pt-2">
+          <Link
+            href="/solutions"
+            className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
+          >
+            <span>Explore Solutions</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/about"
+            className="px-7 py-3.5 rounded-xl glossy-surface hover:bg-white text-slate-800 font-semibold text-sm sm:text-base inline-flex items-center gap-2 hover:border-[#0A9CFF]/50 transition-all"
+          >
+            <ShieldCheck className="w-4 h-4 text-[#0284C7]" />
+            <span>Who We Are</span>
+          </Link>
+        </div>
+      </div>
+
+      {/* Right-Side Floating 20-Effect Futuristic Glossy Switcher */}
+      <div className="hero-fade-item absolute right-3 sm:right-6 bottom-4 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-30 flex flex-col items-end gap-2">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/92 backdrop-blur-2xl border border-white shadow-[0_12px_32px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,1)]">
+          <button
+            type="button"
+            onClick={() => cyclePreset(-1)}
+            className="w-7 h-7 rounded-full flex items-center justify-center text-slate-600 hover:bg-sky-50 hover:text-[#0284C7] transition-colors"
+            aria-label="Previous background design"
+          >
+            <ChevronLeft className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setPickerOpen((prev) => !prev)}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-slate-800 hover:text-[#0284C7] transition-colors"
+            aria-expanded={pickerOpen}
+            aria-label="Open 100 futuristic light background effects"
+          >
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#0284C7]" />
+            <span>FX {bgPreset}/100</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => cyclePreset(1)}
+            className="w-7 h-7 rounded-full flex items-center justify-center text-slate-600 hover:bg-sky-50 hover:text-[#0284C7] transition-colors"
+            aria-label="Next background design"
+          >
+            <ChevronRight className="w-4 h-4" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setAutoPlay((prev) => !prev)}
+            className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${
+              autoPlay
+                ? 'bg-[#0284C7] text-white shadow-sm'
+                : 'text-slate-600 hover:bg-sky-50 hover:text-[#0284C7]'
+            }`}
+            aria-label={autoPlay ? 'Pause auto-cycle' : 'Auto-cycle all 100 effects'}
+            title={autoPlay ? 'Pause auto-cycle' : 'Auto-cycle all 100 effects'}
+          >
+            {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
+          </button>
+        </div>
+
+        {!pickerOpen && currentMeta && (
+          <span className="hidden sm:inline-block px-3 py-1 rounded-full bg-white/85 backdrop-blur-md border border-white text-xs font-semibold text-slate-700 shadow-sm">
+            {currentMeta.name}
+          </span>
+        )}
+
+        {pickerOpen && (
+          <div className="w-[340px] sm:w-[540px] p-3 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white shadow-[0_24px_56px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,1)]">
+            <div className="px-2 py-1.5 flex items-center justify-between text-xs font-mono uppercase tracking-[0.12em] text-[#0284C7] font-bold border-b border-slate-200/70 mb-2">
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5" />
+                100 Light Futuristic FX
+              </span>
+              <span className="text-slate-500">Active: #{bgPreset}</span>
+            </div>
+
+            <div className="max-h-80 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5 pr-0.5">
+              {HERO_BG_PRESETS.map((item) => {
+                const active = item.id === bgPreset;
                 return (
                   <button
-                    key={lens.id}
+                    key={item.id}
                     type="button"
-                    onClick={() => setFocusMode(lens.id)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all ${
+                    onClick={() => setBgPreset(item.id)}
+                    className={`text-left px-2.5 py-2 rounded-xl transition-all flex items-center justify-between gap-1.5 ${
                       active
-                        ? 'bg-gradient-to-b from-white to-sky-50 text-[#0284C7] border-[#0A9CFF] shadow-[0_6px_18px_rgba(10,156,255,0.20),inset_0_1px_0_rgba(255,255,255,1)]'
-                        : 'bg-white/75 text-slate-700 border-white hover:bg-white hover:text-slate-900 shadow-sm'
+                        ? 'bg-gradient-to-r from-[#0A9CFF]/18 via-[#7C3AED]/10 to-white border border-[#0A9CFF]/45 text-slate-900 shadow-sm'
+                        : 'bg-slate-50/70 hover:bg-sky-50/90 text-slate-700 border border-slate-200/50'
                     }`}
                   >
-                    <span className={active ? 'text-[#0284C7]' : 'text-slate-500'}>{lens.icon}</span>
-                    <span>{lens.label}</span>
+                    <div className="min-w-0">
+                      <div className="text-xs font-bold truncate">
+                        {item.id}. {item.name}
+                      </div>
+                    </div>
+                    <span
+                      className={`w-2 h-2 rounded-full shrink-0 border border-white shadow-sm ${
+                        active ? 'bg-[#0284C7] shadow-[0_0_8px_#0284C7]' : 'bg-slate-300'
+                      }`}
+                    />
                   </button>
                 );
               })}
             </div>
           </div>
-
-          {/* Primary & Secondary CTAs */}
-          <div className="hero-fade-item flex flex-wrap items-center gap-3.5 pt-1">
-            <Link
-              href="/solutions"
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
-            >
-              <span>Explore Our Solutions</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/about"
-              className="px-6 py-3.5 rounded-xl glossy-surface hover:bg-white text-slate-800 font-semibold text-xs sm:text-sm inline-flex items-center gap-2 hover:border-[#0A9CFF]/50 transition-all"
-            >
-              <ShieldCheck className="w-4 h-4 text-[#0284C7]" />
-              <span>Who We Are</span>
-            </Link>
-          </div>
-        </div>
-
-        {/* Right Replaced Visual: AnexGATE Hardware & Live Telemetry Infographic */}
-        <div className="lg:col-span-6 hero-fade-item">
-          <HeroRightVisual mode={focusMode} />
-        </div>
-      </div>
-
-      {/* Bottom Portfolio + Group Anchor Strip */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-10 mt-8 pt-4 border-t border-slate-300/60 grid grid-cols-2 lg:grid-cols-4 gap-4 hero-fade-item">
-        <div>
-          <span className="text-xs font-mono text-[#E11D48] font-bold block">USG AG25–AG5000+</span>
-          <span className="text-[11px] text-slate-600">Next-Generation UTM Firewalls</span>
-        </div>
-        <div>
-          <span className="text-xs font-mono text-[#0284C7] font-bold block">ACE SD-WAN &amp; VPN Hubs</span>
-          <span className="text-[11px] text-slate-600">Multi-WAN + Dual 4G LTE Failover</span>
-        </div>
-        <div>
-          <span className="text-xs font-mono text-[#059669] font-bold block">Cloud &amp; Captive Suite</span>
-          <span className="text-[11px] text-slate-600">AnexConnect · AnexHub · AnexShield · AnexSPOT</span>
-        </div>
-        <div>
-          <span className="text-xs font-mono text-[#7C3AED] font-bold block">SSSPL Group Capabilities</span>
-          <span className="text-[11px] text-slate-600">AnexSECURE · AnexTECH · AnexVM</span>
-        </div>
+        )}
       </div>
     </section>
   );

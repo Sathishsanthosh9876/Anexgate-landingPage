@@ -62,7 +62,7 @@ export default function ProductsContent() {
 
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-12 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             <Layers className="w-3.5 h-3.5" />
@@ -79,25 +79,25 @@ export default function ProductsContent() {
 
         {/* Portfolio Reference Infographic Bar */}
         <div className="mb-8 p-4 sm:p-5 rounded-2xl glossy-surface">
-          <div className="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold mb-3">
+          <div className="text-xs font-mono uppercase tracking-widest text-slate-500 font-semibold mb-3">
             Full Stack Architecture Flow · Edge → Core → Cloud
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
             <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#0284C7]">
               <strong className="text-slate-900 block">1. Branch &amp; Access Edge</strong>
-              <span className="text-slate-600 text-[11px]">ACE SD-WAN + AnexSPOT Guest AAA</span>
+              <span className="text-slate-600 text-xs">ACE SD-WAN + AnexSPOT Guest AAA</span>
             </div>
             <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#E11D48]">
               <strong className="text-slate-900 block">2. Perimeter &amp; OT Shield</strong>
-              <span className="text-slate-600 text-[11px]">Unified Security Gateway (AG25–AG5000+)</span>
+              <span className="text-slate-600 text-xs">Unified Security Gateway (AG25–AG5000+)</span>
             </div>
             <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#7C3AED]">
               <strong className="text-slate-900 block">3. Encrypted Mesh Hub</strong>
-              <span className="text-slate-600 text-[11px]">VPN Concentrators (VPN 10–500)</span>
+              <span className="text-slate-600 text-xs">VPN Concentrators (VPN 10–500)</span>
             </div>
             <div className="p-3 rounded-xl glossy-inset border-l-2 border-l-[#059669]">
               <strong className="text-slate-900 block">4. Central Orchestration</strong>
-              <span className="text-slate-600 text-[11px]">AnexConnect NMS · AnexHub · AnexShield</span>
+              <span className="text-slate-600 text-xs">AnexConnect NMS · AnexHub · AnexShield</span>
             </div>
           </div>
         </div>
@@ -129,7 +129,7 @@ export default function ProductsContent() {
             return (
               <FlipCard
                 key={prod.slug}
-                heightClass="h-[310px]"
+                heightClass={prod.image ? 'h-[370px]' : 'h-[310px]'}
                 accentColor={accentHex}
                 ariaLabel={`${prod.name} card. Flip for capabilities.`}
                 front={
@@ -139,13 +139,22 @@ export default function ProductsContent() {
                         <div className="w-10 h-10 rounded-xl glossy-inset flex items-center justify-center" style={{ color: accentHex }}>
                           {getProductIcon(prod.slug)}
                         </div>
-                        <span className="text-[10px] font-mono uppercase px-2.5 py-1 rounded-full glossy-pill text-slate-600 font-semibold">
+                        <span className="text-xs font-mono uppercase px-2.5 py-1 rounded-full glossy-pill text-slate-600 font-semibold">
                           {prod.family}
                         </span>
                       </div>
 
                       <h2 className="text-lg font-bold text-slate-900 mb-2">{prod.name}</h2>
-                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
+                      {prod.image && (
+                        <div className="mb-2.5 h-24 w-full rounded-xl bg-white/95 border border-slate-200/80 p-1.5 flex items-center justify-center overflow-hidden shadow-inner">
+                          <img
+                            src={prod.image}
+                            alt={prod.name}
+                            className="max-h-full max-w-full object-contain"
+                          />
+                        </div>
+                      )}
+                      <p className={`text-xs sm:text-sm text-slate-600 leading-relaxed ${prod.image ? 'line-clamp-2' : 'line-clamp-3'}`}>
                         {prod.tagline}
                       </p>
                     </div>
@@ -155,7 +164,7 @@ export default function ProductsContent() {
                         {prod.models.slice(0, 3).map((m) => (
                           <span
                             key={m}
-                            className="text-[10px] font-mono text-slate-700 bg-sky-50 border border-sky-200/70 px-2 py-0.5 rounded"
+                            className="text-xs font-mono text-slate-700 bg-sky-50 border border-sky-200/70 px-2 py-0.5 rounded"
                           >
                             {m}
                           </span>
@@ -173,7 +182,7 @@ export default function ProductsContent() {
                     <div className="space-y-3">
                       <div className="flex items-center justify-between pb-2 border-b border-slate-200/80">
                         <span className="text-sm font-bold text-slate-900 truncate">{prod.shortName}</span>
-                        <span className="text-[10px] font-mono font-bold" style={{ color: accentHex }}>CAPABILITIES</span>
+                        <span className="text-xs font-mono font-bold" style={{ color: accentHex }}>CAPABILITIES</span>
                       </div>
                       <ul className="space-y-2">
                         {prod.capabilities.slice(0, 4).map((cap) => (

@@ -362,7 +362,7 @@ export default function TopologySimulator() {
         {/* Left Toolbox */}
         <div className="lg:col-span-3 space-y-4">
           <div className="p-4 rounded-2xl cyber-card space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-slate-500 font-bold block">
+            <span className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold block">
               Add Devices to Canvas
             </span>
             <div className="grid grid-cols-2 lg:grid-cols-1 gap-2">
@@ -416,7 +416,7 @@ export default function TopologySimulator() {
 
           {/* Packet Tracer Controls */}
           <div className="p-4 rounded-2xl cyber-card space-y-3">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#059669] font-bold block">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#059669] font-bold block">
               Packet Path &amp; Ping Test
             </span>
             <div className="space-y-2 text-xs">
@@ -476,7 +476,7 @@ export default function TopologySimulator() {
               backgroundSize: '24px 24px',
             }}
           >
-            <div className="absolute top-3 left-3 z-20 flex items-center gap-2 px-3 py-1 rounded-full glossy-pill text-[10px] font-mono text-slate-700">
+            <div className="absolute top-3 left-3 z-20 flex items-center gap-2 px-3 py-1 rounded-full glossy-pill text-xs font-mono text-slate-700">
               <Move className="w-3 h-3 text-[#0284C7]" />
               <span>Drag nodes freely · Click to configure</span>
             </div>
@@ -525,8 +525,8 @@ export default function TopologySimulator() {
                       {node.zone}
                     </span>
                   </div>
-                  <div className="text-[11px] font-bold text-slate-900 truncate">{node.label}</div>
-                  <div className="text-[10px] font-mono text-slate-600 truncate">
+                  <div className="text-xs font-bold text-slate-900 truncate">{node.label}</div>
+                  <div className="text-xs font-mono text-slate-600 truncate">
                     {node.ip}/{node.cidr}
                   </div>
                 </div>
@@ -627,7 +627,7 @@ export default function TopologySimulator() {
                 </select>
               </label>
 
-              <div className="pt-2 border-t border-slate-200/80 text-[11px] text-slate-500">
+              <div className="pt-2 border-t border-slate-200/80 text-xs text-slate-500">
                 Tip: Try changing Zone to <code className="text-[#0284C7] font-semibold">GUEST</code> on a workstation and pinging{' '}
                 <code className="text-slate-900 font-semibold">srv1</code>!
               </div>

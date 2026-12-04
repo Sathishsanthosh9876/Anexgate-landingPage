@@ -65,7 +65,7 @@ const DOCUMENTATION_ITEMS = [
 export default function ResourcesContent() {
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-10 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             <BookOpen className="w-3.5 h-3.5" />
@@ -88,14 +88,14 @@ export default function ResourcesContent() {
             >
               <div>
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
                     {doc.category}
                   </span>
-                  <span className="text-[10px] font-mono font-semibold text-[#059669]">{doc.status}</span>
+                  <span className="text-xs font-mono font-semibold text-[#059669]">{doc.status}</span>
                 </div>
 
                 <h2 className="text-base font-bold text-slate-900 mb-2 leading-snug">{doc.title}</h2>
-                <p className="text-xs text-slate-600 leading-relaxed">{doc.description}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{doc.description}</p>
               </div>
 
               <div className="pt-4 border-t border-slate-200/80">

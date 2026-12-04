@@ -25,7 +25,7 @@ import {
 export default function SolutionsSection() {
   const blueprints = SOLUTIONS.filter((s) => ['smart-manufacturing', 'multi-site-operations', 'critical-infrastructure', 'connected-workplace'].includes(s.slug));
   return (
-        <section id="templates" className="py-24 px-6 sm:px-10 lg:px-16 max-w-7xl mx-auto">
+        <section id="templates" className="py-24 px-6 sm:px-10 lg:px-16 max-w-[1440px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-[#8B5CF6]">

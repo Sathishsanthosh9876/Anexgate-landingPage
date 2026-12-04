@@ -18,13 +18,13 @@ export default function ContactCTASection() {
       </div>
 
       <div className="cta-horizon relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-10 text-center space-y-5">
-        <span className="inline-block text-xs font-mono uppercase tracking-[0.18em] text-[#0284C7] font-bold">
+        <span className="inline-block text-xs sm:text-sm font-mono uppercase tracking-[0.18em] text-[#0284C7] font-bold">
           Collaborate With AnexGATE
         </span>
         <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 leading-tight">
           Let&apos;s Build a More Secure, Connected Future.
         </h2>
-        <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
           Collaborate with our Bengaluru engineering and solution architects across SSSPL, AnexSECURE, AnexTECH, and
           AnexVM for appliance sizing, official specifications, proof-of-concept pilots, or channel partnerships.
         </p>
@@ -32,14 +32,14 @@ export default function ContactCTASection() {
         <div className="flex flex-wrap items-center justify-center gap-4 pt-1">
           <Link
             href="/work-with-us"
-            className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
+            className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
           >
             <span>Collaborate With Us</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <a
             href={`tel:${COMPANY_INFO.salesPhone.replace(/\s+/g, '')}`}
-            className="px-6 py-3.5 rounded-xl glossy-surface hover:bg-white text-slate-800 font-semibold text-xs sm:text-sm inline-flex items-center gap-2 transition-all"
+            className="px-6 py-3.5 rounded-xl glossy-surface hover:bg-white text-slate-800 font-semibold text-sm sm:text-base inline-flex items-center gap-2 transition-all"
           >
             <PhoneCall className="w-4 h-4 text-[#059669]" />
             <span>Speak With Sales · {COMPANY_INFO.salesPhone}</span>
