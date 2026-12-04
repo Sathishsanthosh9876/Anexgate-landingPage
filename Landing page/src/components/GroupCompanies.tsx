@@ -63,7 +63,7 @@ const GROUP_COMPANIES = [
 export default function GroupCompanies() {
   return (
     <section className="py-14 md:py-16 bg-slate-50 border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="max-w-3xl mb-10">
           <p className="text-xs font-mono uppercase tracking-widest text-[#6A0DFF] mb-2">
             Group Ecosystem

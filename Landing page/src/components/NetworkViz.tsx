@@ -10,7 +10,7 @@ const ThreeScene = dynamic(() => import('./ThreeScene'), { ssr: false });
 export default function NetworkViz() {
   return (
     <section className="relative py-20 bg-gradient-to-b from-[#05070B] via-[#0B1120] to-[#05070B] border-b border-white/10 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-5 space-y-4">
           <p className="text-xs font-mono uppercase tracking-widest text-[#0A9CFF]">
             Network Intelligence

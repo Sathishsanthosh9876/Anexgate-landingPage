@@ -22,10 +22,10 @@ export default function GroupEcosystemSection() {
 
   return (
     <section id="group-companies" className="py-12 md:py-16 bg-[#F4F8FD]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
           <div>
-            <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#7C3AED] font-bold">
+            <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.15em] text-[#7C3AED] font-bold">
               Unified Enterprise Architecture
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-1.5">
@@ -34,21 +34,21 @@ export default function GroupEcosystemSection() {
           </div>
           <Link
             href="/ecosystem"
-            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0284C7] hover:text-slate-900 font-semibold transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-mono uppercase tracking-wider text-[#0284C7] hover:text-slate-900 font-semibold transition-colors"
           >
             <span>Explore Group Structure</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {/* Central Anchor Hub */}
         <div className="p-6 rounded-t-3xl rounded-b-lg glossy-surface border-[#0A9CFF]/30 flex flex-col md:flex-row md:items-center justify-between gap-5">
-          <div className="space-y-1.5 max-w-2xl">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#0284C7] font-semibold">
+          <div className="space-y-1.5 max-w-3xl">
+            <span className="text-xs font-mono uppercase tracking-wider text-[#0284C7] font-semibold">
               Primary Networking &amp; Cybersecurity Flagship · anexgate.com
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-slate-900">AnexGATE Core Platform</h3>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
               Anchored within the <strong className="text-slate-900">Smile Security &amp; Surveillance Pvt. Ltd. (SSSPL)</strong>{' '}
               group—unifying cyber defense alongside <strong className="text-slate-900">AnexSECURE</strong>,{' '}
               <strong className="text-slate-900">AnexTECH</strong>, and <strong className="text-slate-900">AnexVM</strong>{' '}
@@ -57,7 +57,7 @@ export default function GroupEcosystemSection() {
           </div>
           <Link
             href="/about"
-            className="px-5 py-2.5 rounded-full bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white text-xs font-bold shrink-0 transition-all glossy-btn-primary"
+            className="px-6 py-3 rounded-full bg-gradient-to-r from-[#0A9CFF] to-[#2563EB] hover:brightness-110 text-white text-sm font-bold shrink-0 transition-all glossy-btn-primary"
           >
             Who We Are
           </Link>
@@ -89,23 +89,23 @@ export default function GroupEcosystemSection() {
                   <div className="p-5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       {vis.icon}
-                      <span className="text-[10px] font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
+                      <span className="text-xs font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
                         {company.domain}
                       </span>
                     </div>
 
-                    <h3 className="text-base font-bold text-slate-900">{company.name}</h3>
-                    <p className="text-[11px] font-mono font-semibold text-[#0284C7]">{company.focus}</p>
-                    <p className="text-xs text-slate-600 leading-relaxed">{company.description}</p>
+                    <h3 className="text-lg font-bold text-slate-900">{company.name}</h3>
+                    <p className="text-xs font-mono font-semibold text-[#0284C7]">{company.focus}</p>
+                    <p className="text-sm text-slate-600 leading-relaxed">{company.description}</p>
                   </div>
                 </div>
 
                 <Link
                   href={company.internalHref}
-                  className="mx-5 mb-4 pt-3 border-t border-slate-200/80 inline-flex items-center justify-between text-xs font-mono font-semibold text-[#0284C7] hover:text-slate-900 transition-colors"
+                  className="mx-5 mb-4 pt-3 border-t border-slate-200/80 inline-flex items-center justify-between text-xs sm:text-sm font-mono font-semibold text-[#0284C7] hover:text-slate-900 transition-colors"
                 >
                   <span>Inspect Group Capability</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             );

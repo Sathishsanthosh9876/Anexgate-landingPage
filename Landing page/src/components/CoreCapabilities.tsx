@@ -103,7 +103,7 @@ export default function CoreCapabilities() {
       ref={sectionRef}
       className="relative py-20 bg-[#05070B] border-b border-white/10 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="cap-reveal max-w-3xl mb-12">
           <p className="text-xs font-mono uppercase tracking-widest text-[#0A9CFF] mb-2">
             Core Capabilities

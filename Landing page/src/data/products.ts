@@ -14,6 +14,8 @@ export interface ProductItem {
   useCases: string[];
   relatedSolutions: string[];
   specsNote: string;
+  image?: string;
+  gallery?: { src: string; caption: string }[];
 }
 
 export const PRODUCTS: ProductItem[] = [
@@ -61,6 +63,17 @@ export const PRODUCTS: ProductItem[] = [
     relatedSolutions: ['unified-threat-management', 'secure-branch-connectivity', 'data-loss-prevention'],
     specsNote:
       'Exact per-model firewall throughput, concurrent sessions, and physical RJ45/SFP interface matrices are published in official model datasheets (request specific AG-series PDFs via our engineering desk). Compliance notations cited across AnexGATE appliance documentation include CE Emission, FCC Class B, RoHS, and UL/cUL.',
+    image: '/products/usg-series-stack.jpg',
+    gallery: [
+      {
+        src: '/products/usg-series-stack.jpg',
+        caption: 'AnexGATE USG Hardware Family — Compact branch desktop units to modular 1U SFP & multi-bay rackmount firewalls.',
+      },
+      {
+        src: '/products/make-in-india-gears.jpg',
+        caption: 'Engineered in India under Class-1 Make in India OEM & GeM public-sector procurement standards.',
+      },
+    ],
   },
   {
     slug: 'ace-sdwan',
@@ -99,10 +112,30 @@ export const PRODUCTS: ProductItem[] = [
     ],
     relatedSolutions: ['sd-wan', 'secure-branch-connectivity', 'zero-touch-deployment'],
     specsNote:
-      'Interface counts, Gigabit port options, and LTE modem specifications vary between Classic, Pro, and Advanced variants. Refer to official ACE datasheets on anexgate.com or request confirmation from our sales engineers.',
+      'Interface counts, Gigabit port options, dual 4G LTE SIM failover, and Wi-Fi antenna arrays vary across Classic, Pro, Advanced, and AWP chassis editions. Refer to official ACE datasheets on anexgate.com or request confirmation from our sales engineers.',
+    image: '/products/ace-sdwan-6ant.jpg',
+    gallery: [
+      {
+        src: '/products/ace-sdwan-6ant.jpg',
+        caption: 'AnexGATE ACE 6-Antenna Dual-SIM Industrial SD-WAN Router (WAN1/WAN2, LAN1–LAN3, Dual 4G LTE + Wi-Fi).',
+      },
+      {
+        src: '/products/ace-sdwan-4ant.jpg',
+        caption: 'AnexGATE ACE Desktop Edition with SD slot, USB 3.0 tethering, dual WAN & 4 high-gain antennas.',
+      },
+      {
+        src: '/products/ace-sdwan-compact.jpg',
+        caption: 'Compact AnexGATE ACE Dual-Antenna Branch Router for ATM, kiosk & clinic failover.',
+      },
+      {
+        src: '/products/ace-sdwan-ports.jpg',
+        caption: 'Interface layout: WAN1/WAN2, LAN1–LAN3, Dual SIM1/SIM2 slots, USB & labeled 4G/Wi-Fi antennas.',
+      },
+    ],
   },
   {
     slug: 'vpn-concentrators',
+    image: '/products/vpn-concentrator.svg',
     name: 'AnexGATE VPN Concentrators',
     shortName: 'VPN Concentrators',
     category: 'Scalable Hub-and-Spoke Encryption',
@@ -136,6 +169,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'anexconnect',
+    image: '/products/anexconnect-cloud.svg',
     name: 'AnexConnect NMS',
     shortName: 'AnexConnect',
     category: 'Cloud-Based Network Management System',
@@ -168,6 +202,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'anexhub',
+    image: '/products/anexhub-ztp.svg',
     name: 'AnexHub (Zero-Touch Deployment)',
     shortName: 'AnexHub',
     category: 'Automated Provisioning & Orchestration',
@@ -199,6 +234,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'anexshield',
+    image: '/products/anexshield-cloud.svg',
     name: 'AnexShield',
     shortName: 'AnexShield',
     category: 'Cloud Web Filtering & Security Module',
@@ -229,6 +265,7 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'anexspot',
+    image: '/products/anexspot-hotspot.svg',
     name: 'AnexSPOT (Hotspot & Captive Portal AAA)',
     shortName: 'AnexSPOT',
     category: 'Guest Wi-Fi Management & Captive Portal',
@@ -261,37 +298,49 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     slug: 'ot-security',
-    name: 'Industrial OT / SCADA Security & Unidirectional Defense',
-    shortName: 'OT / SCADA Defense',
-    category: 'Industrial Control & Critical Infrastructure',
+    name: 'AnexGATE OT SHIELD & Unidirectional Data Diode',
+    shortName: 'OT SHIELD Diode',
+    category: 'Healthcare OT, Industrial SCADA & One-Way Defense',
     family: 'Industrial OT',
-    numberTag: '08 / OT & CRITICAL INFRA',
+    numberTag: '08 / OT SHIELD & CRITICAL INFRA',
     accent: 'red',
-    tagline: 'Protect industrial control networks and SCADA assets with zone segmentation and hardware-enforced isolation concepts.',
+    tagline: 'True one-way OT → IT data diode security protecting hospital ICU/MRI networks, industrial SCADA, and critical infrastructure.',
     description:
-      'Addressing the specialized security demands of manufacturing floors, utilities, and critical infrastructure, AnexGATE provides segregated OT/IT perimeter defense and unidirectional data-flow protection concepts—helping isolate programmable controllers from corporate IT threats.',
+      'Built for Healthcare OT (ICU, CT Scan, MRI, X-Ray, Lab, General Ward), manufacturing floors, utilities, and government facilities, AnexGATE OT SHIELD enforces hardware one-way OT → IT telemetry transmission with zero reverse return path—pairing strict OT/IT isolation with perimeter firewall protection and CCTV visibility.',
     models: [
-      'Industrial OT Perimeter Gateways',
-      'Hardware Unidirectional Data-Flow / Data Diode Concepts [Exact SKU Requires Company Confirmation]',
+      'AnexGATE OT SHIELD (Healthcare & Enterprise Data Diode)',
+      'Industrial OT Perimeter Gateways (OT → IT Unidirectional)',
+      'GeM & Make in India Class-1 OT Appliances',
     ],
     capabilities: [
-      'Strict OT vs IT network zoning separating SCADA/PLC subnets from corporate endpoints',
-      'Hardware-enforced one-way optical data transmission concepts for unidirectional telemetry export',
-      'Controlled remote vendor maintenance workflows over authenticated VPN tunnels',
-      'Continuous anomaly and traffic auditing without disrupting real-time plant control loops',
+      'True One-Way Security (OT → IT) via Data Diode with physically zero reverse attack path',
+      'Collects telemetry from ICU, MRI, CT Scan, X-Ray & PLC/SCADA devices safely into IT analytics',
+      'Complete OT & IT network isolation paired with AnexGATE Firewall blocking external Internet threats',
+      'Real-time monitoring, unauthorized access blocking, and CCTV integration for full site visibility',
     ],
     architectureLayers: [
-      'OT Process Network: SCADA hosts, PLCs & field instrumentation',
-      'Isolation Boundary: Unidirectional diode / segmented industrial gateway inspection',
-      'Corporate IT Zone: ERP telemetry ingestion without inbound attack surface',
+      'OT Process / Hospital Zone: ICU, MRI, CT Scan, X-Ray, Lab & PLC/SCADA instrumentation → Switch',
+      'AnexGATE OT SHIELD: Hardware-enforced One-Way Secure Flow (OT → IT) Data Diode appliance',
+      'IT Network & Perimeter: Admin/Reports & Patient Analytics → AnexGATE Firewall blocking Internet hackers',
     ],
     useCases: [
-      'Automotive and discrete manufacturing assembly lines',
-      'Power, water, and critical public utilities',
-      'Automated warehousing & industrial logistics facilities',
+      'Hospitals & healthcare facilities protecting connected ICU, MRI, CT Scan & diagnostic networks',
+      'Critical infrastructure operators, power utilities & government/public sector institutions (GeM)',
+      'Industrial & manufacturing plants needing one-way ERP telemetry without inbound OT exposure',
     ],
     relatedSolutions: ['iot-ot-scada-security', 'unified-threat-management', 'network-monitoring'],
     specsNote:
-      'Specific industrial enclosure temperature ratings and exact hardware diode part numbers [Requires Company Confirmation via AnexGATE Engineering].',
+      'Backed by 20+ years of AnexGATE network security engineering and Make in India / GeM readiness. Confirm exact OT SHIELD rack throughput and optical fiber interfaces via AnexGATE Engineering.',
+    image: '/products/ot-shield-healthcare.jpg',
+    gallery: [
+      {
+        src: '/products/ot-shield-healthcare.jpg',
+        caption: 'AnexGATE OT SHIELD Architecture — One-Way Secure Flow (OT → IT) isolating Hospital OT / SCADA from IT & Internet threats.',
+      },
+      {
+        src: '/products/usg-series-stack.jpg',
+        caption: 'Paired perimeter AnexGATE Firewall appliances stopping unauthorized external Internet access.',
+      },
+    ],
   },
 ];

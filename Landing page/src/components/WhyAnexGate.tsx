@@ -31,7 +31,7 @@ const DIFFERENTIATORS = [
 export default function WhyAnexGate() {
   return (
     <section className="py-20 bg-white border-b border-slate-200">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="max-w-3xl mb-12">
           <p className="text-xs font-mono uppercase tracking-widest text-[#0284C7] mb-2">
             Why AnexGATE

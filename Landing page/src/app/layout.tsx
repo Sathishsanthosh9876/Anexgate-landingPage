@@ -3,6 +3,7 @@ import './globals.css';
 import SmoothScroll from '@/components/SmoothScroll';
 import PageTransition from '@/components/PageTransition';
 import ScrollToTop from '@/components/ScrollToTop';
+import CursorWaveGlow from '@/components/ui/CursorWaveGlow';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://anexgate.com'),
@@ -37,6 +38,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#F4F8FD] font-sans text-slate-900 antialiased selection:bg-[#0A9CFF]/25 selection:text-slate-900">
         <SmoothScroll>
           <PageTransition>{children}</PageTransition>
+          <CursorWaveGlow />
           <ScrollToTop />
         </SmoothScroll>
       </body>

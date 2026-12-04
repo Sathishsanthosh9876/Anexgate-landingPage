@@ -37,7 +37,7 @@ export default function WorkWithUsContent() {
 
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-10 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             Collaborate With Us
@@ -241,7 +241,7 @@ export default function WorkWithUsContent() {
                       <p className="font-semibold text-slate-900">
                         {loc.label} — {loc.city}
                       </p>
-                      <p className="text-xs text-slate-600 leading-relaxed">{loc.address}</p>
+                      <p className="text-sm text-slate-600 leading-relaxed">{loc.address}</p>
                     </div>
                   </div>
                 ))}
@@ -253,7 +253,7 @@ export default function WorkWithUsContent() {
                 <ShieldCheck className="w-4 h-4 text-[#059669]" />
                 <span>{COMPANY_INFO.oemClassification}</span>
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
+              <p className="text-sm text-slate-600 leading-relaxed">
                 Designed and assembled in India under {COMPANY_INFO.parentCompany}, uniting AnexGATE network security
                 alongside AnexSECURE, AnexTECH, and AnexVM capabilities.
               </p>

@@ -9,7 +9,7 @@ export default function LearningLabIntro() {
         className="pointer-events-none absolute -right-24 top-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-[#10B981]/10 blur-[120px]"
         aria-hidden="true"
       />
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <div className="lg:col-span-6 space-y-5">
           <p className="text-xs font-mono uppercase tracking-widest text-[#10B981]">
             AnexGATE Learning Lab

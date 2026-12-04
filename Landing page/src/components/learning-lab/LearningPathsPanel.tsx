@@ -61,7 +61,7 @@ export default function LearningPathsPanel() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           {LAB_CATEGORIES.map((cat) => (
             <div key={cat.id} className="p-4 rounded-xl glossy-surface">
-              <span className="text-[10px] font-mono font-semibold text-[#0284C7]">
+              <span className="text-xs font-mono font-semibold text-[#0284C7]">
                 {String(cat.id).padStart(2, '0')} / CATEGORY
               </span>
               <h3 className="text-sm font-bold text-slate-900 mt-1">{cat.title}</h3>
@@ -117,7 +117,7 @@ export default function LearningPathsPanel() {
                 >
                   <div>
                     <div className="text-xs font-bold">{lp.pathTitle}</div>
-                    <div className="text-[10px] font-mono text-slate-500 mt-0.5">{lp.level}</div>
+                    <div className="text-xs font-mono text-slate-500 mt-0.5">{lp.level}</div>
                   </div>
                   {done && <CheckCircle2 className="w-4 h-4 text-[#059669] shrink-0" />}
                 </button>
@@ -128,8 +128,8 @@ export default function LearningPathsPanel() {
           {/* Active Module Lesson + Diagram + Quiz */}
           <div className="lg:col-span-8 p-5 sm:p-6 rounded-xl glossy-inset space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[11px] font-mono font-semibold uppercase text-[#7C3AED]">{current.category}</span>
-              <span className="text-[11px] font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded">
+              <span className="text-xs font-mono font-semibold uppercase text-[#7C3AED]">{current.category}</span>
+              <span className="text-xs font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded">
                 {current.level}
               </span>
             </div>

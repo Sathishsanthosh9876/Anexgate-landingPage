@@ -6,7 +6,7 @@ import { COMPANY_INFO, GROUP_COMPANIES, OFFICE_LOCATIONS } from '@/data/ecosyste
 export default function AboutContent() {
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-10 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#0284C7] font-bold glossy-pill px-3 py-1 rounded-full">
@@ -28,22 +28,22 @@ export default function AboutContent() {
         {/* Verified Fact Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           <div className="p-5 rounded-2xl cyber-card border-t-2 border-t-[#0A9CFF]">
-            <p className="text-[11px] font-mono font-bold text-[#0284C7] uppercase mb-1">Heritage</p>
+            <p className="text-xs font-mono font-bold text-[#0284C7] uppercase mb-1">Heritage</p>
             <p className="text-2xl font-extrabold text-slate-900">Est. {COMPANY_INFO.foundedYear}</p>
             <p className="text-xs text-slate-600 mt-1">Founded by {COMPANY_INFO.founderAndMd} in India</p>
           </div>
           <div className="p-5 rounded-2xl cyber-card cyber-card-purple border-t-2 border-t-[#7C3AED]">
-            <p className="text-[11px] font-mono font-bold text-[#7C3AED] uppercase mb-1">Parent Entity</p>
+            <p className="text-xs font-mono font-bold text-[#7C3AED] uppercase mb-1">Parent Entity</p>
             <p className="text-2xl font-extrabold text-slate-900">SSSPL Group</p>
             <p className="text-xs text-slate-600 mt-1">Smile Security &amp; Surveillance Pvt. Ltd.</p>
           </div>
           <div className="p-5 rounded-2xl cyber-card cyber-card-green border-t-2 border-t-[#059669]">
-            <p className="text-[11px] font-mono font-bold text-[#059669] uppercase mb-1">OEM Status</p>
+            <p className="text-xs font-mono font-bold text-[#059669] uppercase mb-1">OEM Status</p>
             <p className="text-2xl font-extrabold text-slate-900">Class-1 OEM</p>
             <p className="text-xs text-slate-600 mt-1">Make in India &amp; GeM channel alignment</p>
           </div>
           <div className="p-5 rounded-2xl cyber-card cyber-card-red border-t-2 border-t-[#E11D48]">
-            <p className="text-[11px] font-mono font-bold text-[#E11D48] uppercase mb-1">Technical Standards</p>
+            <p className="text-xs font-mono font-bold text-[#E11D48] uppercase mb-1">Technical Standards</p>
             <p className="text-2xl font-extrabold text-slate-900">CE / FCC / UL</p>
             <p className="text-xs text-slate-600 mt-1">Plus RoHS compliance cited in datasheets*</p>
           </div>
@@ -112,14 +112,14 @@ export default function AboutContent() {
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
                     <Building2 className="w-5 h-5 text-[#0284C7]" />
-                    <span className="text-[10px] font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
+                    <span className="text-xs font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
                       {company.domain}
                     </span>
                   </div>
-                  <span className="text-[10px] font-mono font-semibold uppercase text-[#7C3AED] block">{company.relationship}</span>
+                  <span className="text-xs font-mono font-semibold uppercase text-[#7C3AED] block">{company.relationship}</span>
                   <h3 className="text-lg font-bold text-slate-900 mt-0.5">{company.name}</h3>
-                  <p className="text-[11px] font-mono font-semibold text-[#0284C7] mb-2">{company.legalEntity}</p>
-                  <p className="text-xs text-slate-600 leading-relaxed">{company.description}</p>
+                  <p className="text-xs font-mono font-semibold text-[#0284C7] mb-2">{company.legalEntity}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed">{company.description}</p>
                 </div>
 
                 <Link
@@ -149,7 +149,7 @@ export default function AboutContent() {
           ))}
         </div>
 
-        <p className="text-[11px] font-mono text-slate-500 flex items-center gap-2">
+        <p className="text-xs font-mono text-slate-500 flex items-center gap-2">
           <Award className="w-4 h-4 text-[#059669] shrink-0" />
           <span>
             *Model-specific compliance certificates (CE Emission, FCC Class B, RoHS, UL/cUL) and tender-specific

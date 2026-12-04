@@ -11,7 +11,7 @@ export default function IndustrySolutions() {
 
   return (
     <section className="py-20 bg-[#05070B] border-b border-white/10">
-      <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="max-w-3xl mb-10">
           <p className="text-xs font-mono uppercase tracking-widest text-[#8B5CF6] mb-2">
             Solutions by Industry

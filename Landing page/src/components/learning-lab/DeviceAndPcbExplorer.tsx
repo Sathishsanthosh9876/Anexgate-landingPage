@@ -35,7 +35,7 @@ export default function DeviceAndPcbExplorer() {
           </h2>
         </div>
 
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-violet-50 border border-violet-200/80 text-[11px] font-mono text-slate-700">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-violet-50 border border-violet-200/80 text-xs font-mono text-slate-700">
           <Info className="w-3.5 h-3.5 text-[#7C3AED] shrink-0" />
           <span>Illustrative Educational Reference Model (Not a proprietary production Gerber schematic)</span>
         </div>
@@ -47,7 +47,7 @@ export default function DeviceAndPcbExplorer() {
           <span className="text-xs font-mono uppercase tracking-wider text-slate-600 font-semibold">
             Select Device (15 Core Network Hardware Types)
           </span>
-          <span className="text-[11px] font-mono font-semibold text-[#059669]">{device.osiLayer}</span>
+          <span className="text-xs font-mono font-semibold text-[#059669]">{device.osiLayer}</span>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -73,15 +73,15 @@ export default function DeviceAndPcbExplorer() {
         {/* Selected Device Breakdown */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-200/80">
           <div className="p-3.5 rounded-xl glossy-inset">
-            <span className="text-[10px] font-mono font-bold uppercase text-[#0284C7] block mb-1">Beginner Explanation</span>
+            <span className="text-xs font-mono font-bold uppercase text-[#0284C7] block mb-1">Beginner Explanation</span>
             <p className="text-xs text-slate-700 leading-relaxed">{device.beginnerSummary}</p>
           </div>
           <div className="p-3.5 rounded-xl glossy-inset">
-            <span className="text-[10px] font-mono font-bold uppercase text-[#7C3AED] block mb-1">How It Connects</span>
+            <span className="text-xs font-mono font-bold uppercase text-[#7C3AED] block mb-1">How It Connects</span>
             <p className="text-xs text-slate-700 leading-relaxed">{device.howItConnects}</p>
           </div>
           <div className="p-3.5 rounded-xl glossy-inset">
-            <span className="text-[10px] font-mono font-bold uppercase text-[#059669] block mb-1">Interfaces &amp; Practical Use</span>
+            <span className="text-xs font-mono font-bold uppercase text-[#059669] block mb-1">Interfaces &amp; Practical Use</span>
             <p className="text-xs text-slate-700 leading-relaxed">
               <strong className="text-slate-900 block mb-0.5">{device.ports}</strong>
               {device.practicalUse}
@@ -110,7 +110,7 @@ export default function DeviceAndPcbExplorer() {
               >
                 <ZoomOut className="w-3.5 h-3.5" />
               </button>
-              <span className="text-[11px] font-mono text-slate-600 px-1.5">{Math.round(zoom * 100)}%</span>
+              <span className="text-xs font-mono text-slate-600 px-1.5">{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
                 aria-label="Zoom in PCB"
@@ -122,14 +122,14 @@ export default function DeviceAndPcbExplorer() {
               <button
                 type="button"
                 onClick={() => setTiltY((y) => (y >= 16 ? -16 : y + 8))}
-                className="px-2.5 py-1 rounded-lg glossy-pill text-[11px] font-mono text-slate-700"
+                className="px-2.5 py-1 rounded-lg glossy-pill text-xs font-mono text-slate-700"
               >
                 Rotate Y
               </button>
               <button
                 type="button"
                 onClick={() => setTiltX((x) => (x >= 20 ? 0 : x + 6))}
-                className="px-2.5 py-1 rounded-lg glossy-pill text-[11px] font-mono text-slate-700"
+                className="px-2.5 py-1 rounded-lg glossy-pill text-xs font-mono text-slate-700"
               >
                 Tilt X
               </button>
@@ -241,7 +241,7 @@ export default function DeviceAndPcbExplorer() {
                   key={part.id}
                   type="button"
                   onClick={() => setSelectedPcbId(part.id)}
-                  className={`px-2.5 py-1 rounded text-[11px] font-mono border transition-all ${
+                  className={`px-2.5 py-1 rounded text-xs font-mono border transition-all ${
                     active
                       ? 'bg-sky-50 text-[#0284C7] border-[#0A9CFF] font-bold shadow-sm'
                       : 'glossy-inset text-slate-700 hover:text-slate-900'
@@ -258,7 +258,7 @@ export default function DeviceAndPcbExplorer() {
         <div className="lg:col-span-5 rounded-2xl cyber-card p-6 space-y-4">
           <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-200/80">
             <div>
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0284C7]">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0284C7]">
                 {activePart.category}
               </span>
               <h3 className="text-lg font-bold text-slate-900 mt-0.5">{activePart.name}</h3>
@@ -266,7 +266,7 @@ export default function DeviceAndPcbExplorer() {
             <button
               type="button"
               onClick={() => setBeginnerMode((b) => !b)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glossy-pill text-[11px] font-mono font-semibold text-[#059669]"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg glossy-pill text-xs font-mono font-semibold text-[#059669]"
             >
               <Eye className="w-3.5 h-3.5" />
               <span>{beginnerMode ? 'Beginner + Tech' : 'Technical Only'}</span>
@@ -275,7 +275,7 @@ export default function DeviceAndPcbExplorer() {
 
           {beginnerMode && (
             <div className="p-3.5 rounded-xl bg-emerald-50/90 border border-emerald-200/80">
-              <span className="text-[10px] font-mono uppercase font-bold text-[#059669] block mb-1">
+              <span className="text-xs font-mono uppercase font-bold text-[#059669] block mb-1">
                 Simple Analogy for Beginners
               </span>
               <p className="text-xs text-slate-700 leading-relaxed">{activePart.beginnerNote}</p>
@@ -284,19 +284,19 @@ export default function DeviceAndPcbExplorer() {
 
           <div className="space-y-3 text-xs sm:text-sm">
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">Primary Function</span>
+              <span className="text-xs font-mono uppercase text-slate-500 font-semibold block">Primary Function</span>
               <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.functionSummary}</p>
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">How It Works</span>
+              <span className="text-xs font-mono uppercase text-slate-500 font-semibold block">How It Works</span>
               <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.howItWorks}</p>
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">PCB &amp; Bus Connections</span>
+              <span className="text-xs font-mono uppercase text-slate-500 font-semibold block">PCB &amp; Bus Connections</span>
               <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.connections}</p>
             </div>
             <div>
-              <span className="text-[11px] font-mono uppercase text-slate-500 font-semibold block">Practical Network Impact</span>
+              <span className="text-xs font-mono uppercase text-slate-500 font-semibold block">Practical Network Impact</span>
               <p className="text-slate-700 mt-0.5 leading-relaxed">{activePart.practicalApplication}</p>
             </div>
           </div>
@@ -304,7 +304,7 @@ export default function DeviceAndPcbExplorer() {
           <div className="pt-3 border-t border-slate-200/80 flex items-start gap-2">
             <Layers className="w-4 h-4 text-[#7C3AED] shrink-0 mt-0.5" />
             <div>
-              <span className="text-[10px] font-mono uppercase text-slate-500 font-semibold block">Technical Terminology</span>
+              <span className="text-xs font-mono uppercase text-slate-500 font-semibold block">Technical Terminology</span>
               <span className="text-xs font-mono font-semibold text-[#0284C7]">{activePart.terminology}</span>
             </div>
           </div>

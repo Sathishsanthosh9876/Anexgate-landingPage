@@ -26,9 +26,9 @@ export default function StudentChallenges() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="p-6 rounded-2xl cyber-card cyber-card-red flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-[#E11D48] font-bold">Lab 01 · Defense</span>
+            <span className="text-xs font-mono uppercase text-[#E11D48] font-bold">Lab 01 · Defense</span>
             <h3 className="text-base font-bold text-slate-900 mt-2 mb-2">Isolating Rogue Modbus Commands</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+            <p className="text-sm text-slate-600 leading-relaxed mb-4">
               Configure AnexGATE OT-Shield to inspect port 502 packets and drop unauthorized register overwrite payloads.
             </p>
           </div>
@@ -44,9 +44,9 @@ export default function StudentChallenges() {
 
         <div className="p-6 rounded-2xl cyber-card cyber-card-purple flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-[#7C3AED] font-bold">Lab 02 · SD-WAN</span>
+            <span className="text-xs font-mono uppercase text-[#7C3AED] font-bold">Lab 02 · SD-WAN</span>
             <h3 className="text-base font-bold text-slate-900 mt-2 mb-2">Multi-WAN Sub-Second Failover</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+            <p className="text-sm text-slate-600 leading-relaxed mb-4">
               Simulate an ISP fibre cut on Port 1 and watch ACE SD-WAN dynamically redirect ERP traffic to 5G within 20ms.
             </p>
           </div>
@@ -62,9 +62,9 @@ export default function StudentChallenges() {
 
         <div className="p-6 rounded-2xl cyber-card flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-mono uppercase text-[#0284C7] font-bold">Lab 03 · Telemetry</span>
+            <span className="text-xs font-mono uppercase text-[#0284C7] font-bold">Lab 03 · Telemetry</span>
             <h3 className="text-base font-bold text-slate-900 mt-2 mb-2">Agentless Asset Fingerprinting</h3>
-            <p className="text-xs text-slate-600 leading-relaxed mb-4">
+            <p className="text-sm text-slate-600 leading-relaxed mb-4">
               Connect AnexGATE Carbon to a SPAN mirror port to profile SCADA PLCs without sending intrusive probes.
             </p>
           </div>

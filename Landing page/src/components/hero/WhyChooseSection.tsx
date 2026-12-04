@@ -1,144 +1,159 @@
 'use client';
 
 import React from 'react';
-import { Shield, Wifi, Cpu, Headphones, RotateCw, AlertTriangle, CheckCircle2 } from 'lucide-react';
-import FlipCard from '@/components/ui/FlipCard';
+import { Shield, Wifi, Cpu, Headphones, AlertTriangle, CheckCircle2, ArrowDown } from 'lucide-react';
 
-const CHALLENGE_VS_DEFENSE = [
+const PILLARS = [
   {
-    code: '01 / MAKE IN INDIA OEM',
-    challengeTitle: 'Opaque Foreign Black Boxes',
-    challengeSummary:
-      'Reliance on opaque offshore firewall vendors slows down customization, local engineering support, and public procurement alignment.',
-    defenseTitle: 'In-House Hardware & Firmware Ownership',
-    defenseSummary:
-      'Designed and assembled under SSSPL in India with direct control over routing, USG firewall policies, and Class-1 OEM procurement criteria.',
+    code: '01',
+    title: 'Make in India OEM',
+    challenge: 'Opaque Foreign Black Boxes',
+    challengeDetail: 'Slow offshore customization & procurement friction.',
+    defense: 'In-House Hardware & Firmware',
+    defenseDetail: 'Class-1 OEM under SSSPL with full policy ownership.',
     color: '#E11D48',
-    side: 'left',
-    icon: <Cpu className="w-5 h-5 text-[#E11D48]" />,
+    metric: '100%',
+    ringDash: '220',
+    icon: Cpu,
   },
   {
-    code: '02 / MULTI-WAN RESILIENCE',
-    challengeTitle: 'Single-ISP Branch Outages',
-    challengeSummary:
-      'One regional fiber cut or broadband brownout disconnects bank ATMs, POS billing terminals, and clinics from central servers.',
-    defenseTitle: 'Bonded Multi-WAN + Dual 4G LTE Failover',
-    defenseSummary:
-      'ACE SD-WAN routers continuously verify carrier links and fail sessions cleanly over to dual 4G LTE SIMs or alternate lines automatically.',
+    code: '02',
+    title: 'Multi-WAN Resilience',
+    challenge: 'Single-ISP Branch Outages',
+    challengeDetail: 'One fiber cut disconnects ATMs, POS & clinics.',
+    defense: 'Bonded Multi-WAN + Dual LTE',
+    defenseDetail: 'Sub-second automatic failover across dual 4G SIMs.',
     color: '#0A9CFF',
-    side: 'right',
-    icon: <Wifi className="w-5 h-5 text-[#0284C7]" />,
+    metric: '99.99%',
+    ringDash: '215',
+    icon: Wifi,
   },
   {
-    code: '03 / SINGLE VENDOR ARCHITECTURE',
-    challengeTitle: 'Fragmented Point-Tool Sprawl',
-    challengeSummary:
-      'Stitching separate VPN servers, hotspot controllers, web filters, and SD-WAN boxes creates policy blind spots across branches.',
-    defenseTitle: 'Coordinated AnexGATE Product Stack',
-    defenseSummary:
-      'USG perimeter inspection, ACE branches, VPN Concentrators, AnexConnect NMS, AnexHub ZTD, AnexShield & AnexSPOT work cohesively.',
+    code: '03',
+    title: 'Single Vendor Stack',
+    challenge: 'Fragmented Point-Tool Sprawl',
+    challengeDetail: 'Separate VPN, hotspot & SD-WAN create blind spots.',
+    defense: '8-in-1 Unified AnexGATE Stack',
+    defenseDetail: 'USG, ACE, VPN, AnexConnect & AnexShield in sync.',
     color: '#7C3AED',
-    side: 'left',
-    icon: <Shield className="w-5 h-5 text-[#7C3AED]" />,
+    metric: '8-in-1',
+    ringDash: '205',
+    icon: Shield,
   },
   {
-    code: '04 / BENGALURU & DELHI DESKS',
-    challengeTitle: 'Slow Escalation & Remote Isolation',
-    challengeSummary:
-      'Tiered overseas ticket queues delay critical branch onboarding, troubleshooting, and network architecture reviews.',
-    defenseTitle: 'Direct Domestic Engineering Support',
-    defenseSummary:
-      'Partner directly with Bengaluru headquarters & Delhi branch teams via +91 90667 64493 / +91 99864 64197 for rapid escalation.',
+    code: '04',
+    title: 'Direct BLR & DEL Desks',
+    challenge: 'Slow Overseas Escalation',
+    challengeDetail: 'Tiered ticket queues delay critical branch rollouts.',
+    defense: 'Direct Domestic Engineering',
+    defenseDetail: 'Rapid support from Bengaluru HQ & Delhi teams.',
     color: '#059669',
-    side: 'right',
-    icon: <Headphones className="w-5 h-5 text-[#059669]" />,
+    metric: '20+ Yrs',
+    ringDash: '210',
+    icon: Headphones,
   },
 ];
 
 export default function WhyChooseSection() {
   return (
     <section id="why-anexgate" className="py-12 md:py-16 bg-[#EEF4FC]/80 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="max-w-3xl mb-10">
-          <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#0284C7] font-bold">
-            Why AnexGATE · Challenge vs Architecture Flip Cards
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <span className="text-xs sm:text-sm font-mono uppercase tracking-[0.15em] text-[#0284C7] font-bold">
+            Why AnexGATE · 4-Pillar Executive Infographic
           </span>
           <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-2">
-            Flip Each Pillar to Inspect Challenge vs Defense
+            Legacy Bottlenecks vs Sovereign Defense
           </h2>
-          <p className="text-sm text-slate-600 mt-3 leading-relaxed">
-            Real operational problems along our vertical fiber spine—hover or tap each card to reveal how AnexGATE
-            solves it.
+          <p className="text-base text-slate-600 mt-2.5 leading-relaxed">
+            Four core architectural advantages engineered in India—compared side-by-side at a glance.
           </p>
         </div>
 
-        <div className="relative">
-          <div
-            className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px -translate-x-1/2 bg-gradient-to-b from-[#E11D48] via-[#0A9CFF] via-60% to-[#059669] opacity-55"
-            aria-hidden="true"
-          />
+        {/* 4-Column Radial-Ring Infographic */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {PILLARS.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.code}
+                className="group rounded-3xl border border-white/95 bg-white/85 backdrop-blur-xl p-6 flex flex-col items-center text-center shadow-[0_16px_40px_-14px_rgba(15,23,42,0.10),inset_0_1.5px_0_rgba(255,255,255,1)] hover:-translate-y-1.5 hover:shadow-[0_24px_54px_-14px_rgba(15,23,42,0.16)] transition-all duration-300 relative overflow-hidden"
+                style={{ borderTop: `3.5px solid ${item.color}` }}
+              >
+                {/* Ambient radial glow */}
+                <div
+                  className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-40 h-40 rounded-full opacity-15 blur-2xl group-hover:opacity-25 transition-opacity duration-300"
+                  style={{ backgroundColor: item.color }}
+                  aria-hidden="true"
+                />
 
-          <div className="space-y-8 md:space-y-10">
-            {CHALLENGE_VS_DEFENSE.map((item) => {
-              const isLeft = item.side === 'left';
-              return (
-                <div key={item.code} className="relative grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+                {/* Animated SVG Radial Metric Ring + Orbiting Dashed Halo */}
+                <div className="relative w-28 h-28 flex items-center justify-center mb-3">
                   <div
-                    className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-2 z-10 shadow-sm"
-                    style={{ borderColor: item.color, boxShadow: `0 0 12px ${item.color}55` }}
+                    className="absolute inset-0 rounded-full border border-dashed opacity-35 animate-spin-slow"
+                    style={{ borderColor: item.color }}
                     aria-hidden="true"
                   />
-
-                  <div className={isLeft ? 'md:pr-10 spine-slab-left' : 'md:col-start-2 md:pl-10 spine-slab-right'}>
-                    <FlipCard
-                      heightClass="h-[235px]"
-                      accentColor={item.color}
-                      ariaLabel={`${item.challengeTitle} — flip to view AnexGATE architecture`}
-                      front={
-                        <>
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#E11D48]">
-                                <AlertTriangle className="w-3.5 h-3.5" />
-                                <span>{item.code} · PROBLEM</span>
-                              </span>
-                              {item.icon}
-                            </div>
-                            <h3 className="text-lg font-bold text-slate-900">{item.challengeTitle}</h3>
-                            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.challengeSummary}</p>
-                          </div>
-
-                          <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-[11px] font-mono font-semibold text-[#0284C7]">
-                            <span>Flip for AnexGATE Defense</span>
-                            <RotateCw className="w-3.5 h-3.5" />
-                          </div>
-                        </>
-                      }
-                      back={
-                        <>
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-[#059669]">
-                                <CheckCircle2 className="w-3.5 h-3.5" />
-                                <span>ANEXGATE APPROACH</span>
-                              </span>
-                              {item.icon}
-                            </div>
-                            <h3 className="text-lg font-bold text-slate-900">{item.defenseTitle}</h3>
-                            <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">{item.defenseSummary}</p>
-                          </div>
-
-                          <div className="pt-3 border-t border-slate-200/80 text-[11px] font-mono font-semibold text-[#059669]">
-                            VERIFIED ENGINEERING CAPABILITY
-                          </div>
-                        </>
-                      }
+                  <svg className="w-24 h-24 -rotate-90" viewBox="0 0 88 88" aria-hidden="true">
+                    <circle cx="44" cy="44" r="36" stroke="#E2E8F0" strokeWidth="6" fill="none" />
+                    <circle
+                      cx="44"
+                      cy="44"
+                      r="36"
+                      stroke={item.color}
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                      fill="none"
+                      strokeDasharray="226"
+                      strokeDashoffset={226 - Number(item.ringDash)}
+                      className="transition-all duration-700"
                     />
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center">
+                    <Icon
+                      className="w-5 h-5 mb-0.5 group-hover:scale-110 transition-transform duration-300"
+                      style={{ color: item.color }}
+                    />
+                    <span className="text-xs sm:text-sm font-extrabold text-slate-900">{item.metric}</span>
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-slate-400">
+                  Pillar {item.code}
+                </span>
+                <h3 className="text-lg font-bold text-slate-900 mt-0.5 mb-4">{item.title}</h3>
+
+                {/* Legacy Challenge */}
+                <div className="w-full rounded-2xl bg-rose-50/75 border border-rose-200/70 p-3.5 text-left space-y-1">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#E11D48]">
+                    <AlertTriangle className="w-3.5 h-3.5" />
+                    <span>Challenge</span>
+                  </div>
+                  <div className="text-sm font-bold text-slate-900">{item.challenge}</div>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-snug">{item.challengeDetail}</p>
+                </div>
+
+                {/* Animated Flow Connector */}
+                <div className="my-2.5 flex flex-col items-center justify-center gap-1" aria-hidden="true">
+                  <span
+                    className="w-2 h-2 rounded-full animate-ping"
+                    style={{ backgroundColor: item.color }}
+                  />
+                  <ArrowDown className="w-4 h-4 animate-bounce" style={{ color: item.color }} />
+                </div>
+
+                {/* AnexGATE Defense */}
+                <div className="w-full rounded-2xl bg-emerald-50/80 border border-emerald-200/70 p-3.5 text-left space-y-1 mt-auto">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#059669]">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>AnexGATE Defense</span>
+                  </div>
+                  <div className="text-sm font-bold text-slate-900">{item.defense}</div>
+                  <p className="text-xs sm:text-sm text-slate-700 leading-snug">{item.defenseDetail}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

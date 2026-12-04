@@ -6,7 +6,7 @@ import { ArrowRight, Building2 } from 'lucide-react';
 export default function IndustriesContent() {
   return (
     <main id="main-content" className="min-h-screen bg-[#F4F8FD] text-slate-900 cyber-grid pt-12 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mb-12">
           <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             <Building2 className="w-3.5 h-3.5" />
@@ -29,7 +29,7 @@ export default function IndustriesContent() {
               className="group p-6 rounded-2xl cyber-card hover:border-[#0A9CFF]/50 flex flex-col justify-between space-y-5"
             >
               <div>
-                <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
                   {ind.kicker}
                 </span>
                 <h2 className="text-lg font-bold text-slate-900 mt-3 mb-2 group-hover:text-[#0284C7] transition-colors">
@@ -43,7 +43,7 @@ export default function IndustriesContent() {
                   {ind.products.slice(0, 3).map((prod) => (
                     <span
                       key={prod}
-                      className="text-[10px] font-mono text-slate-700 glossy-inset px-2 py-0.5 rounded"
+                      className="text-xs font-mono text-slate-700 glossy-inset px-2 py-0.5 rounded"
                     >
                       {prod}
                     </span>
