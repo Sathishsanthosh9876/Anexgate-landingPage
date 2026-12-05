@@ -1,7 +1,7 @@
 services:
   landing-page:
     build:
-      context: "./Landing page"
+      context: ./Landing-page
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_ANEXDRAW_URL: "${NEXT_PUBLIC_ANEXDRAW_URL:-http://localhost:3006}"
