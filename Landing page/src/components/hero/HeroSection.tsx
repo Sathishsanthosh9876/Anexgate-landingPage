@@ -82,14 +82,14 @@ export default function HeroSection() {
           </span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl xl:text-[66px] font-extrabold tracking-tight text-slate-900 leading-[1.05]">
+        <h1 className="text-4xl sm:text-6xl xl:text-[66px] font-extrabold tracking-tight text-slate-800 leading-[1.06]">
           <span className="hero-mask-line block">Secure Every Connection.</span>
-          <span className="hero-mask-line block text-gradient-tricolor mt-1.5">
+          <span className="hero-mask-line block bg-gradient-to-r from-[#0284C7] via-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent mt-1.5">
             Empower Every Network.
           </span>
         </h1>
 
-        <p className="hero-fade-item text-base sm:text-xl text-slate-600 leading-relaxed max-w-2xl">
+        <p className="hero-fade-item text-base sm:text-xl text-slate-600/95 leading-relaxed max-w-2xl">
           Intelligent networking and cybersecurity engineered for enterprises, dispersed branches,
           and industrial networks.
         </p>
@@ -98,7 +98,7 @@ export default function HeroSection() {
         <div className="hero-fade-item flex flex-wrap items-center justify-center gap-3.5 pt-2">
           <Link
             href="/solutions"
-            className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0A9CFF] via-[#7C3AED] to-[#E11D48] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 hover:brightness-110 transition-all glossy-btn-primary"
+            className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#6D28D9] text-white font-bold text-sm sm:text-base inline-flex items-center gap-2 hover:brightness-105 transition-all shadow-[0_10px_28px_-6px_rgba(37,99,235,0.32),inset_0_1px_0_rgba(255,255,255,0.35)]"
           >
             <span>Explore Solutions</span>
             <ArrowRight className="w-4 h-4" />

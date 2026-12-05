@@ -20,7 +20,7 @@ float rb(vec2 p,float o){float y=p.y+.25*sin(p.x*2.+t*.5+o*3.)+.1*sin(p.x*5.-t+o
 
 const SHADERS = [
   `vec2 q=p*3.;for(int i=1;i<5;i++){q+=.5/float(i)*sin(q.yx*float(i)*1.5+t*.6+float(i));}float v=.5+.5*sin(q.x+q.y+t*.4);c=mix(vec3(.03,.05,.1),vec3(.8,.88,1.),pow(v,3.))+vec3(.35,.1,.6)*pow(1.-v,6.);`,
-  `float v=sin(p.x*6.+t)+sin(p.y*7.-t*1.3)+sin((p.x+p.y)*5.+t*.7)+sin(length(p)*9.-t*2.);c=(.5+.5*cos(v+vec3(0.,2.,4.)))*.85;`,
+  `float v=sin(p.x*5.5+t*.85)+sin(p.y*6.5-t*1.1)+sin((p.x+p.y)*4.5+t*.6)+sin(length(p)*8.-t*1.6);float w=.5+.5*sin(v);vec3 db=vec3(.10,.24,.64);vec3 pr=vec3(.48,.22,.78);vec3 rd=vec3(.84,.18,.34);vec3 wh=vec3(.97,.98,1.);vec3 band=w<.5?mix(db,pr,w*2.):mix(pr,rd,(w-.5)*2.);c=mix(wh,band,.52+.28*(.5+.5*cos(v*.8)));`,
   `float y=p.y+.15*sin(p.x*3.+t*.5)+.2*fb(vec2(p.x*2.,t*.2));float a=smoothstep(.5,0.,abs(y));c=vec3(.01,.02,.06)+a*mix(vec3(.1,1.,.6),vec3(.5,.3,1.),clamp(u.x+.3*sin(t*.3),0.,1.));`,
   `float a=atan(p.y,p.x),d=length(p);float z=1./(d+.01);c=pl(z*.3-t*.4+a*.1)*smoothstep(0.,.5,d)*(.5+.5*sin(a*8.+z*3.-t*2.));`,
   `vec2 q=p*5.+t*.2;vec2 g=floor(q),f=fract(q);float d=9.;for(int j=-1;j<=1;j++){for(int i=-1;i<=1;i++){vec2 o=vec2(float(i),float(j));vec2 rr=o+.5+.5*sin(t+6.283*vec2(h(g+o),h(g+o+9.)))-f;d=min(d,dot(rr,rr));}}c=pl(d+t*.1)*smoothstep(.3,0.,d)*1.2+.03;`,
@@ -200,27 +200,27 @@ export default function HeroLogoWaveBg({ preset }: { preset: HeroBgPresetId }) {
   return (
     <div
       ref={wrapRef}
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none"
+      className="pointer-events-none absolute inset-0 overflow-hidden select-none bg-[#F5F9FF]"
       aria-hidden="true"
     >
-      {/* CSS Effect Layer */}
+      {/* CSS Effect Layer (balanced clarity without eye strain) */}
       {meta.cssClass && (
-        <div className={`ag100-wrap ${meta.dark ? 'inv' : ''}`}>
+        <div className={`ag100-wrap opacity-75 saturate-[0.88] ${meta.dark ? 'inv' : ''}`}>
           <div className={`ag100-bg ${meta.cssClass}`} />
         </div>
       )}
 
-      {/* WebGL Shader Canvas Layer */}
+      {/* WebGL Shader Canvas Layer (balanced clarity without eye strain) */}
       {!meta.cssClass && (
-        <canvas ref={canvasRef} className="w-full h-full block" />
+        <canvas ref={canvasRef} className="w-full h-full block opacity-75 saturate-[0.88]" />
       )}
 
-      {/* Gentle Text Safe-Zone Halo (keeps headline & CTAs crisp over any of the 100 effects) */}
+      {/* Light Gloss Diffusion + Gentle Center Safe-Zone Halo */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(ellipse 48% 40% at 50% 48%, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.10) 64%, transparent 100%)',
+            'radial-gradient(ellipse 52% 44% at 50% 48%, rgba(248, 251, 255, 0.44) 0%, rgba(248, 251, 255, 0.14) 58%, rgba(248, 251, 255, 0.08) 100%)',
         }}
       />
     </div>
