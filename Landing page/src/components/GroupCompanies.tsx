@@ -1,150 +1,73 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
+import { ShieldCheck, Globe2, Award, Building2, ArrowRight } from 'lucide-react';
 
-const PARTNER_CATEGORIES = [
+const PARTNER_PILLARS = [
   {
-    name: 'Telecom & ISP Partners',
-    role: 'Bandwidth & Carrier',
-    description: 'Pulse Communication, Micro Sense, and Tier-1 bandwidth providers.',
-    href: '/ecosystem#partners',
-  },
-  {
-    name: 'Authorized System Integrators',
-    role: 'Turnkey Deployment',
-    description: 'Bonton, Zigma, EAFS, and Amvion Labs turnkey integrators.',
-    href: '/ecosystem#partners',
-  },
-  {
-    name: 'National OEM Alliances',
-    role: 'Certified OEM',
-    description: 'Official BSNL OEM partner and TN ELCOT certified vendor.',
-    href: '/ecosystem#oem',
-  },
-  {
-    name: 'Enterprise Customers',
-    role: '2,000+ Deployments',
-    description: 'Over 2,000+ deployments across BFSI, manufacturing, and defense.',
-    href: '/ecosystem#customers',
-  },
-];
-
-const GROUP_COMPANIES = [
-  {
-    name: 'SSSPL',
-    role: 'Parent Entity',
+    badge: 'Distribution',
+    name: 'Distributors & Resellers',
+    focus: 'Pan-India Channel Network',
     description:
-      'Smile Security and Surveillance Pvt. Ltd. — the parent organisation established in 2004, headquartered in Bangalore (sssl.co.in).',
-    href: '/ecosystem#ssspl',
+      'Authorized regional distribution and value-added reseller partnerships delivering AnexGATE firewalls and SD-WAN.',
+    href: '/ecosystem',
   },
   {
-    name: 'AnexSECURE',
-    role: 'Security Services',
+    badge: 'Service Providers',
+    name: 'ISPs & Managed Services',
+    focus: 'Multi-WAN SD-WAN Delivery',
     description:
-      'Complementary cybersecurity consultancy, assessments, and managed security services (anexsecure.com).',
-    href: '/ecosystem#anexsecure',
+      'Telecom and ISP partners delivering bonded ACE SD-WAN and centralized cloud management across enterprise branches.',
+    href: '/ecosystem',
   },
   {
-    name: 'AnexTECH',
-    role: 'IT Infrastructure',
+    badge: 'Make in India',
+    name: 'Class-1 OEM Procurement',
+    focus: 'GeM & Sovereign Readiness',
     description:
-      'IT infrastructure integration, hardware deployment, and enterprise technical support (anextech.co.in).',
-    href: '/ecosystem#anextech',
+      'Indigenous hardware and firmware ownership aligned with Class-1 OEM public procurement requirements.',
+    href: '/ecosystem',
   },
   {
-    name: 'AnexVM',
-    role: 'Virtualisation & Cloud',
+    badge: 'Deployments',
+    name: 'Enterprise & Industrial',
+    focus: 'Banking, Healthcare & OT',
     description:
-      'Virtualisation and cloud-focused infrastructure offerings within the group ecosystem (anexvm.co.in).',
-    href: '/ecosystem#anexvm',
+      'Proven edge routing, firewalling, and unidirectional OT/SCADA protection trusted across mission-critical sectors.',
+    href: '/industries',
   },
 ];
 
 export default function GroupCompanies() {
   return (
-    <section className="py-14 md:py-16 bg-slate-50 border-b border-slate-200">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16">
-        <div className="max-w-3xl mb-10">
-          <p className="text-xs font-mono uppercase tracking-widest text-[#6A0DFF] mb-2">
-            Group Ecosystem
-          </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900">
-            Part of the SSSPL Technology Group
+    <section id="ecosystem" className="py-12 md:py-16 bg-[#F4F8FD]">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mb-8">
+          <span className="text-xs font-mono uppercase tracking-[0.15em] text-[#0284C7] font-bold">
+            Partner &amp; OEM Ecosystem
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 mt-1.5">
+            AnexGATE Authorized Partner Network
           </h2>
-          <p className="mt-3 text-slate-600">
-            AnexGATE is the flagship networking and cybersecurity product brand under Smile Security
-            and Surveillance Pvt. Ltd. (SSSPL), working alongside specialised sister divisions.
+          <p className="text-sm sm:text-base text-slate-600 mt-2.5 leading-relaxed">
+            Collaborating with system integrators, ISPs, and public-sector channels across India.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {GROUP_COMPANIES.map((company) => (
-            <Link
-              key={company.name}
-              href={company.href}
-              className="group p-6 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] hover:shadow-md transition-all flex flex-col justify-between"
-            >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {PARTNER_PILLARS.map((item) => (
+            <div key={item.name} className="p-6 rounded-2xl cyber-card flex flex-col justify-between space-y-4">
               <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-mono uppercase tracking-wider text-[#0284C7]">
-                    {company.role}
-                  </span>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] transition-colors" />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-2">{company.name}</h3>
-                <p className="text-sm text-slate-600 leading-relaxed">{company.description}</p>
+                <span className="text-xs font-mono font-bold uppercase text-[#0284C7]">{item.badge}</span>
+                <h3 className="text-lg font-bold text-slate-900 mt-1">{item.name}</h3>
+                <p className="text-xs font-mono text-slate-500 mb-2">{item.focus}</p>
+                <p className="text-sm text-slate-600 leading-relaxed">{item.description}</p>
               </div>
-              <span className="mt-5 inline-block text-xs font-semibold text-[#0284C7]">
-                Explore group profile →
-              </span>
-            </Link>
-          ))}
-        </div>
-
-        {/* Partners & Clients List */}
-        <div className="mt-14 pt-12 border-t border-slate-200">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-mono uppercase tracking-widest text-[#0284C7] mb-1.5">
-                Partners &amp; Clients
-              </p>
-              <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
-                Trusted Ecosystem &amp; Partner Network
-              </h3>
-            </div>
-            <Link
-              href="/ecosystem"
-              className="text-xs font-semibold text-[#0284C7] hover:underline whitespace-nowrap"
-            >
-              View full partner directory →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {PARTNER_CATEGORIES.map((partner) => (
-              <Link
-                key={partner.name}
-                href={partner.href}
-                className="group p-6 rounded-xl bg-white border border-slate-200 hover:border-[#0284C7] hover:shadow-md transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#6A0DFF]">
-                      {partner.role}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0284C7] transition-colors" />
-                  </div>
-                  <h4 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#0284C7] transition-colors">
-                    {partner.name}
-                  </h4>
-                  <p className="text-sm text-slate-600 leading-relaxed">{partner.description}</p>
-                </div>
-                <span className="mt-5 inline-block text-xs font-semibold text-[#0284C7]">
-                  View partners →
-                </span>
+              <Link href={item.href} className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#0284C7]">
+                <span>Explore</span>
+                <ArrowRight className="w-3.5 h-3.5" />
               </Link>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -42,10 +42,10 @@ export default function TermsPage() {
             </section>
 
             <section className="space-y-2">
-              <h2 className="text-lg font-bold text-slate-900">3. Group Entities</h2>
+              <h2 className="text-lg font-bold text-slate-900">3. Partner &amp; Channel Terms</h2>
               <p>
-                Sister brands linked from this website (SSSPL, AnexSECURE, AnexTECH, AnexVM) operate independently
-                within their respective legal entities and domains.
+                Our Partner &amp; Channel Program connects authorized distributors, MSPs, and system integrators
+                across India under transparent commercial terms.
               </p>
             </section>
 

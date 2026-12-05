@@ -6,7 +6,7 @@ const DIFFERENTIATORS = [
     icon: ShieldCheck,
     title: 'Made-in-India Security Engineering',
     description:
-      'Designed and supported in India since 2004 under Smile Security and Surveillance Pvt. Ltd. (SSSPL), aligned with domestic compliance and enterprise support needs.',
+      'Designed and supported in India since 2004 by AnexGATE, aligned with domestic compliance and enterprise support needs.',
   },
   {
     icon: Cpu,

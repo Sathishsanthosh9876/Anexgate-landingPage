@@ -25,8 +25,8 @@ export default function ContactCTASection() {
           Let&apos;s Build a More Secure, Connected Future.
         </h2>
         <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          Collaborate with our Bengaluru engineering and solution architects across SSSPL, AnexSECURE, AnexTECH, and
-          AnexVM for appliance sizing, official specifications, proof-of-concept pilots, or channel partnerships.
+          Collaborate with our Bengaluru and Delhi engineering and solution architects for appliance sizing, official
+          specifications, proof-of-concept pilots, or channel partnerships.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-4 pt-1">

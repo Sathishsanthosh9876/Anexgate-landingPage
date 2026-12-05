@@ -2,15 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, Phone, MapPin } from 'lucide-react';
-import { COMPANY_INFO, GROUP_COMPANIES, OFFICE_LOCATIONS, ANEXDRAW_URL } from '@/data/ecosystem';
+import { COMPANY_INFO, OFFICE_LOCATIONS, ANEXDRAW_URL } from '@/data/ecosystem';
 
 export default function Footer() {
-  const sisterBrands = GROUP_COMPANIES.filter((g) => g.id !== 'anexgate');
-
   return (
     <footer className="bg-gradient-to-b from-[#EDF3FC] to-[#E4EDF9] text-slate-600 border-t border-slate-200/90 text-sm">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8">
-        {/* Brand Identity & Unified Group References (All links stay within AnexGATE) */}
+        {/* Brand Identity */}
         <div className="lg:col-span-4 space-y-3.5">
           <Link href="/" className="inline-flex flex-col items-start gap-1.5">
             <Image
@@ -28,32 +26,13 @@ export default function Footer() {
           </Link>
 
           <p className="text-sm text-slate-600 leading-relaxed max-w-sm">
-            Flagship networking &amp; cybersecurity platform under{' '}
-            <strong className="text-slate-900">{COMPANY_INFO.parentCompany}</strong> since {COMPANY_INFO.foundedYear},
-            uniting enterprise connectivity with specialized sister capabilities across AnexSECURE, AnexTECH, and AnexVM.
+            Indigenous networking &amp; cybersecurity platform engineered in India since {COMPANY_INFO.foundedYear},
+            delivering Make-in-India Unified Security Gateways, ACE SD-WAN routers, VPN Concentrators, and OT/SCADA defense.
           </p>
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full glossy-pill text-xs font-mono font-semibold text-[#059669]">
             <span className="w-2 h-2 rounded-full bg-[#10B981]" />
             {COMPANY_INFO.oemClassification.toUpperCase()}
-          </div>
-
-          <div className="pt-1">
-            <p className="text-xs font-mono uppercase tracking-wider text-slate-500 mb-2">
-              Group Companies &amp; Sister Entities
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {sisterBrands.map((brand) => (
-                <Link
-                  key={brand.id}
-                  href={brand.internalHref}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md glossy-pill hover:border-[#0A9CFF]/50 text-xs sm:text-sm text-slate-700 hover:text-[#0284C7] transition-colors"
-                >
-                  <span className="font-semibold">{brand.name}</span>
-                  <span className="text-xs font-mono text-slate-500">({brand.domain})</span>
-                </Link>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -147,11 +126,11 @@ export default function Footer() {
       <div className="border-t border-slate-300/70 bg-[#DCE6F5]/70 backdrop-blur-md py-4 px-4 sm:px-6 lg:px-10">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm font-mono text-slate-600">
           <div>
-            © 2006–2026 ANEXGATE · SMILE SECURITY &amp; SURVEILLANCE PVT. LTD. (SSSPL) · ALL RIGHTS RESERVED
+            © 2006–2026 ANEXGATE · ALL RIGHTS RESERVED
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link href="/about" className="hover:text-slate-900 transition-colors">Who We Are</Link>
-            <Link href="/ecosystem" className="hover:text-slate-900 transition-colors">Group Ecosystem</Link>
+            <Link href="/ecosystem" className="hover:text-slate-900 transition-colors">Partner Program</Link>
             <Link href="/privacy-policy" className="hover:text-slate-900 transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-slate-900 transition-colors">Terms &amp; Conditions</Link>
             <Link href="/work-with-us" className="hover:text-slate-900 transition-colors">Collaborate With Us</Link>

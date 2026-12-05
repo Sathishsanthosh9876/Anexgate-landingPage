@@ -12,7 +12,6 @@ import IndustrySolutionsSection from '@/components/hero/IndustrySolutionsSection
 import NetworkIntelligenceSection from '@/components/hero/NetworkIntelligenceSection';
 import LearningLabIntroSection from '@/components/hero/LearningLabIntroSection';
 import WhyChooseSection from '@/components/hero/WhyChooseSection';
-import GroupEcosystemSection from '@/components/hero/GroupEcosystemSection';
 import ResourcesTeaserSection from '@/components/hero/ResourcesTeaserSection';
 import ContactCTASection from '@/components/hero/ContactCTASection';
 
@@ -133,18 +132,6 @@ export default function HomeExperience() {
         });
       });
 
-      // Section 9: Center-out fan reveal for Group Ecosystem
-      gsap.from('.eco-node-card', {
-        y: 18,
-        scale: 0.98,
-        opacity: 0,
-        duration: 0.38,
-        stagger: { amount: 0.2, from: 'center' },
-        ease: 'power2.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: '#group-companies', start: 'top 90%', once: true, fastScrollEnd: true },
-      });
-
       // Section 10: Sequential left-to-right ledger wipe
       gsap.from('.ledger-row-item', {
         x: -18,
@@ -208,9 +195,6 @@ export default function HomeExperience() {
 
       <WhyChooseSection />
       <SectionBridge variant="fade" fromBg="#EEF4FC" toBg="#F4F8FD" />
-
-      <GroupEcosystemSection />
-      <SectionBridge variant="chevron" fromBg="#F4F8FD" toBg="#EEF4FC" />
 
       <ResourcesTeaserSection />
       <SectionBridge variant="flare" fromBg="#EEF4FC" toBg="#F4F8FD" />

@@ -46,8 +46,8 @@ export default function WorkWithUsContent() {
             Collaborate With Our <span className="text-gradient-tricolor">Architecture &amp; Engineering Team</span>
           </h1>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Partner directly with our Bengaluru and Delhi teams across AnexGATE, SSSPL, AnexSECURE, AnexTECH, and
-            AnexVM for appliance sizing, multi-WAN deployments, official datasheets, or strategic channel initiatives.
+            Partner directly with our Bengaluru and Delhi teams for AnexGATE appliance sizing, multi-WAN deployments,
+            official datasheets, or strategic channel initiatives.
           </p>
         </div>
 
@@ -173,7 +173,7 @@ export default function WorkWithUsContent() {
                     <option>VPN Concentrators &amp; Secure Remote Access</option>
                     <option>AnexConnect NMS / AnexHub ZTD / AnexShield / AnexSPOT</option>
                     <option>IoT / OT / SCADA Network Security</option>
-                    <option>SSSPL Group Ecosystem (AnexSECURE / AnexTECH / AnexVM)</option>
+                    <option>Partner Program &amp; Channel Enquiries</option>
                   </select>
                 </div>
 
@@ -254,8 +254,7 @@ export default function WorkWithUsContent() {
                 <span>{COMPANY_INFO.oemClassification}</span>
               </h3>
               <p className="text-sm text-slate-600 leading-relaxed">
-                Designed and assembled in India under {COMPANY_INFO.parentCompany}, uniting AnexGATE network security
-                alongside AnexSECURE, AnexTECH, and AnexVM capabilities.
+                Designed and assembled in India under AnexGATE with full local hardware and software engineering control.
               </p>
             </div>
           </div>

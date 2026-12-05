@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ShieldCheck, Target, Building2, MapPin, Award, ArrowRight } from 'lucide-react';
-import { COMPANY_INFO, GROUP_COMPANIES, OFFICE_LOCATIONS } from '@/data/ecosystem';
+import { COMPANY_INFO, OFFICE_LOCATIONS } from '@/data/ecosystem';
 
 export default function AboutContent() {
   return (
@@ -13,15 +13,14 @@ export default function AboutContent() {
             Who We Are · Established {COMPANY_INFO.foundedYear}
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4 leading-tight">
-            Indigenous Networking &amp; Cyber Engineering Built Under{' '}
-            <span className="text-gradient-tricolor">SSSPL</span>
+            Indigenous Networking &amp; Cyber Engineering Built in{' '}
+            <span className="text-gradient-tricolor">India</span>
           </h1>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
             Founded in {COMPANY_INFO.foundedYear} by {COMPANY_INFO.founderAndMd} and headquartered in Bengaluru,{' '}
-            <strong className="text-slate-900">{COMPANY_INFO.brandName}</strong> serves as the flagship networking and
-            cybersecurity platform under <strong className="text-slate-900">{COMPANY_INFO.parentCompany}</strong>—connecting
-            Make-in-India Class-1 OEM appliances with sister capabilities spanning <strong className="text-slate-900">AnexSECURE</strong>,{' '}
-            <strong className="text-slate-900">AnexTECH</strong>, and <strong className="text-slate-900">AnexVM</strong>.
+            <strong className="text-slate-900">{COMPANY_INFO.brandName}</strong> engineers Make-in-India Class-1 OEM
+            Unified Security Gateways (USG), bonded Multi-WAN ACE SD-WAN routers, VPN Concentrators, cloud network
+            management, and unidirectional OT/SCADA defense for enterprise and industrial networks.
           </p>
         </div>
 
@@ -33,9 +32,9 @@ export default function AboutContent() {
             <p className="text-xs text-slate-600 mt-1">Founded by {COMPANY_INFO.founderAndMd} in India</p>
           </div>
           <div className="p-5 rounded-2xl cyber-card cyber-card-purple border-t-2 border-t-[#7C3AED]">
-            <p className="text-xs font-mono font-bold text-[#7C3AED] uppercase mb-1">Parent Entity</p>
-            <p className="text-2xl font-extrabold text-slate-900">SSSPL Group</p>
-            <p className="text-xs text-slate-600 mt-1">Smile Security &amp; Surveillance Pvt. Ltd.</p>
+            <p className="text-xs font-mono font-bold text-[#7C3AED] uppercase mb-1">Presence</p>
+            <p className="text-2xl font-extrabold text-slate-900">BLR &amp; Delhi</p>
+            <p className="text-xs text-slate-600 mt-1">Headquarters &amp; North India office</p>
           </div>
           <div className="p-5 rounded-2xl cyber-card cyber-card-green border-t-2 border-t-[#059669]">
             <p className="text-xs font-mono font-bold text-[#059669] uppercase mb-1">OEM Status</p>
@@ -85,8 +84,7 @@ export default function AboutContent() {
               <h2 className="text-2xl font-bold text-slate-900">{COMPANY_INFO.founderAndMd} — Founder &amp; Managing Director</h2>
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 A 1975 engineering graduate bringing over four decades of IT and technology industry experience,
-                guiding Smile Security &amp; Surveillance Pvt. Ltd. (SSSPL) alongside AnexGATE, AnexSECURE, AnexTECH,
-                and AnexVM across enterprise, public-sector, and industrial deployments.
+                guiding {COMPANY_INFO.brandName} across enterprise, public-sector, and industrial deployments.
               </p>
             </div>
             <Link
@@ -96,41 +94,6 @@ export default function AboutContent() {
               <span>Collaborate With Us</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
-        </section>
-
-        {/* Internal Group Architecture (Zero External Off-Site Redirects) */}
-        <section id="group-companies" className="mb-10">
-          <div className="mb-6">
-            <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#7C3AED]">Unified Group Ecosystem</span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">AnexGATE &amp; Group Divisions</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {GROUP_COMPANIES.map((company) => (
-              <div key={company.id} className="p-6 rounded-2xl cyber-card flex flex-col justify-between space-y-4">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-3">
-                    <Building2 className="w-5 h-5 text-[#0284C7]" />
-                    <span className="text-xs font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
-                      {company.domain}
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono font-semibold uppercase text-[#7C3AED] block">{company.relationship}</span>
-                  <h3 className="text-lg font-bold text-slate-900 mt-0.5">{company.name}</h3>
-                  <p className="text-xs font-mono font-semibold text-[#0284C7] mb-2">{company.legalEntity}</p>
-                  <p className="text-sm text-slate-600 leading-relaxed">{company.description}</p>
-                </div>
-
-                <Link
-                  href={company.internalHref}
-                  className="pt-3 border-t border-slate-200/80 inline-flex items-center justify-between text-xs font-mono font-semibold text-[#0284C7] hover:text-slate-900"
-                >
-                  <span>Inspect Ecosystem Role</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            ))}
           </div>
         </section>
 
