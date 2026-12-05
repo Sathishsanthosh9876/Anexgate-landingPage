@@ -23,8 +23,8 @@ export default function HomePage() {
     foundingDate: COMPANY_INFO.foundedYear,
     parentOrganization: {
       '@type': 'Organization',
-      name: COMPANY_INFO.parentCompany,
-      url: 'https://anexgate.com/ecosystem#ssspl',
+      name: COMPANY_INFO.brandName,
+      url: 'https://anexgate.com/about',
     },
     address: {
       '@type': 'PostalAddress',

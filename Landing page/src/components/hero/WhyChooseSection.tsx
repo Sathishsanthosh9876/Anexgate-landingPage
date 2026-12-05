@@ -10,7 +10,7 @@ const PILLARS = [
     challenge: 'Opaque Foreign Black Boxes',
     challengeDetail: 'Slow offshore customization & procurement friction.',
     defense: 'In-House Hardware & Firmware',
-    defenseDetail: 'Class-1 OEM under SSSPL with full policy ownership.',
+    defenseDetail: 'Class-1 Make-in-India OEM with full policy ownership.',
     color: '#E11D48',
     metric: '100%',
     ringDash: '220',

@@ -22,7 +22,7 @@ export const ANEXDRAW_URL =
 
 export const COMPANY_INFO = {
   brandName: 'AnexGATE',
-  parentCompany: 'Smile Security and Surveillance Pvt. Ltd. (SSSPL)',
+  parentCompany: 'AnexGATE',
   foundedYear: '2004',
   founderAndMd: 'Rahul Gupta',
   oemClassification: 'Make in India – Class 1 OEM',
@@ -54,67 +54,15 @@ export const GROUP_COMPANIES: GroupCompany[] = [
   {
     id: 'anexgate',
     name: 'AnexGATE',
-    legalEntity: 'Networking & Cybersecurity Flagship (SSSPL)',
+    legalEntity: 'Networking & Cybersecurity Flagship',
     relationship: 'Primary Brand',
     domain: 'anexgate.com',
     internalHref: '/about',
     focus: 'Enterprise Firewalls (USG), ACE SD-WAN, VPN & Edge Security',
     description:
-      'Primary networking and cybersecurity brand under SSSPL engineering Unified Security Gateways (AG25–AG5000), ACE SD-WAN routers, VPN Concentrators, AnexConnect NMS, AnexHub ZTD, AnexShield, AnexSPOT, and OT/SCADA defense.',
+      'Indigenous networking and cybersecurity brand engineering Unified Security Gateways (AG25–AG5000), ACE SD-WAN routers, VPN Concentrators, AnexConnect NMS, AnexHub ZTD, AnexShield, AnexSPOT, and OT/SCADA defense.',
     contactEmail: 'sales@anexgate.com',
     accent: 'blue',
-  },
-  {
-    id: 'ssspl',
-    name: 'SSSPL (SSSL)',
-    legalEntity: 'Smile Security & Surveillance Private Limited',
-    relationship: 'Parent & Integration Entity',
-    domain: 'sssl.co.in',
-    internalHref: '/ecosystem#ssspl',
-    focus: 'Enterprise IT Infrastructure, Storage (NAS/SAN/DAS) & System Integration',
-    description:
-      'Bengaluru-headquartered parent entity governing mission-critical IT infrastructure consulting, NAS/SAN/DAS enterprise storage architecture, and integrated group deployments alongside AnexGATE.',
-    contactEmail: 'info@sssl.co.in',
-    accent: 'purple',
-  },
-  {
-    id: 'anexsecure',
-    name: 'AnexSECURE',
-    legalEntity: 'Anexsecure Security Solutions Pvt. Ltd.',
-    relationship: 'Group Division',
-    domain: 'anexsecure.com',
-    internalHref: '/ecosystem#anexsecure',
-    focus: 'Electronic Surveillance, Intrusion Alarms & Physical Access Control',
-    description:
-      'Physical and electronic security division complementing AnexGATE cyber defense with IP CCTV surveillance, intrusion detection, access control systems, commissioning, and pan-India AMC execution.',
-    contactEmail: 'info@anexsecure.com',
-    accent: 'red',
-  },
-  {
-    id: 'anextech',
-    name: 'AnexTECH',
-    legalEntity: 'Anextech Electronics Manufacturing Private Limited',
-    relationship: 'Group Division',
-    domain: 'anextech.co.in',
-    internalHref: '/ecosystem#anextech',
-    focus: 'Custom Electronics Engineering & Specialized Hardware Manufacturing',
-    description:
-      'Electronics engineering and manufacturing arm building specialized commercial hardware devices integrated within the wider SSSPL and AnexGATE technology group.',
-    contactEmail: 'info@anextech.co.in',
-    accent: 'purple',
-  },
-  {
-    id: 'anexvm',
-    name: 'AnexVM',
-    legalEntity: 'Automated Volumetric Measurement Systems (Backed by SSSPL)',
-    relationship: 'Group Division',
-    domain: 'anexvm.co.in',
-    internalHref: '/ecosystem#anexvm',
-    focus: 'Volumetric Weight Measurement Machines for Logistics & Warehousing',
-    description:
-      'Industrial dimensioning hardware pairing ultrasonic sensors and barcode scanning with cloud parcel analytics across fulfillment centers—operating across networks secured by AnexGATE SD-WAN.',
-    contactEmail: 'info@sssl.co.in',
-    accent: 'green',
   },
 ];
 

@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
-import { GROUP_COMPANIES, PARTNER_PROGRAM_TIERS } from '@/data/ecosystem';
-import { Network, Handshake, ArrowRight, CheckCircle2, Mail } from 'lucide-react';
+import { PARTNER_PROGRAM_TIERS } from '@/data/ecosystem';
+import { Network, Handshake, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 export default function EcosystemContent() {
   return (
@@ -10,60 +10,16 @@ export default function EcosystemContent() {
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-[0.15em] text-[#0284C7] glossy-pill px-3 py-1 rounded-full">
             <Network className="w-3.5 h-3.5" />
-            <span>Unified Group Ecosystem</span>
+            <span>Partner &amp; OEM Ecosystem</span>
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4">
-            One Group Platform Across <span className="text-gradient-tricolor">Five Brands</span>
+            AnexGATE Authorized <span className="text-gradient-tricolor">Partner Network</span>
           </h1>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            AnexGATE anchors the networking and cybersecurity stack within Smile Security &amp; Surveillance Pvt. Ltd.
-            (SSSPL), operating alongside our sister divisions—<strong className="text-slate-900">AnexSECURE</strong>,{' '}
-            <strong className="text-slate-900">AnexTECH</strong>, and <strong className="text-slate-900">AnexVM</strong>—and
-            our authorized channel partner network.
+            AnexGATE partners with telecom operators, managed service providers, and system integrators across India to
+            deliver indigenous Make-in-India firewalls, bonded Multi-WAN SD-WAN, and centralized cloud networking.
           </p>
         </div>
-
-        {/* Group Ecosystem Overview (Anchored IDs — Zero External Links) */}
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold text-slate-900 mb-6">Group Business Ecosystem</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {GROUP_COMPANIES.map((company) => (
-              <div
-                key={company.id}
-                id={company.id}
-                className="scroll-mt-24 p-6 rounded-2xl cyber-card flex flex-col justify-between space-y-4"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#0284C7] bg-sky-50 border border-sky-200/80 px-2.5 py-0.5 rounded">
-                      {company.relationship}
-                    </span>
-                    <span className="text-xs font-mono text-slate-600 glossy-pill px-2.5 py-0.5 rounded-full">
-                      {company.domain}
-                    </span>
-                  </div>
-                  <h3 className="text-lg font-bold text-slate-900 mt-3">{company.name}</h3>
-                  <p className="text-xs font-mono text-slate-500 mb-2">{company.focus}</p>
-                  <p className="text-sm text-slate-600 leading-relaxed">{company.description}</p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between gap-2 text-xs font-mono">
-                  <a
-                    href={`mailto:${company.contactEmail}`}
-                    className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 transition-colors"
-                  >
-                    <Mail className="w-3.5 h-3.5 text-[#0284C7]" />
-                    <span>{company.contactEmail}</span>
-                  </a>
-                  <Link href="/work-with-us" className="text-[#0284C7] hover:text-slate-900 font-semibold inline-flex items-center gap-1">
-                    <span>Collaborate</span>
-                    <ArrowRight className="w-3 h-3" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
 
         {/* Channel Partner Program */}
         <section className="mb-10">

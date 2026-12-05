@@ -114,7 +114,7 @@ export const MAIN_NAVIGATION: NavMenuGroup[] = [
       {
         label: 'Logistics & Retail',
         href: '/industries/logistics',
-        description: 'Zero-touch hub onboarding aligned with SSSPL & AnexVM operations.',
+        description: 'Zero-touch hub onboarding and resilient branch SD-WAN operations.',
       },
       {
         label: 'Hospitality & Enterprise',
@@ -131,12 +131,12 @@ export const MAIN_NAVIGATION: NavMenuGroup[] = [
       {
         label: 'Our Story & Leadership',
         href: '/about',
-        description: 'Founded in 2004 by Rahul Gupta under SSSPL in Bengaluru.',
+        description: 'Founded in 2004 by Rahul Gupta in Bengaluru.',
       },
       {
-        label: 'SSSPL Group Ecosystem',
+        label: 'Partner & OEM Ecosystem',
         href: '/ecosystem',
-        description: 'How AnexGATE integrates alongside SSSPL, AnexSECURE, AnexTECH & AnexVM.',
+        description: 'Authorized channel, ISP, and system integrator partner programs.',
       },
     ],
   },

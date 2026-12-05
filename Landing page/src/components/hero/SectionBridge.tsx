@@ -58,24 +58,32 @@ export default function SectionBridge({
             </div>
           </div>
 
-          {/* Lane 1: OT -> OT SHIELD */}
+          {/* Lane 1: OT -> OT SHIELD (One-way allowed; reverse request killed at OT SHIELD) */}
           <div className="relative flex-1 h-7 flex items-center min-w-[28px]">
             <div className="w-full h-[2.5px] rounded-full bg-gradient-to-r from-emerald-400/60 to-[#E11D48]/55" />
             <span className="fw-secure-1 absolute top-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold shadow-sm whitespace-nowrap">
               OT →
             </span>
+            <span className="fw-diode-kill absolute top-1/2 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-mono font-bold shadow-sm whitespace-nowrap">
+              ← Req ✕
+            </span>
           </div>
 
-          {/* 2. AnexGATE OT SHIELD (One-Way Data Diode) */}
-          <div className="shrink-0 flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-b from-white via-rose-50 to-rose-100/90 border border-rose-300/90 shadow-sm">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#E11D48] animate-pulse" />
-            <div className="flex flex-col leading-tight">
-              <span className="text-xs font-extrabold tracking-wide text-slate-900">
-                OT <span className="text-[#E11D48]">SHIELD</span>
-              </span>
-              <span className="hidden sm:block text-[10px] font-mono font-bold text-[#E11D48]">
-                1-WAY DIODE →
-              </span>
+          {/* 2. AnexGATE OT SHIELD (One-Way Data Diode — kills reverse traffic) */}
+          <div className="relative shrink-0">
+            <span className="fw-block-poof absolute -left-2 -top-2 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-mono font-bold whitespace-nowrap shadow-sm pointer-events-none">
+              KILLED! ✕
+            </span>
+            <div className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-b from-white via-rose-50 to-rose-100/90 border border-rose-300/90 shadow-sm">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E11D48] animate-pulse" />
+              <div className="flex flex-col leading-tight">
+                <span className="text-xs font-extrabold tracking-wide text-slate-900">
+                  OT <span className="text-[#E11D48]">SHIELD</span>
+                </span>
+                <span className="hidden sm:block text-[10px] font-mono font-bold text-[#E11D48]">
+                  1-WAY DIODE →
+                </span>
+              </div>
             </div>
           </div>
 

@@ -5,9 +5,9 @@ import Footer from '@/components/Footer';
 import EcosystemContent from '@/components/ecosystem/EcosystemContent';
 
 export const metadata: Metadata = {
-  title: 'Group Ecosystem & Partners | AnexGATE, SSSPL & Sister Brands',
+  title: 'Partner & OEM Ecosystem | AnexGATE',
   description:
-    'Learn how AnexGATE collaborates alongside Smile Security & Surveillance Pvt. Ltd. (SSSPL), AnexSECURE, AnexTECH, and AnexVM, plus channel partner opportunities.',
+    'Explore AnexGATE authorized channel, ISP, and system integrator partner programs alongside Make-in-India Class-1 OEM credentials.',
 };
 
 export default function EcosystemPage() {

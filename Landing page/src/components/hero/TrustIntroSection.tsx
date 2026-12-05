@@ -36,7 +36,7 @@ const HERITAGE_PILLARS = [
 
 const MILESTONES = [
   { year: '2004', label: 'AnexGATE Founded', sub: 'Initiated by MD Rahul Gupta', color: '#E11D48' },
-  { year: '2006+', label: 'SSSPL Integration Umbrella', sub: 'Bengaluru Corporate Platform', color: '#7C3AED' },
+  { year: '2006+', label: 'Bengaluru Engineering Hub', sub: 'Headquarters & R&D Platform', color: '#7C3AED' },
   { year: 'CLASS-1', label: 'Make in India OEM', sub: 'Domestic Hardware & R&D', color: '#059669' },
   { year: 'NOW', label: 'USG + ACE + Cloud Stack', sub: 'Perimeter, SD-WAN & Learning Lab', color: '#0284C7' },
 ];
@@ -53,13 +53,13 @@ export default function TrustIntroSection() {
               <span>Who We Are &amp; Origin</span>
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
-              Flagship Cyber &amp; Edge Brand Under <span className="text-gradient-cyan">SSSPL</span>
+              Indigenous Cyber &amp; Edge Networking Engineered in <span className="text-gradient-cyan">India</span>
             </h2>
             <p className="text-base sm:text-[17px] text-slate-600 leading-relaxed">
-              Established in {COMPANY_INFO.foundedYear} by {COMPANY_INFO.founderAndMd} under{' '}
-              <strong className="text-slate-900">{COMPANY_INFO.parentCompany}</strong>, AnexGATE anchors our group&apos;s
-              networking &amp; cybersecurity engineering—alongside specialized sister initiatives in physical security
-              (<strong className="text-slate-900">AnexSECURE</strong>), electronics manufacturing (<strong className="text-slate-900">AnexTECH</strong>), and automated logistics dimensioning (<strong className="text-slate-900">AnexVM</strong>).
+              Established in {COMPANY_INFO.foundedYear} by {COMPANY_INFO.founderAndMd} and headquartered in Bengaluru,{' '}
+              <strong className="text-slate-900">{COMPANY_INFO.brandName}</strong> engineers enterprise Unified Security
+              Gateways (USG), bonded Multi-WAN ACE SD-WAN routers, VPN Concentrators, cloud network management, and
+              unidirectional OT/SCADA defense for mission-critical infrastructure.
             </p>
             <div className="pt-1">
               <Link

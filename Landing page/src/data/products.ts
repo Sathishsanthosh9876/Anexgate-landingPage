@@ -29,7 +29,7 @@ export const PRODUCTS: ProductItem[] = [
     accent: 'red',
     tagline: 'All-in-one indigenous next-generation firewall unifying routing, IPS, content filtering, and gateway security.',
     description:
-      'Engineered in India under SSSPL, the AnexGATE Unified Security Gateway (USG / AG Series) consolidates stateful firewalling, intrusion detection and prevention (IDS/IPS), gateway antivirus/anti-spam, application control, web filtering, proxy web caching, and hybrid IPsec/SSL VPN into dedicated appliance form factors.',
+      'Engineered in India, the AnexGATE Unified Security Gateway (USG / AG Series) consolidates stateful firewalling, intrusion detection and prevention (IDS/IPS), gateway antivirus/anti-spam, application control, web filtering, proxy web caching, and hybrid IPsec/SSL VPN into dedicated appliance form factors.',
     models: [
       'AG25 / AG25 Plus',
       'AG50 / AG50 Plus',
@@ -331,10 +331,10 @@ export const PRODUCTS: ProductItem[] = [
     relatedSolutions: ['iot-ot-scada-security', 'unified-threat-management', 'network-monitoring'],
     specsNote:
       'Backed by 20+ years of AnexGATE network security engineering and Make in India / GeM readiness. Confirm exact OT SHIELD rack throughput and optical fiber interfaces via AnexGATE Engineering.',
-    image: '/products/ot-shield-healthcare.jpg',
+    image: '/products/ot-shield-diode.svg',
     gallery: [
       {
-        src: '/products/ot-shield-healthcare.jpg',
+        src: '/products/ot-shield-diode.svg',
         caption: 'AnexGATE OT SHIELD Architecture — One-Way Secure Flow (OT → IT) isolating Hospital OT / SCADA from IT & Internet threats.',
       },
       {

@@ -130,10 +130,10 @@ export default function HeroSection() {
             onClick={() => setPickerOpen((prev) => !prev)}
             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold text-slate-800 hover:text-[#0284C7] transition-colors"
             aria-expanded={pickerOpen}
-            aria-label="Open 100 futuristic light background effects"
+            aria-label="Open 4 curated futuristic light background effects"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#0284C7]" />
-            <span>FX {bgPreset}/100</span>
+            <span>FX {bgPreset}/4</span>
           </button>
 
           <button
@@ -153,8 +153,8 @@ export default function HeroSection() {
                 ? 'bg-[#0284C7] text-white shadow-sm'
                 : 'text-slate-600 hover:bg-sky-50 hover:text-[#0284C7]'
             }`}
-            aria-label={autoPlay ? 'Pause auto-cycle' : 'Auto-cycle all 100 effects'}
-            title={autoPlay ? 'Pause auto-cycle' : 'Auto-cycle all 100 effects'}
+            aria-label={autoPlay ? 'Pause auto-cycle' : 'Auto-cycle all 4 effects'}
+            title={autoPlay ? 'Pause auto-cycle' : 'Auto-cycle all 4 effects'}
           >
             {autoPlay ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3" />}
           </button>
@@ -167,16 +167,16 @@ export default function HeroSection() {
         )}
 
         {pickerOpen && (
-          <div className="w-[340px] sm:w-[540px] p-3 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white shadow-[0_24px_56px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,1)]">
+          <div className="w-[300px] sm:w-[340px] p-3 rounded-2xl bg-white/95 backdrop-blur-2xl border border-white shadow-[0_24px_56px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,1)]">
             <div className="px-2 py-1.5 flex items-center justify-between text-xs font-mono uppercase tracking-[0.12em] text-[#0284C7] font-bold border-b border-slate-200/70 mb-2">
               <span className="inline-flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5" />
-                100 Light Futuristic FX
+                4 Curated Light FX
               </span>
               <span className="text-slate-500">Active: #{bgPreset}</span>
             </div>
 
-            <div className="max-h-80 overflow-y-auto grid grid-cols-2 sm:grid-cols-3 gap-1.5 pr-0.5">
+            <div className="grid grid-cols-1 gap-1.5">
               {HERO_BG_PRESETS.map((item) => {
                 const active = item.id === bgPreset;
                 return (

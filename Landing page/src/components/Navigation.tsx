@@ -101,8 +101,22 @@ export default function Navigation() {
         Skip to main content
       </a>
 
+      {/* Top-Left Preview Tag Above Header */}
+      <div className="w-full bg-gradient-to-r from-sky-50/95 via-white/90 to-slate-50/95 border-b border-sky-200/70">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-5 xl:px-8 py-1.5 flex items-center justify-start gap-2.5">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100/90 border border-sky-300/80 text-[#0284C7] font-mono text-[11px] font-bold uppercase tracking-wider shrink-0">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#0284C7] animate-pulse" />
+            <span>Preview · Upgrading</span>
+          </span>
+          <span className="text-xs font-medium text-slate-700 truncate">
+            You&apos;re exploring our next-gen <strong className="text-slate-900">AnexGATE</strong> portal — new
+            appliance specs &amp; tools are actively rolling out.
+          </span>
+        </div>
+      </div>
+
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-5 xl:px-8 h-[76px] flex items-center justify-between gap-2 xl:gap-3">
-        {/* Brand Logo (Round emblem on mobile, full combined logo on sm+ desktop) */}
+        {/* Brand Logo */}
         <Link href="/" className="flex items-center shrink-0 group">
           <div className="sm:hidden relative w-9 h-9 rounded-full overflow-hidden bg-white border border-slate-200/80 shadow-[0_6px_16px_rgba(10,156,255,0.18)] flex items-center justify-center p-0.5">
             <Image
