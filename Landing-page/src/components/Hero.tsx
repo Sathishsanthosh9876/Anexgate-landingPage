@@ -1,0 +1,128 @@
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import dynamic from 'next/dynamic';
+import { gsap } from 'gsap';
+import { ArrowRight, ShieldCheck, Router, Cpu, Activity } from 'lucide-react';
+
+const ThreeScene = dynamic(() => import('./ThreeScene'), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full flex items-center justify-center bg-[#05070B]">
+      <span className="text-xs font-mono text-[#1D4ED8] animate-pulse">
+        INITIALISING 3D NETWORK TOPOLOGY...
+      </span>
+    </div>
+  ),
+});
+
+export default function Hero() {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || !heroRef.current) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-stagger', {
+        y: 28,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.12,
+        ease: 'power3.out',
+      });
+    }, heroRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      ref={heroRef}
+      className="relative overflow-hidden bg-[#05070B] bg-cyber-grid border-b border-white/10"
+    >
+      {/* Atmospheric multi-colour gradient glows */}
+      <div
+        className="pointer-events-none absolute -top-32 -left-32 w-[520px] h-[520px] rounded-full bg-[#1D4ED8]/20 blur-[140px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute top-1/3 right-0 w-[460px] h-[460px] rounded-full bg-[#6A0DFF]/20 blur-[140px]"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-24 left-1/3 w-[380px] h-[380px] rounded-full bg-[#D10000]/15 blur-[140px]"
+        aria-hidden="true"
+      />
+
+      <div className="relative max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-16 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        {/* Left: Futuristic Command Messaging */}
+        <div className="lg:col-span-7 space-y-6">
+          <div className="hero-stagger inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card text-xs font-mono text-slate-200">
+            <span className="w-2 h-2 rounded-full bg-[#00C853] animate-pulse" />
+            <span>MADE-IN-INDIA CYBERSECURITY &amp; SD-WAN • EST. 2004</span>
+          </div>
+
+          <h1 className="hero-stagger text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
+            Secure Every Connection.{' '}
+            <span className="bg-gradient-to-r from-[#1D4ED8] via-[#8B5CF6] to-[#EF4444] bg-clip-text text-transparent">
+              Empower Every Network.
+            </span>
+          </h1>
+
+          <p className="hero-stagger text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
+            Intelligent networking and cybersecurity appliances engineered to connect, protect, and
+            simplify modern digital infrastructure across branches, data centres, and remote teams.
+          </p>
+
+          <div className="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+            <Link
+              href="/solutions"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#1D4ED8] to-[#6A0DFF] hover:opacity-90 text-white font-semibold text-sm shadow-[0_0_25px_rgba(10,156,255,0.4)] transition-all"
+            >
+              Explore Our Solutions <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-lg glass-card hover:bg-white/10 text-white font-semibold text-sm transition-all"
+            >
+              Discover AnexGATE
+            </Link>
+          </div>
+
+          {/* Equipment & Telemetry Strip */}
+          <div className="hero-stagger pt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#EF4444] shrink-0" />
+              <span className="text-xs font-medium text-slate-200">USG Firewalls</span>
+            </div>
+            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
+              <Router className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+              <span className="text-xs font-medium text-slate-200">ACE SD-WAN</span>
+            </div>
+            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
+              <Cpu className="w-4 h-4 text-[#8B5CF6] shrink-0" />
+              <span className="text-xs font-medium text-slate-200">AnexHub ZTP</span>
+            </div>
+            <div className="p-3 rounded-xl glass-card flex items-center gap-2.5">
+              <Activity className="w-4 h-4 text-[#10B981] shrink-0" />
+              <span className="text-xs font-medium text-slate-200">AnexConnect</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Interactive 3D Network Infrastructure */}
+        <div className="lg:col-span-5 hero-stagger">
+          <div className="relative h-[360px] sm:h-[420px] w-full rounded-2xl glass-panel overflow-hidden">
+            <div className="absolute top-3 left-4 z-10 flex items-center gap-2 px-3 py-1 rounded-md bg-black/60 border border-white/10 text-[11px] font-mono text-slate-300 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+              <span>LIVE 3D MESH • DRAG TO ROTATE</span>
+            </div>
+            <ThreeScene />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
