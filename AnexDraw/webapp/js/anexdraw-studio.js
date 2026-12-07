@@ -51,6 +51,11 @@
 	};
 
 	AnexStudioController.prototype.getXmlString = function() {
+		if (this.ui && typeof this.ui.getFileData === 'function' && this.ui.pages && this.ui.pages.length > 1) {
+			try {
+				return this.ui.getFileData(true);
+			} catch (e) {}
+		}
 		var node = this.ui.editor.getGraphXml();
 		return global.mxUtils ? global.mxUtils.getXml(node) : '';
 	};
@@ -58,13 +63,21 @@
 	AnexStudioController.prototype.loadXmlString = function(xmlStr) {
 		var doc = global.mxUtils.parseXml(xmlStr);
 		this.exitAllModes();
-		this.ui.editor.setGraphXml(doc.documentElement);
-		var b = this.graph.getGraphBounds();
-		if (b && b.width > 0 && b.height > 0) {
-			this.graph.fit(100, false, 0, true, false, false);
+		if (doc && doc.documentElement && doc.documentElement.nodeName === 'mxfile' && this.ui && typeof this.ui.setFileData === 'function') {
+			this.ui.setFileData(xmlStr);
+			if (typeof this.ui.setTabContainerVisible === 'function') this.ui.setTabContainerVisible(true, false);
+			if (typeof this.ui.updateTabContainer === 'function') this.ui.updateTabContainer();
+		} else {
+			this.ui.editor.setGraphXml(doc.documentElement);
 		}
+		if (typeof this.ui.setPageVisible === 'function') this.ui.setPageVisible(false);
+		this.graph.setGridEnabled(true);
+		this.fitAndRecenter();
 		if (this.ui.editor && typeof this.ui.editor.setModified === 'function') {
 			this.ui.editor.setModified(false);
+		}
+		if (this.ui.__anexWorkspaceMounted && typeof this.ui.__anexWorkspaceMounted.syncCreatePagesList === 'function') {
+			this.ui.__anexWorkspaceMounted.syncCreatePagesList();
 		}
 	};
 
@@ -489,7 +502,8 @@
 	AnexStudioController.prototype.persistAutosaveNow = function() {
 		try {
 			var cells = this.getAllCells();
-			if (!cells.length) return;
+			var multiPage = Boolean(this.ui && this.ui.pages && this.ui.pages.length > 1);
+			if (!cells.length && !multiPage) return;
 			var title = (this.ui.getBaseFilename ? this.ui.getBaseFilename(false) : 'AnexDRAW Diagram') || 'AnexDRAW Diagram';
 			var payload = { title: title, xml: this.getXmlString(), updatedAt: new Date().toISOString(), count: cells.length };
 			localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(payload));

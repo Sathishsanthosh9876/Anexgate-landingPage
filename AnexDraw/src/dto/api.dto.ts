@@ -184,4 +184,7 @@ export class PrintDiagramRequestDto {
 
   @ApiPropertyOptional({ example: true })
   fitToPage?: boolean;
+
+  @ApiPropertyOptional({ example: 12 })
+  marginMm?: number;
 }

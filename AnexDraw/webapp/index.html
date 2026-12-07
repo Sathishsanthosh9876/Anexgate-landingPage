@@ -27,6 +27,7 @@
 	<script src="js/bootstrap.js"></script>
 	<script src="js/anexdraw-templates-catalog.js"></script>
 	<script src="js/anexdraw-netlab.js"></script>
+	<script src="js/anexdraw-sysdesign.js"></script>
 	<script src="js/anexdraw-print.js"></script>
 	<script src="js/anexdraw-studio.js"></script>
 	<script src="js/anexdraw-workspace.js"></script>
@@ -467,6 +468,25 @@ document.addEventListener('click', function(e) {
 							handleTemplateSelect: handleTemplateSelect,
 							showPreviewForItem: showPreviewForItem,
 							hidePreviewCard: hidePreviewCard
+						});
+					}
+					if (!this.__anexPageFitBound && this.editor && typeof this.editor.addListener === 'function') {
+						this.__anexPageFitBound = true;
+						var uiRef = this;
+						this.editor.addListener('pageSelected', function() {
+							setTimeout(function() {
+								if (!uiRef.editor || !uiRef.editor.graph) return;
+								var g2 = uiRef.editor.graph;
+								if (typeof uiRef.setPageVisible === 'function') uiRef.setPageVisible(false);
+								g2.setGridEnabled(true);
+								applyAnexEdgeDefaults(g2);
+								if (uiRef.currentPage && (!uiRef.currentPage.viewState || uiRef.currentPage.viewState.scrollTop == null)) {
+									recenterAndFit(g2);
+								}
+								if (uiRef.__anexStudioMounted && typeof uiRef.__anexStudioMounted.applyFlowSettings === 'function') {
+									uiRef.__anexStudioMounted.applyFlowSettings();
+								}
+							}, 20);
 						});
 					}
 				} catch (err) {}

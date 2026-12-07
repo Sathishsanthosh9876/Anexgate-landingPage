@@ -29,6 +29,7 @@ export interface PrintJobRequest {
   color?: boolean;
   duplex?: 'Simplex' | 'Vertical' | 'Horizontal';
   fitToPage?: boolean;
+  marginMm?: number;
 }
 
 export interface PrintJobResult {
@@ -93,7 +94,11 @@ if ($env:ANEX_PAPER_SIZE) {
     }
   }
 }
-$pd.DefaultPageSettings.Margins = New-Object System.Drawing.Printing.Margins(35, 35, 35, 35)
+$marginHundredths = 47
+if ([int]::TryParse($env:ANEX_MARGIN_HUNDREDTHS, [ref]$marginHundredths)) {
+  $marginHundredths = [Math]::Max(0, [Math]::Min(150, $marginHundredths))
+}
+$pd.DefaultPageSettings.Margins = New-Object System.Drawing.Printing.Margins($marginHundredths, $marginHundredths, $marginHundredths, $marginHundredths)
 $img = [System.Drawing.Image]::FromFile($env:ANEX_IMAGE_PATH)
 $fit = ($env:ANEX_FIT -ne '0')
 try {
@@ -197,6 +202,8 @@ export async function printToSystemPrinter(req: PrintJobRequest): Promise<PrintJ
   const paperSize = (req.paperSize || matched.paperSizes[0] || 'A4').trim();
   const docName = ((req.title || 'AnexDRAW Diagram').trim().slice(0, 80)) || 'AnexDRAW Diagram';
   const duplex = req.duplex && VALID_DUPLEX.has(req.duplex) ? req.duplex : 'Simplex';
+  const marginMm = typeof req.marginMm === 'number' && Number.isFinite(req.marginMm) ? Math.max(0, Math.min(40, req.marginMm)) : 12;
+  const marginHundredths = Math.round((marginMm / 25.4) * 100);
 
   await fs.writeFile(tmpFile, pngBuffer);
   try {
@@ -215,6 +222,7 @@ export async function printToSystemPrinter(req: PrintJobRequest): Promise<PrintJ
           ANEX_DUPLEX: duplex,
           ANEX_PAPER_SIZE: paperSize,
           ANEX_FIT: req.fitToPage === false ? '0' : '1',
+          ANEX_MARGIN_HUNDREDTHS: String(marginHundredths),
           ANEX_DOC_NAME: docName,
         },
       }

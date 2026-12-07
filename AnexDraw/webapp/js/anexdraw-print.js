@@ -250,11 +250,98 @@
 		pg.defaultPageBackgroundColor = '#FFFFFF';
 		pg.shapeForegroundColor = '#0F172A';
 		pg.shapeBackgroundColor = '#FFFFFF';
+		var ss = pg.getStylesheet && pg.getStylesheet();
+		if (ss && ss.getDefaultEdgeStyle) {
+			var defEdge = ss.getDefaultEdgeStyle();
+			if (defEdge) {
+				defEdge.strokeColor = '#0284C7';
+				defEdge.fontColor = '#0F172A';
+				defEdge.defaultLabelBackgroundColor = 'page';
+				defEdge.labelBackgroundColor = 'default';
+				defEdge.labelPadding = '2 6';
+			}
+		}
 		pg.setEnabled(false);
 		pg.setTooltips(false);
 		PrintManager.offscreenHost = host;
 		PrintManager.offscreenGraph = pg;
 		return pg;
+	}
+
+	function frameSvgForPaperSheet(svgEl, appearance) {
+		if (!svgEl) return;
+		var opts = PrintManager.options;
+		var box = parseSvgViewBox(svgEl);
+		var rawW = Math.max(10, box.w);
+		var rawH = Math.max(10, box.h);
+
+		var pr = getPaperRatio(opts.paperSize, opts.landscape);
+		var rawMargin = parseInt(opts.marginMm, 10);
+		var marginMm = isNaN(rawMargin) ? 12 : Math.max(0, rawMargin);
+		var printableWmm = Math.max(40, pr.w - 2 * marginMm);
+		var printableHmm = Math.max(40, pr.h - 2 * marginMm);
+		var paperAspect = printableWmm / printableHmm;
+
+		// Match workspace Fit breathing room (~82-86% content fill, centered on all 4 sides)
+		var contentFillRatio = opts.fitToPage !== false ? 0.82 : 0.86;
+		var minPadW = rawW / contentFillRatio;
+		var minPadH = rawH / contentFillRatio;
+
+		if (opts.showHeader || opts.showFooter) {
+			minPadH += Math.max(56, Math.round(rawH * 0.08));
+		}
+
+		if (opts.fitToPage === false) {
+			var paperPxW = (printableWmm / 25.4) * 192;
+			var paperPxH = (printableHmm / 25.4) * 192;
+			minPadW = Math.max(minPadW, paperPxW);
+			minPadH = Math.max(minPadH, paperPxH);
+		}
+
+		var frameW = minPadW;
+		var frameH = minPadH;
+		if (frameW / frameH < paperAspect) {
+			frameW = frameH * paperAspect;
+		} else {
+			frameH = frameW / paperAspect;
+		}
+
+		var dx = (frameW - rawW) / 2;
+		var dy = (frameH - rawH) / 2;
+		var vbX = Math.round((box.x - dx) * 100) / 100;
+		var vbY = Math.round((box.y - dy) * 100) / 100;
+		var outW = Math.round(frameW * 100) / 100;
+		var outH = Math.round(frameH * 100) / 100;
+
+		svgEl.setAttribute('viewBox', vbX + ' ' + vbY + ' ' + outW + ' ' + outH);
+		svgEl.setAttribute('width', Math.round(outW) + 'px');
+		svgEl.setAttribute('height', Math.round(outH) + 'px');
+		svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+
+		var bgFill = appearance === 'light' ? '#FFFFFF' : '#05070B';
+		var updatedBg = false;
+		var children = svgEl.children || [];
+		for (var i = 0; i < children.length; i++) {
+			var ch = children[i];
+			if (ch && ch.tagName && ch.tagName.toLowerCase() === 'rect' && ch.getAttribute('width') === '100%') {
+				ch.setAttribute('x', String(vbX));
+				ch.setAttribute('y', String(vbY));
+				ch.setAttribute('width', String(outW));
+				ch.setAttribute('height', String(outH));
+				updatedBg = true;
+				break;
+			}
+		}
+		if (!updatedBg) {
+			var ns = 'http://www.w3.org/2000/svg';
+			var bgRect = document.createElementNS(ns, 'rect');
+			bgRect.setAttribute('x', String(vbX));
+			bgRect.setAttribute('y', String(vbY));
+			bgRect.setAttribute('width', String(outW));
+			bgRect.setAttribute('height', String(outH));
+			bgRect.setAttribute('fill', bgFill);
+			svgEl.insertBefore(bgRect, svgEl.querySelector('g') || null);
+		}
 	}
 
 	function isMediumOrDarkHex(hex) {
@@ -335,18 +422,19 @@
 					model.endUpdate();
 				}
 				pg.view.validate();
-				svgEl = pg.getSvg('#FFFFFF', 2, 24, true, null, true);
+				svgEl = pg.getSvg('#FFFFFF', 2, 12, true, null, true);
 			}
 		}
 
 		if (!svgEl) {
 			var bg = appearance === 'light' ? '#FFFFFF' : '#05070B';
-			svgEl = graph.getSvg(bg, 2, 24, true, null, true);
+			svgEl = graph.getSvg(bg, 2, 12, true, null, true);
 		}
 
 		if (grayscale) {
 			svgEl.style.filter = 'grayscale(100%) contrast(1.08)';
 		}
+		frameSvgForPaperSheet(svgEl, appearance);
 		injectSheetChromeAndGrid(svgEl, appearance);
 		injectBackgroundLogoWatermark(svgEl, appearance);
 		return svgEl;
@@ -426,9 +514,14 @@
 		var targetW = Math.max(260, Math.round(fitW * mult));
 		var targetH = Math.max(200, Math.round(fitH * mult));
 
+		var rawMargin = parseInt(opts.marginMm, 10);
+		var marginMm = isNaN(rawMargin) ? 12 : Math.max(0, rawMargin);
+		var padX = Math.round((marginMm / pr.w) * targetW);
+		var padY = Math.round((marginMm / pr.h) * targetH);
+
 		sheet.style.width = targetW + 'px';
 		sheet.style.height = targetH + 'px';
-		sheet.style.padding = Math.max(2, Math.round((opts.marginMm || 12) * 1.15)) + 'px';
+		sheet.style.padding = padY + 'px ' + padX + 'px';
 		sheet.style.background = isLight ? '#FFFFFF' : '#05070B';
 		if (zoomBadge) {
 			zoomBadge.textContent = PrintManager.previewZoom === 'fit' ? 'Fit' : Math.round(mult * 100) + '%';
@@ -440,7 +533,8 @@
 			if (svgEl && cells && cells.length > 0) {
 				svgEl.style.width = '100%';
 				svgEl.style.height = '100%';
-				svgEl.setAttribute('preserveAspectRatio', opts.fitToPage ? 'xMidYMid meet' : 'xMinYMin meet');
+				svgEl.style.display = 'block';
+				svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 				sheet.innerHTML = '';
 				sheet.appendChild(svgEl);
 			} else {
@@ -453,7 +547,10 @@
 		if (meta) {
 			var pName = PrintManager.selectedPrinter ? PrintManager.selectedPrinter.name : 'Browser Default';
 			var wmTxt = opts.watermarkMode === 'off' ? 'No Watermark' : ('Watermark (' + opts.watermarkMode + ')');
-			meta.textContent = pName + ' • ' + opts.paperSize + ' • ' + (isLandscape ? 'Landscape' : 'Portrait') + ' • Margin ' + opts.marginMm + 'mm • ' + wmTxt + ' • ' + opts.copies + ' copy';
+			var pageLabel = (PrintManager.ui.pages && PrintManager.ui.pages.length > 1 && PrintManager.ui.currentPage && PrintManager.ui.currentPage.getName)
+				? ('Page: ' + PrintManager.ui.currentPage.getName() + ' • ')
+				: '';
+			meta.textContent = pageLabel + pName + ' • ' + opts.paperSize + ' • ' + (isLandscape ? 'Landscape' : 'Portrait') + ' • Margin ' + marginMm + 'mm • ' + wmTxt + ' • ' + opts.copies + ' copy';
 		}
 	}
 
@@ -598,7 +695,8 @@
 						paperSize: PrintManager.options.paperSize,
 						color: PrintManager.options.color,
 						duplex: PrintManager.options.duplex,
-						fitToPage: PrintManager.options.fitToPage
+						fitToPage: PrintManager.options.fitToPage,
+						marginMm: PrintManager.options.marginMm
 					})
 				}).then(function(res) {
 					return res.json().then(function(body) {
@@ -629,8 +727,11 @@
 			if (!svgEl) return;
 
 			svgEl.style.width = '100%';
-			svgEl.style.height = 'auto';
-			svgEl.style.maxHeight = '95vh';
+			svgEl.style.height = '100%';
+			svgEl.style.maxWidth = '100%';
+			svgEl.style.maxHeight = '100%';
+			svgEl.style.display = 'block';
+			svgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
 			var markup = new XMLSerializer().serializeToString(svgEl);
 
 			var frame = document.getElementById('anex-print-iframe');
@@ -643,13 +744,14 @@
 			var paperMap = { A4: 'A4', A3: 'A3', Letter: 'letter', Legal: 'legal', Tabloid: '11in 17in' };
 			var paper = paperMap[PrintManager.options.paperSize] || 'A4';
 			var orient = PrintManager.options.landscape ? 'landscape' : 'portrait';
-			var marginCss = (parseInt(PrintManager.options.marginMm, 10) || 12) + 'mm';
+			var rawMargin = parseInt(PrintManager.options.marginMm, 10);
+			var marginCss = (isNaN(rawMargin) ? 12 : Math.max(0, rawMargin)) + 'mm';
 			var bg = PrintManager.options.appearance === 'light' ? '#FFFFFF' : '#05070B';
 			var doc = frame.contentDocument || frame.contentWindow.document;
 			doc.open();
 			doc.write([
 				'<!DOCTYPE html><html><head><title>Print AnexDRAW</title>',
-				'<style>@page{size:' + paper + ' ' + orient + ';margin:' + marginCss + ';}body{margin:0;background:' + bg + ';display:flex;align-items:center;justify-content:center;min-height:100vh;-webkit-print-color-adjust:exact;print-color-adjust:exact;}</style>',
+				'<style>@page{size:' + paper + ' ' + orient + ';margin:' + marginCss + ';}html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:' + bg + ';-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{display:flex;align-items:center;justify-content:center;}svg{width:100%;height:100%;max-width:100%;max-height:100%;display:block;}</style>',
 				'</head><body>' + markup + '</body></html>'
 			].join(''));
 			doc.close();
@@ -747,7 +849,8 @@
 			refreshPreviewSheet();
 		};
 		document.getElementById('anex-print-margin').onchange = function(e) {
-			PrintManager.options.marginMm = parseInt(e.target.value, 10) || 0;
+			var val = parseInt(e.target.value, 10);
+			PrintManager.options.marginMm = isNaN(val) ? 12 : Math.max(0, val);
 			refreshPreviewSheet();
 		};
 		document.getElementById('anex-print-fit').onchange = function(e) {

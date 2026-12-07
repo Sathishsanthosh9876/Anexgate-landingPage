@@ -14,6 +14,7 @@
 	}
 
 	var RAIL_ITEMS = [
+		{ id: 'create', label: 'Create', desc: 'Blank page, upload .md/.txt for detailed system design & related options', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" fill="currentColor" fill-opacity="0.16"/><g class="anex-ico-plus"><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></g></svg>' },
 		{ id: 'elements', label: 'Elements', desc: 'Click Quick Add or drag shapes onto canvas', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2.2" fill="currentColor" fill-opacity="0.18"/><circle cx="17" cy="7" r="4" fill="currentColor" fill-opacity="0.24"/><polygon class="anex-ico-diamond" points="7.5 13 12 17.5 7.5 22 3 17.5" fill="currentColor" fill-opacity="0.28"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="currentColor" fill-opacity="0.14"/></svg>' },
 		{ id: 'text', label: 'Text', desc: 'Headings, sticky notes, step badges & callouts', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="4.5" rx="1.6" fill="currentColor" fill-opacity="0.2"/><path d="M5 4.5v2M19 4.5v2M12 6v14M8.5 20h7"/><line class="anex-ico-cursor" x1="18.5" y1="11.5" x2="18.5" y2="18.5" stroke-width="2.2"/></svg>' },
 		{ id: 'edit', label: 'Edit', desc: 'Style presets, colors, borders, text & arrange', badge: true, icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle class="anex-ico-knob1" cx="8.5" cy="6" r="2.6" fill="currentColor" fill-opacity="0.28"/><circle class="anex-ico-knob2" cx="15.5" cy="12" r="2.6" fill="currentColor" fill-opacity="0.32"/><circle class="anex-ico-knob3" cx="10.5" cy="18" r="2.6" fill="currentColor" fill-opacity="0.28"/></svg>' },
@@ -80,8 +81,10 @@
 		this.ui = ui;
 		this.graph = ui.editor.graph;
 		this.hooks = hooks || {};
-		this.activeTab = 'elements';
+		this.activeTab = 'create';
 		this.collapsed = false;
+		this.projectDocs = [];
+		this.sysDesignPlan = null;
 		this.recentFilter = 'all';
 		this.recentSearch = '';
 		this.uploadFilter = 'all';
@@ -114,7 +117,7 @@
 		this.bindEvents();
 		this.initTemplatesData();
 		this.applyCanvasTheme(this.canvasThemeId, true);
-		this.selectTab('elements', true);
+		this.selectTab('create', true);
 		this.syncEmptyHeroVisibility();
 		this.syncEditSelectionBanner();
 	}
@@ -240,6 +243,7 @@
 		container.classList.add('anex-left-active');
 		container.insertBefore(root, container.firstChild);
 
+		this.buildCreatePane();
 		this.buildElementsQuickBar();
 		this.buildTextPane();
 		this.buildEditControls();
@@ -368,7 +372,9 @@
 			self.panes[id].classList.toggle('active', id === tabId);
 		});
 
-		if (tabId === 'edit' && this.ui.format) {
+		if (tabId === 'create') {
+			this.syncCreatePagesList();
+		} else if (tabId === 'edit' && this.ui.format) {
 			this.ui.formatWidth = 240;
 			if (typeof this.ui.format.immediateRefresh === 'function') this.ui.format.immediateRefresh();
 			else if (typeof this.ui.format.refresh === 'function') this.ui.format.refresh();
@@ -405,6 +411,469 @@
 		var recBtn = document.getElementById('anexdraw-recenter-btn');
 		if (recBtn) recBtn.style.right = '18px';
 		this.positionEmptyHero();
+	};
+
+	// --- 0. Create Pane (+ Blank Page, Upload .md/.txt -> System Design & Related Options) ---
+	AnexWorkspaceController.prototype.buildCreatePane = function() {
+		var self = this;
+		var pane = this.panes.create;
+		if (!pane) return;
+		var body = document.createElement('div');
+		body.className = 'anex-pane-scroll';
+
+		body.innerHTML = [
+			'<div class="anex-helper-tip">' + tabIco('<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.18"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>', 14) + '<span>Start with a <b>Blank Page</b>, upload project <b>.md / .txt</b> files for a detailed multi-page system design, or use related builders.</span></div>',
+			'<div class="anex-glass-card">',
+			'  <div class="anex-sec-title"><span>1. Blank Page</span><span class="anex-recent-badge" id="anex-create-page-count">1 Page</span></div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn primary" style="flex:1" id="anex-create-blank-canvas">' + tabIco('<rect x="4" y="3" width="16" height="18" rx="2" fill="currentColor" fill-opacity="0.2"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/>', 12) + '<span>Blank Page</span></button>',
+			'    <button type="button" class="anex-action-btn" style="flex:1" id="anex-create-add-page">' + tabIco('<rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>', 12) + '<span>+ Add Page Tab</span></button>',
+			'  </div>',
+			'  <div id="anex-create-pages-nav" class="anex-filter-row" style="margin-top:2px;"></div>',
+			'</div>',
+			'<div class="anex-glass-card">',
+			'  <div class="anex-sec-title"><span>2. Upload .md / .txt &rarr; System Design</span><span style="font-size:9.5px;color:#0284C7;text-transform:none;font-weight:700;">Multi-Page Flow</span></div>',
+			'  <div class="anex-process-steps">',
+			'    <div class="anex-proc-step active" data-pstep="1"><strong>1</strong><span>Upload Docs</span></div>',
+			'    <div class="anex-proc-step" data-pstep="2"><strong>2</strong><span>Page Plan</span></div>',
+			'    <div class="anex-proc-step" data-pstep="3"><strong>3</strong><span>Full Flow</span></div>',
+			'  </div>',
+			'  <div class="anex-upload-drop" id="anex-create-drop" style="padding:11px 10px;">',
+			'    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="#0EA5E9" fill-opacity="0.14"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9.5 14.5 12 12 14.5 14.5"/></svg>',
+			'    <div style="font-size:11.5px;font-weight:700;">Upload Project .md &amp; .txt Files</div>',
+			'    <div style="font-size:10px;color:#64748B;">Select 1 or multiple .md, .markdown, .txt files to auto-map flows per page</div>',
+			'    <div class="anex-filter-row" style="justify-content:center;margin-top:2px;">',
+			'      <button type="button" class="anex-action-btn primary" id="anex-create-choose-docs">' + tabIco('<path d="M12 4v12M7 9l5-5 5 5"/>', 11) + '<span>Choose .md / .txt</span></button>',
+			'      <button type="button" class="anex-action-btn" id="anex-create-sample-spec" title="Test with sample architecture + API + DB markdown">Sample Spec</button>',
+			'    </div>',
+			'    <input type="file" id="anex-create-docs-input" multiple accept=".md,.markdown,.txt,.log,.anexdraw,.drawio,.xml,text/markdown,text/plain" style="display:none;">',
+			'  </div>',
+			'  <div id="anex-create-docs-list" style="display:none;flex-direction:column;gap:5px;"></div>',
+			'  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">',
+			'    <button type="button" class="anex-filter-pill" id="anex-create-toggle-paste">' + tabIco('<path d="M4 6h16M4 12h16M4 18h10"/>', 11) + '<span>Paste .md / .txt Notes</span></button>',
+			'    <button type="button" class="anex-filter-pill" id="anex-create-clear-docs" style="display:none;">Clear</button>',
+			'  </div>',
+			'  <div id="anex-create-paste-wrap" style="display:none;flex-direction:column;gap:5px;">',
+			'    <textarea class="anex-search-box" id="anex-create-paste-ta" style="height:88px;padding:7px 9px;resize:vertical;line-height:1.35;" placeholder="# My Project&#10;Client -> API Gateway -> Auth Service -> Postgres DB&#10;POST /api/login - Authenticate user"></textarea>',
+			'    <button type="button" class="anex-action-btn" id="anex-create-add-paste">Add Pasted Spec to Plan</button>',
+			'  </div>',
+			'  <div id="anex-create-plan-box" style="display:none;flex-direction:column;gap:7px;border-top:1px solid rgba(148,163,184,0.22);padding-top:8px;"></div>',
+			'</div>',
+			'<div class="anex-glass-card">',
+			'  <div class="anex-sec-title"><span>3. Related Options &amp; Importers</span></div>',
+			'  <div class="anex-common-grid">',
+			'    <button type="button" class="anex-action-btn" id="anex-rel-upload-img" title="Upload PNG, JPG, SVG or Logos">' + tabIco('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/>', 11) + '<span>Images</span></button>',
+			'    <button type="button" class="anex-action-btn" id="anex-rel-templates" title="Browse System Design & Starter Templates">' + tabIco('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/>', 11) + '<span>Templates</span></button>',
+			'    <button type="button" class="anex-action-btn" id="anex-rel-lab-build" title="Smart Flow Text Builder">' + tabIco('<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>', 11) + '<span>Smart Lab</span></button>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-filter-pill" data-rel-action="fromText">From Text</button>',
+			'    <button type="button" class="anex-filter-pill" data-rel-action="mermaid">Mermaid</button>',
+			'    <button type="button" class="anex-filter-pill" data-rel-action="plantUml">PlantUML</button>',
+			'    <button type="button" class="anex-filter-pill" data-rel-action="formatSql">SQL &rarr; ERD</button>',
+			'    <button type="button" class="anex-filter-pill" data-rel-action="csv">CSV Import</button>',
+			'    <button type="button" class="anex-filter-pill" data-rel-action="open">Open File...</button>',
+			'  </div>',
+			'</div>'
+		].join('');
+
+		pane.appendChild(body);
+		this.createBody = body;
+
+		body.querySelector('#anex-create-blank-canvas').onclick = function() {
+			self.createBlankDiagramCanvas();
+		};
+		body.querySelector('#anex-create-add-page').onclick = function() {
+			self.addBlankPageTab();
+		};
+
+		var dropEl = body.querySelector('#anex-create-drop');
+		var docIn = body.querySelector('#anex-create-docs-input');
+		body.querySelector('#anex-create-choose-docs').onclick = function(e) {
+			e.stopPropagation();
+			docIn.click();
+		};
+		dropEl.onclick = function() { docIn.click(); };
+		docIn.onchange = function(e) {
+			if (e.target.files && e.target.files.length) {
+				self.handleCreateProjectFiles(e.target.files);
+				docIn.value = '';
+			}
+		};
+		dropEl.ondragover = function(e) { e.preventDefault(); dropEl.classList.add('dragover'); };
+		dropEl.ondragleave = function() { dropEl.classList.remove('dragover'); };
+		dropEl.ondrop = function(e) {
+			e.preventDefault();
+			dropEl.classList.remove('dragover');
+			if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+				self.handleCreateProjectFiles(e.dataTransfer.files);
+			}
+		};
+
+		body.querySelector('#anex-create-sample-spec').onclick = function(e) {
+			e.stopPropagation();
+			self.ingestProjectDocEntries([
+				{
+					name: 'ARCHITECTURE.md',
+					content: [
+						'# Cloud Commerce Platform',
+						'## 1. System Overview & Edge Flow',
+						'Web / Mobile Users -> CDN & WAF -> API Gateway -> Auth Service -> Order Service, Catalog Service -> Postgres Primary',
+						'Order Service -> Kafka Queue -> Notification Worker',
+						'## 2. Core Services & Modules',
+						'- **Web Client**: Next.js storefront & checkout UI',
+						'- **API Gateway**: Rate limiting, TLS termination & request routing',
+						'- **Auth Service**: OAuth2 + JWT verification & session guard',
+						'- **Order Service**: Cart validation, payment orchestration & saga',
+						'- **Redis Cache**: Hot catalog & session cache (TTL 300s)',
+						'- **Postgres Primary**: ACID transactional store with read replicas',
+						'## 3. Checkout Flow',
+						'1. Validate Cart & Stock check?',
+						'2. Authorize Payment via Gateway',
+						'3. Persist Order & Emit Kafka Event',
+						'4. Send Confirmation Notification'
+					].join('\n')
+				},
+				{
+					name: 'API_AND_DB.txt',
+					content: [
+						'API ENDPOINTS:',
+						'POST /api/auth/login - Authenticate user and issue JWT',
+						'GET /api/catalog/items - Fetch cached product list',
+						'POST /api/orders - Create order and publish event',
+						'GET /api/orders/:id - Track order status',
+						'',
+						'DATABASE SCHEMA:',
+						'```sql',
+						'CREATE TABLE users (id UUID PRIMARY KEY, email VARCHAR, role VARCHAR);',
+						'CREATE TABLE orders (id UUID PRIMARY KEY, user_id UUID REFERENCES users, total DECIMAL, status VARCHAR);',
+						'```',
+						'',
+						'SECURITY & DEPLOY:',
+						'- **SSRF & CSRF Guard**: Strict origin & schema validation',
+						'- **Docker & Kubernetes**: Multi-AZ rolling deployment',
+						'- **CI/CD & Vitest**: Automated integration tests before deploy'
+					].join('\n')
+				}
+			]);
+		};
+
+		var pasteWrap = body.querySelector('#anex-create-paste-wrap');
+		body.querySelector('#anex-create-toggle-paste').onclick = function() {
+			var open = pasteWrap.style.display !== 'none';
+			pasteWrap.style.display = open ? 'none' : 'flex';
+		};
+		body.querySelector('#anex-create-add-paste').onclick = function() {
+			var ta = body.querySelector('#anex-create-paste-ta');
+			var txt = ta ? String(ta.value || '').trim() : '';
+			if (!txt) {
+				self.showToast('Paste .md or .txt project notes first');
+				return;
+			}
+			self.ingestProjectDocEntries([{ name: 'pasted-notes-' + (self.projectDocs.length + 1) + '.md', content: txt }]);
+			if (ta) ta.value = '';
+		};
+		body.querySelector('#anex-create-clear-docs').onclick = function() {
+			self.projectDocs = [];
+			self.sysDesignPlan = null;
+			self.renderCreateDocsAndPlan();
+		};
+
+		body.querySelector('#anex-rel-upload-img').onclick = function() { self.openTab('upload'); };
+		body.querySelector('#anex-rel-templates').onclick = function() {
+			self.openTab('templates');
+			self.templateTagQuery = 'system design';
+			self.renderTemplatesList();
+		};
+		body.querySelector('#anex-rel-lab-build').onclick = function() { self.openTab('lab', 'build'); };
+
+		body.querySelectorAll('[data-rel-action]').forEach(function(btn) {
+			btn.onclick = function() {
+				var name = btn.getAttribute('data-rel-action');
+				var act = self.ui.actions && self.ui.actions.get ? self.ui.actions.get(name) : null;
+				if (act && typeof act.funct === 'function') act.funct();
+			};
+		});
+
+		this.syncCreatePagesList();
+	};
+
+	AnexWorkspaceController.prototype.createBlankDiagramCanvas = function() {
+		var blankXml = '<mxfile host="AnexDRAW" type="device"><diagram id="anex_page_1" name="Page-1"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1400" pageHeight="900" adaptiveColors="none"><root><mxCell id="0"/><mxCell id="1" parent="0"/></root></mxGraphModel></diagram></mxfile>';
+		this.loadMultiPageXml(blankXml, 'AnexDRAW Diagram');
+		this.showToast('Created fresh Blank Page');
+	};
+
+	AnexWorkspaceController.prototype.addBlankPageTab = function() {
+		if (!this.ui || typeof this.ui.insertPage !== 'function') {
+			this.createBlankDiagramCanvas();
+			return;
+		}
+		var page = this.ui.insertPage();
+		if (page) {
+			if (typeof this.ui.selectPage === 'function') this.ui.selectPage(page);
+			if (typeof this.ui.setTabContainerVisible === 'function') this.ui.setTabContainerVisible(true, false);
+			if (typeof this.ui.updateTabContainer === 'function') this.ui.updateTabContainer();
+			if (typeof this.ui.setPageVisible === 'function') this.ui.setPageVisible(false);
+			this.graph.setGridEnabled(true);
+			this.applyCanvasTheme(this.canvasThemeId, true);
+			this.syncCreatePagesList();
+			this.showToast('Added ' + (page.getName() || 'New Blank Page'));
+		}
+	};
+
+	AnexWorkspaceController.prototype.syncCreatePagesList = function() {
+		if (!this.createBody) return;
+		var self = this;
+		var nav = this.createBody.querySelector('#anex-create-pages-nav');
+		var badge = this.createBody.querySelector('#anex-create-page-count');
+		var pages = (this.ui && Array.isArray(this.ui.pages)) ? this.ui.pages : [];
+		if (badge) badge.textContent = pages.length + (pages.length === 1 ? ' Page' : ' Pages');
+		if (!nav) return;
+		nav.innerHTML = '';
+		if (!pages.length) return;
+		pages.forEach(function(pg, idx) {
+			var pill = document.createElement('button');
+			pill.type = 'button';
+			pill.className = 'anex-filter-pill anex-page-pill' + (self.ui.currentPage === pg ? ' active' : '');
+			pill.textContent = pg.getName ? (pg.getName() || ('Page ' + (idx + 1))) : ('Page ' + (idx + 1));
+			pill.title = 'Switch to ' + pill.textContent;
+			pill.onclick = function() {
+				if (typeof self.ui.selectPage === 'function') {
+					self.ui.selectPage(pg);
+					setTimeout(function() {
+						if (self.ui.__anexStudioMounted && typeof self.ui.__anexStudioMounted.fitAndRecenter === 'function') {
+							self.ui.__anexStudioMounted.fitAndRecenter();
+						}
+						self.syncCreatePagesList();
+					}, 30);
+				}
+			};
+			nav.appendChild(pill);
+		});
+	};
+
+	AnexWorkspaceController.prototype.handleCreateProjectFiles = function(fileList) {
+		var self = this;
+		var files = Array.from(fileList || []);
+		if (!files.length) return;
+
+		var docPromises = [];
+		var otherFiles = [];
+		files.forEach(function(file) {
+			var lower = (file.name || '').toLowerCase();
+			var isDoc = /\.(md|markdown|txt|log)$/i.test(lower) || /^text\//i.test(file.type);
+			if (isDoc) {
+				docPromises.push(new Promise(function(resolve) {
+					var r = new FileReader();
+					r.onload = function() { resolve({ name: file.name, content: String(r.result || ''), size: file.size || 0 }); };
+					r.onerror = function() { resolve(null); };
+					r.readAsText(file);
+				}));
+			} else {
+				otherFiles.push(file);
+			}
+		});
+
+		if (otherFiles.length) {
+			this.handleUploadedFiles(otherFiles);
+		}
+		if (docPromises.length) {
+			Promise.all(docPromises).then(function(entries) {
+				var valid = entries.filter(function(e) { return e && e.content.trim().length > 0; });
+				if (valid.length) {
+					self.ingestProjectDocEntries(valid);
+				} else {
+					self.showToast('Uploaded .md / .txt file is empty');
+				}
+			});
+		}
+	};
+
+	AnexWorkspaceController.prototype.ingestProjectDocEntries = function(entries) {
+		var self = this;
+		(entries || []).forEach(function(entry) {
+			if (!entry || !entry.content) return;
+			var existingIdx = self.projectDocs.findIndex(function(d) { return d.name === entry.name; });
+			if (existingIdx >= 0) self.projectDocs[existingIdx] = entry;
+			else self.projectDocs.push(entry);
+		});
+		if (global.AnexSysDesign && typeof global.AnexSysDesign.analyzeProjectDocs === 'function') {
+			this.sysDesignPlan = global.AnexSysDesign.analyzeProjectDocs(this.projectDocs);
+		}
+		this.renderCreateDocsAndPlan();
+		this.showToast('Analyzed ' + this.projectDocs.length + ' doc(s) -> ' + (this.sysDesignPlan ? this.sysDesignPlan.pages.length : 0) + ' page flow ready');
+	};
+
+	AnexWorkspaceController.prototype.renderCreateDocsAndPlan = function() {
+		if (!this.createBody) return;
+		var self = this;
+		var docsBox = this.createBody.querySelector('#anex-create-docs-list');
+		var planBox = this.createBody.querySelector('#anex-create-plan-box');
+		var clearBtn = this.createBody.querySelector('#anex-create-clear-docs');
+
+		var hasDocs = this.projectDocs.length > 0;
+		this.createBody.querySelectorAll('[data-pstep]').forEach(function(el) {
+			var step = el.getAttribute('data-pstep');
+			el.classList.toggle('active', step === '1' || (hasDocs && step === '2'));
+		});
+
+		if (clearBtn) clearBtn.style.display = hasDocs ? 'inline-flex' : 'none';
+		if (!hasDocs) {
+			docsBox.style.display = 'none';
+			docsBox.innerHTML = '';
+			planBox.style.display = 'none';
+			planBox.innerHTML = '';
+			return;
+		}
+
+		docsBox.style.display = 'flex';
+		docsBox.innerHTML = '';
+		this.projectDocs.forEach(function(doc, idx) {
+			var info = (self.sysDesignPlan && self.sysDesignPlan.files && self.sysDesignPlan.files[idx]) || {};
+			var row = document.createElement('div');
+			row.className = 'anex-doc-chip';
+			row.innerHTML = [
+				'<div class="anex-doc-meta">',
+				'  <strong>' + escapeHtml(doc.name) + '</strong>',
+				'  <span>' + (info.sectionsCount || 1) + ' sections' + (info.mermaidCount ? (' • ' + info.mermaidCount + ' mermaid') : '') + (info.sqlCount ? (' • ' + info.sqlCount + ' SQL') : '') + '</span>',
+				'</div>'
+			].join('');
+			var rm = document.createElement('button');
+			rm.type = 'button';
+			rm.className = 'anex-icon-close';
+			rm.innerHTML = '&times;';
+			rm.title = 'Remove file';
+			rm.onclick = function() {
+				self.projectDocs.splice(idx, 1);
+				self.sysDesignPlan = (self.projectDocs.length && global.AnexSysDesign) ? global.AnexSysDesign.analyzeProjectDocs(self.projectDocs) : null;
+				self.renderCreateDocsAndPlan();
+			};
+			row.appendChild(rm);
+			docsBox.appendChild(row);
+		});
+
+		var plan = this.sysDesignPlan;
+		if (!plan || !plan.pages.length) {
+			planBox.style.display = 'none';
+			return;
+		}
+
+		planBox.style.display = 'flex';
+		var stats = plan.stats || {};
+		planBox.innerHTML = [
+			'<div class="anex-sec-title"><span>Allocated Pages (' + plan.pages.length + ')</span><span style="font-size:9.5px;color:#059669;text-transform:none;font-weight:700;">' + (stats.components || 0) + ' modules &bull; ' + (stats.workflows || 0) + ' flows</span></div>',
+			'<div id="anex-plan-pages-list" style="display:flex;flex-direction:column;gap:5px;"></div>',
+			'<div class="anex-filter-row" style="padding-top:2px;">',
+			'  <button type="button" class="anex-action-btn primary" style="flex:1" id="anex-create-generate-btn">' + tabIco('<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="currentColor" fill-opacity="0.28"/>', 12) + '<span>Generate Full Multi-Page Flow</span></button>',
+			'  <button type="button" class="anex-action-btn" id="anex-create-append-btn" title="Append generated pages after existing pages">+ Append</button>',
+			'</div>'
+		].join('');
+
+		var pagesListEl = planBox.querySelector('#anex-plan-pages-list');
+		plan.pages.forEach(function(p) {
+			var card = document.createElement('label');
+			card.className = 'anex-plan-row';
+			card.innerHTML = [
+				'<input type="checkbox" class="anex-plan-chk" data-pid="' + escapeHtml(p.id) + '" checked>',
+				'<div class="anex-plan-info">',
+				'  <div class="anex-plan-top"><strong>' + escapeHtml(p.name) + '</strong><span>' + p.nodes.length + ' nodes</span></div>',
+				'  <div class="anex-plan-sub">' + escapeHtml(p.summary) + '</div>',
+				'  <div class="anex-plan-src">From: ' + escapeHtml((p.sourceFiles || []).join(', ')) + '</div>',
+				'</div>'
+			].join('');
+			pagesListEl.appendChild(card);
+		});
+
+		var getSelectedPageIds = function() {
+			return Array.from(planBox.querySelectorAll('.anex-plan-chk:checked')).map(function(c) { return c.getAttribute('data-pid'); });
+		};
+
+		planBox.querySelector('#anex-create-generate-btn').onclick = function() {
+			self.generateSystemDesignDiagram(false, getSelectedPageIds());
+		};
+		planBox.querySelector('#anex-create-append-btn').onclick = function() {
+			self.generateSystemDesignDiagram(true, getSelectedPageIds());
+		};
+	};
+
+	AnexWorkspaceController.prototype.loadMultiPageXml = function(mxfileXml, title) {
+		var ui = this.ui;
+		var g = this.graph;
+		var studio = ui && ui.__anexStudioMounted;
+		if (g && g.isEditing && g.isEditing()) g.stopEditing(false);
+		if (studio) {
+			studio.exitAllModes();
+			studio.currentShareId = null;
+		}
+		if (ui && typeof ui.setFileData === 'function' && /^\s*<mxfile\b/i.test(mxfileXml)) {
+			ui.setFileData(mxfileXml);
+			if (typeof ui.setTabContainerVisible === 'function') ui.setTabContainerVisible(true, false);
+			if (typeof ui.updateTabContainer === 'function') ui.updateTabContainer();
+		} else {
+			this.openXmlDiagram(mxfileXml, title);
+		}
+		if (title && ui.editor && typeof ui.editor.setFilename === 'function') {
+			ui.editor.setFilename(title.replace(/\.(anexdraw|drawio)$/i, '') + '.anexdraw');
+		}
+		if (typeof ui.setPageVisible === 'function') ui.setPageVisible(false);
+		g.setGridEnabled(true);
+		this.applyCanvasTheme(this.canvasThemeId, true);
+		if (studio && typeof studio.applyFlowSettings === 'function') studio.applyFlowSettings();
+		if (studio && typeof studio.fitAndRecenter === 'function') {
+			studio.fitAndRecenter();
+		} else if (typeof global.__anexRecenterAndFit === 'function') {
+			global.__anexRecenterAndFit(g);
+		}
+		if (studio && typeof studio.saveToRecentHistory === 'function') {
+			studio.saveToRecentHistory(title || 'System Design', mxfileXml);
+		}
+		this.syncEmptyHeroVisibility();
+		this.syncCreatePagesList();
+	};
+
+	AnexWorkspaceController.prototype.generateSystemDesignDiagram = function(appendMode, selectedIds) {
+		if (!this.sysDesignPlan || !global.AnexSysDesign) return;
+		var ids = Array.isArray(selectedIds) && selectedIds.length ? selectedIds : this.sysDesignPlan.pages.map(function(p) { return p.id; });
+		if (!ids.length) {
+			this.showToast('Select at least one page in the plan');
+			return;
+		}
+		var newXml = global.AnexSysDesign.buildMxFileXml(this.sysDesignPlan, ids);
+		var finalXml = newXml;
+		var targetIndex = 0;
+
+		if (appendMode && this.ui && typeof this.ui.getFileData === 'function' && this.ui.pages && this.ui.pages.length > 0) {
+			try {
+				var existingXml = this.ui.getFileData(true);
+				var existingDoc = global.mxUtils.parseXml(existingXml);
+				var newDoc = global.mxUtils.parseXml(newXml);
+				var existingRoot = existingDoc && existingDoc.documentElement;
+				var newDiagrams = newDoc && newDoc.documentElement ? Array.from(newDoc.documentElement.getElementsByTagName('diagram')) : [];
+				if (existingRoot && existingRoot.nodeName === 'mxfile' && newDiagrams.length) {
+					targetIndex = this.ui.pages.length;
+					var suffix = '_' + Date.now().toString(36);
+					newDiagrams.forEach(function(dNode) {
+						var imported = existingDoc.importNode(dNode, true);
+						imported.setAttribute('id', (imported.getAttribute('id') || 'pg') + suffix);
+						existingRoot.appendChild(imported);
+					});
+					finalXml = global.mxUtils.getXml(existingRoot);
+				}
+			} catch (e) {}
+		}
+
+		this.loadMultiPageXml(finalXml, this.sysDesignPlan.projectTitle || 'System Design');
+		if (appendMode && this.ui && this.ui.pages && this.ui.pages[targetIndex] && typeof this.ui.selectPage === 'function') {
+			this.ui.selectPage(this.ui.pages[targetIndex]);
+			var studio = this.ui.__anexStudioMounted;
+			if (studio && typeof studio.fitAndRecenter === 'function') studio.fitAndRecenter();
+			this.syncCreatePagesList();
+		}
+		if (this.createBody) {
+			this.createBody.querySelectorAll('[data-pstep]').forEach(function(el) { el.classList.add('active'); });
+		}
+		this.showToast('Generated ' + ids.length + '-page detailed System Design flow!');
 	};
 
 	// --- 1. Elements Quick-Add Strip ---
@@ -1693,7 +2162,9 @@
 			};
 		});
 		body.querySelector('#anex-recent-save-now').onclick = function() {
-			var xml = global.mxUtils.getXml(self.ui.editor.getGraphXml());
+			var xml = (self.ui.__anexStudioMounted && typeof self.ui.__anexStudioMounted.getXmlString === 'function')
+				? self.ui.__anexStudioMounted.getXmlString()
+				: global.mxUtils.getXml(self.ui.editor.getGraphXml());
 			var nameInput = body.querySelector('#anex-recent-snap-name');
 			var customTitle = nameInput && nameInput.value ? nameInput.value.trim() : '';
 			var title = customTitle || (self.ui.getBaseFilename ? self.ui.getBaseFilename(false) : 'AnexDRAW Diagram') || 'AnexDRAW Diagram';
@@ -1874,9 +2345,9 @@
 			'<div class="anex-upload-drop" id="anex-upload-drop">',
 			'  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="#0EA5E9" fill-opacity="0.16"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
 			'  <div style="font-size:12px;font-weight:700;">Upload from Computer</div>',
-			'  <div style="font-size:10px;color:#64748B;">PNG, JPG, SVG, WebP &bull; Opens Left Edit Image Tools</div>',
+			'  <div style="font-size:10px;color:#64748B;">PNG, JPG, SVG, WebP, .anexdraw (or .md / .txt for System Design)</div>',
 			'  <button type="button" class="anex-action-btn primary" id="anex-upload-choose">' + tabIco('<path d="M12 4v12M7 9l5-5 5 5"/>', 11) + '<span>Choose Local Files</span></button>',
-			'  <input type="file" id="anex-upload-input" multiple accept="image/*,.svg,.anexdraw,.drawio,.xml" style="display:none;">',
+			'  <input type="file" id="anex-upload-input" multiple accept="image/*,.svg,.anexdraw,.drawio,.xml,.md,.markdown,.txt" style="display:none;">',
 			'</div>',
 			'<div class="anex-glass-card">',
 			'  <div class="anex-sec-title"><span>Default Icons &amp; Badges</span><label style="font-size:9.5px;color:#475569;text-transform:none;font-weight:600;display:flex;align-items:center;gap:4px;"><input type="checkbox" id="anex-upload-framed">Framed</label></div>',
@@ -1984,13 +2455,17 @@
 
 	AnexWorkspaceController.prototype.handleUploadedFiles = function(fileList) {
 		var self = this;
+		var docFiles = [];
 		Array.from(fileList).forEach(function(file) {
 			var name = file.name || 'asset';
 			var lower = name.toLowerCase();
+			var isDoc = /\.(md|markdown|txt|log)$/i.test(lower);
 			var isDiagram = /\.(anexdraw|drawio|xml)$/i.test(lower);
 			var isImage = /^image\//i.test(file.type) || /\.(png|jpe?g|gif|webp|svg)$/i.test(lower);
 
-			if (isDiagram) {
+			if (isDoc) {
+				docFiles.push(file);
+			} else if (isDiagram) {
 				var readerTxt = new FileReader();
 				readerTxt.onload = function() {
 					var xml = String(readerTxt.result || '');
@@ -2029,6 +2504,10 @@
 				self.showToast('Unsupported file: ' + name);
 			}
 		});
+		if (docFiles.length) {
+			this.openTab('create');
+			this.handleCreateProjectFiles(docFiles);
+		}
 	};
 
 	AnexWorkspaceController.prototype.insertUploadedImage = function(entry) {
@@ -3015,9 +3494,10 @@
 			'  <span class="anex-hero-title">Start Designing in AnexDRAW Studio</span>',
 			'  <button type="button" class="anex-icon-close" id="anex-hero-close" title="Hide quick start">&times;</button>',
 			'</div>',
-			'<div style="font-size:11.5px;color:#475569;text-align:center;">Drag shapes from <b>Elements</b>, upload images in <b>Upload</b>, or launch a 1-click starter below:</div>',
+			'<div style="font-size:11.5px;color:#475569;text-align:center;">Use <b>Create (+)</b> for Blank Page or <b>.md / .txt</b> System Design, drag shapes in <b>Elements</b>, or launch below:</div>',
 			'<div class="anex-hero-actions">',
-			'  <button type="button" class="anex-action-btn primary" id="anex-hero-starter">+ Starter Flow</button>',
+			'  <button type="button" class="anex-action-btn primary" id="anex-hero-upload-md">+ Upload .md / .txt Flow</button>',
+			'  <button type="button" class="anex-action-btn" id="anex-hero-starter">+ Starter Flow</button>',
 			'  <button type="button" class="anex-action-btn" id="anex-hero-node">+ Add Box</button>',
 			'  <button type="button" class="anex-action-btn" id="anex-hero-tpl">Browse Templates</button>',
 			'  <button type="button" class="anex-action-btn" id="anex-hero-guide">? Quick Guide</button>',
@@ -3029,6 +3509,11 @@
 		hero.querySelector('#anex-hero-close').onclick = function() {
 			self.heroDismissed = true;
 			hero.style.display = 'none';
+		};
+		hero.querySelector('#anex-hero-upload-md').onclick = function() {
+			self.openTab('create');
+			var docIn = self.createBody && self.createBody.querySelector('#anex-create-docs-input');
+			if (docIn) docIn.click();
 		};
 		hero.querySelector('#anex-hero-starter').onclick = function() {
 			if (self.ui.__anexStudioMounted) {
@@ -3174,7 +3659,16 @@
 
 		g.getModel().addListener(global.mxEvent.CHANGE, function() {
 			self.syncEmptyHeroVisibility();
+			self.syncCreatePagesList();
 		});
+		if (this.ui && this.ui.editor && typeof this.ui.editor.addListener === 'function') {
+			this.ui.editor.addListener('pageSelected', function() {
+				setTimeout(function() { self.syncCreatePagesList(); }, 15);
+			});
+			this.ui.editor.addListener('resetGraphView', function() {
+				setTimeout(function() { self.syncCreatePagesList(); }, 15);
+			});
+		}
 
 		window.addEventListener('keydown', function(e) {
 			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
