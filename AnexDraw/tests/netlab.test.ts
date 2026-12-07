@@ -71,10 +71,13 @@ describe('AnexNetLab utilities', () => {
 
     const curated = catalog.getCuratedGroups();
     const sampleItems = curated.flatMap((g) => g.items).filter((i) => i.kind === 'sample');
-    expect(sampleItems.length).toBe(35);
+    expect(sampleItems.length).toBe(43);
     for (const item of sampleItems) {
       expect(fs.existsSync(path.resolve(process.cwd(), 'webapp', item.file || ''))).toBe(true);
     }
+    const studyGroup = curated.find((g) => g.id === 'student-study-pack');
+    expect(studyGroup).toBeDefined();
+    expect(studyGroup!.items.length).toBeGreaterThanOrEqual(8);
 
     const indexXml = fs.readFileSync(path.resolve(process.cwd(), 'webapp/templates/index.xml'), 'utf8');
     const builtinGroups = catalog.parseTemplatesIndexXml(indexXml);

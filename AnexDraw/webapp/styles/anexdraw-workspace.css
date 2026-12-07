@@ -278,7 +278,7 @@ body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
 .anex-rail-item.active .anex-ico-hand,
 .anex-drawer-pane.active .anex-pane-hdr-icon .anex-ico-hand {
 	transform: rotate(-35deg);
-}
+}  
 
 .anex-rail-item:hover .anex-ico-upload-arrow,
 .anex-rail-item.active .anex-ico-upload-arrow,
@@ -477,6 +477,24 @@ body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
 }
 
 /* Native Draw.io Sidebar & Moved Format Panel docked seamlessly inside Left Drawer */
+.anex-edit-scroll .geSidebarContainer.geFormatContainer {
+	position: relative !important;
+	top: auto !important;
+	left: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	flex: 0 0 auto !important;
+	height: auto !important;
+	min-height: 0 !important;
+	border: none !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	display: block !important;
+	overflow: visible !important;
+}
+
 .anex-drawer-pane > .geSidebarContainer {
 	position: relative !important;
 	top: auto !important;
@@ -589,6 +607,11 @@ body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
 }
 
 /* Edit Live Selection & Quick Swatch Bar */
+.anex-edit-scroll {
+	padding: 0 !important;
+	gap: 0 !important;
+}
+
 .anex-edit-quick-wrap {
 	flex: 0 0 auto;
 	padding: 9px 10px;
@@ -842,6 +865,17 @@ body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
 	font-weight: 500;
 	color: var(--anex-ink);
 	padding: 2px 0;
+}
+
+.anex-common-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 5px;
+}
+
+.anex-common-grid .anex-action-btn {
+	min-width: 0;
+	padding: 0 5px;
 }
 
 .anex-mini-btn-row {
@@ -1269,6 +1303,269 @@ body.geEditor.anex-left-active > .geSidebarContainer.geFormatContainer {
 	font-family: monospace;
 	font-size: 10px;
 	font-weight: 700;
+}
+
+/* Smooth transition upgrades across workspace elements */
+.anex-glass-card,
+.anex-tpl-group,
+.anex-filter-pill,
+.anex-quick-block,
+.anex-style-chip,
+.anex-layout-tile,
+.anex-tpl-row-wrap {
+	transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-edit-img-card {
+	border-color: rgba(14, 165, 233, 0.38);
+	background: linear-gradient(145deg, rgba(240, 249, 255, 0.96) 0%, rgba(245, 243, 255, 0.94) 100%);
+}
+
+/* Left Image Studio */
+.anex-img-studio {
+	gap: 7px;
+	border-color: rgba(14, 165, 233, 0.38);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(240, 249, 255, 0.94) 100%);
+	animation: anexPaneSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-img-stage {
+	position: relative;
+	width: 100%;
+	height: 128px;
+	border-radius: 11px;
+	border: 1px solid rgba(148, 163, 184, 0.32);
+	background-color: #F8FAFC;
+	background-image:
+		linear-gradient(45deg, rgba(148, 163, 184, 0.16) 25%, transparent 25%),
+		linear-gradient(-45deg, rgba(148, 163, 184, 0.16) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.16) 75%),
+		linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.16) 75%);
+	background-size: 16px 16px;
+	background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 6px;
+	box-sizing: border-box;
+	overflow: hidden;
+	cursor: crosshair;
+}
+
+#anex-img-preview-canvas {
+	max-width: 100%;
+	max-height: 100px;
+	object-fit: contain;
+	border-radius: 4px;
+	filter: drop-shadow(0 4px 10px rgba(15, 23, 42, 0.14));
+}
+
+.anex-img-stage-hud {
+	position: absolute;
+	left: 6px;
+	right: 6px;
+	bottom: 5px;
+	padding: 2px 7px;
+	border-radius: 7px;
+	background: rgba(255, 255, 255, 0.88);
+	backdrop-filter: blur(8px);
+	border: 1px solid rgba(148, 163, 184, 0.24);
+	font-size: 9.5px;
+	font-weight: 600;
+	color: #334155;
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	pointer-events: none;
+}
+
+#anex-img-pick-swatch {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	border: 1px solid rgba(15, 23, 42, 0.28);
+	flex-shrink: 0;
+}
+
+.anex-img-subbox {
+	padding: 7px 8px;
+	border-radius: 10px;
+	background: rgba(248, 250, 252, 0.86);
+	border: 1px solid rgba(148, 163, 184, 0.22);
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+}
+
+.anex-slider-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 10px;
+	color: #475569;
+}
+
+.anex-slider-row > span:first-child {
+	width: 52px;
+	flex-shrink: 0;
+	font-weight: 600;
+}
+
+.anex-slider-row input[type="range"] {
+	flex: 1;
+	min-width: 0;
+	accent-color: #0284C7;
+	height: 4px;
+	cursor: pointer;
+}
+
+.anex-slider-row > strong {
+	width: 30px;
+	text-align: right;
+	font-size: 10px;
+	color: #0284C7;
+	font-weight: 700;
+}
+
+.anex-chk-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	padding: 2px 6px;
+	border-radius: 999px;
+	border: 1px solid rgba(148, 163, 184, 0.28);
+	background: #FFFFFF;
+	font-size: 9.5px;
+	font-weight: 600;
+	color: #334155;
+	cursor: pointer;
+}
+
+.anex-img-palette-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: 10px;
+	font-weight: 600;
+	color: #475569;
+	padding-top: 2px;
+}
+
+.anex-img-pal-dot {
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	border: 1.5px solid #FFFFFF;
+	box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.12);
+	cursor: pointer;
+	padding: 0;
+	transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.anex-img-pal-dot:hover {
+	transform: scale(1.22);
+}
+
+.anex-thumb-ins {
+	position: absolute;
+	left: 5px;
+	top: 5px;
+	padding: 2px 6px;
+	border-radius: 6px;
+	border: 1px solid rgba(2, 132, 199, 0.35);
+	background: rgba(255, 255, 255, 0.94);
+	color: #0284C7;
+	font-size: 9px;
+	font-weight: 700;
+	cursor: pointer;
+	opacity: 0;
+	transform: translateY(-2px);
+	transition: opacity 0.16s ease, transform 0.16s ease;
+}
+
+.anex-upload-thumb:hover .anex-thumb-ins {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Quick Command Palette (Ctrl+K) */
+#anex-cmd-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 10060;
+	display: none;
+	align-items: flex-start;
+	justify-content: center;
+	padding-top: 12vh;
+	background: rgba(15, 23, 42, 0.24);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	color-scheme: light;
+}
+
+#anex-cmd-modal {
+	width: 520px;
+	max-width: 92vw;
+	border-radius: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.96);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 248, 255, 0.96) 100%);
+	box-shadow: 0 28px 72px rgba(15, 23, 42, 0.22), 0 0 28px rgba(14, 165, 233, 0.14), inset 0 1.5px 0 #FFFFFF;
+	overflow: hidden;
+	animation: anexHeroPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-cmd-input-wrap {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding: 12px 14px;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+	background: rgba(255, 255, 255, 0.96);
+}
+
+#anex-cmd-input {
+	flex: 1;
+	border: none !important;
+	box-shadow: none !important;
+	background: transparent !important;
+	font-size: 13px;
+	font-weight: 500;
+	color: #0F172A !important;
+	outline: none;
+}
+
+#anex-cmd-results {
+	max-height: 330px;
+	overflow-y: auto;
+	padding: 6px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.anex-cmd-row {
+	width: 100%;
+	padding: 8px 10px;
+	border: none;
+	border-radius: 10px;
+	background: transparent;
+	color: #0F172A;
+	font-size: 12px;
+	font-weight: 600;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	text-align: left;
+	cursor: pointer;
+	transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.anex-cmd-row:hover,
+.anex-cmd-row.active {
+	background: linear-gradient(90deg, rgba(14, 165, 233, 0.12) 0%, rgba(99, 102, 241, 0.10) 100%);
+	color: #0369A1;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -15,7 +15,7 @@
 		this.darkStyleState = { active: false, snapshots: [] };
 		this.minimapCollapsed = false;
 		this.outline = null;
-		this.activeTab = 'cidr';
+		this.activeTab = 'build';
 		this.autosaveTimer = null;
 		this.suppressAutosave = false;
 		this.currentShareId = null;
@@ -105,13 +105,19 @@
 		if (!btn) return;
 		var isStyled = Boolean(this.darkStyleState && this.darkStyleState.active);
 		btn.classList.toggle('active', isStyled);
-		if (isStyled) {
-			btn.innerHTML = '&#8617; Restore Original';
-			btn.title = 'Click to return shapes back to their previous original style';
+		var lbl = btn.querySelector('.anex-dock-expand-lbl');
+		var ico = btn.querySelector('.anex-dock-ico');
+		if (lbl && ico) {
+			ico.innerHTML = isStyled
+				? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>'
+				: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z" fill="currentColor" fill-opacity="0.22"/></svg>';
+			lbl.textContent = isStyled ? 'Restore Style' : 'Light Glass';
 		} else {
-			btn.innerHTML = '&#10024; Light Glass';
-			btn.title = 'Apply AnexGATE Light Glass style to selected or all shapes';
+			btn.innerHTML = isStyled ? '&#8617; Restore Original' : '&#10024; Light Glass';
 		}
+		btn.title = isStyled
+			? 'Click to return shapes back to their previous original style'
+			: 'Apply AnexGATE Light Glass style to selected or all shapes';
 		this.syncPositions();
 	};
 
@@ -566,29 +572,32 @@
 	AnexStudioController.prototype.buildUI = function() {
 		var self = this;
 
-		// Bottom Floating Dock
+		// Bottom Floating Dock (Minimal icons at rest, expands smoothly per hovered option)
 		var dock = document.createElement('div');
 		dock.id = 'anex-studio-dock';
 		dock.innerHTML = [
-			'<div class="anex-dock-group">',
-			'  <button type="button" class="anex-pill-btn active" id="anex-flow-toggle" title="Pause or Resume line animation">&#9654; Flow</button>',
-			'  <select class="anex-pill-select" id="anex-flow-speed" title="Packet flow speed">',
-			'    <option value="1200">Slow</option>',
-			'    <option value="500" selected>Normal</option>',
-			'    <option value="200">Fast</option>',
-			'  </select>',
-			'  <select class="anex-pill-select" id="anex-flow-type" title="Animation style">',
-			'    <option value="dash" selected>Dash</option>',
-			'    <option value="dot">Dot</option>',
-			'    <option value="ring">Ring</option>',
-			'  </select>',
+			'<div class="anex-dock-group anex-dock-hoverable" id="anex-flow-group">',
+			'  <button type="button" class="anex-pill-btn anex-dock-btn active" id="anex-flow-toggle" title="Pause or Resume line animation"><span class="anex-dock-ico">&#9654;</span><span class="anex-dock-label">Flow</span></button>',
+			'  <div class="anex-dock-extra">',
+			'    <select class="anex-pill-select" id="anex-flow-speed" title="Packet flow speed">',
+			'      <option value="1200">Slow</option>',
+			'      <option value="500" selected>Normal</option>',
+			'      <option value="200">Fast</option>',
+			'    </select>',
+			'    <select class="anex-pill-select" id="anex-flow-type" title="Animation style">',
+			'      <option value="dash" selected>Dash</option>',
+			'      <option value="dot">Dot</option>',
+			'      <option value="ring">Ring</option>',
+			'    </select>',
+			'  </div>',
 			'</div>',
 			'<span class="anex-dock-sep"></span>',
-			'<button type="button" class="anex-pill-btn accent-emerald" id="anex-walk-btn" title="Step-by-step packet walkthrough">&#127916; Walkthrough</button>',
-			'<button type="button" class="anex-pill-btn accent-amber" id="anex-quiz-btn" title="Hide labels to test yourself">&#127891; Quiz</button>',
-			'<button type="button" class="anex-pill-btn" id="anex-dark-btn" title="Apply Light Glass style to selected or all shapes">&#10024; Light Glass</button>',
+			'<button type="button" class="anex-pill-btn anex-dock-btn anex-dock-hover-pill accent-emerald" id="anex-walk-btn" title="Step-by-step packet walkthrough"><span class="anex-dock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" fill-opacity="0.24"/></svg></span><span class="anex-dock-expand-lbl">Walkthrough</span></button>',
+			'<button type="button" class="anex-pill-btn anex-dock-btn anex-dock-hover-pill accent-amber" id="anex-quiz-btn" title="Hide labels to test yourself"><span class="anex-dock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="currentColor" fill-opacity="0.18"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span><span class="anex-dock-expand-lbl">Quiz</span></button>',
+			'<button type="button" class="anex-pill-btn anex-dock-btn anex-dock-hover-pill" id="anex-dark-btn" title="Apply Light Glass style to selected or all shapes"><span class="anex-dock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z" fill="currentColor" fill-opacity="0.22"/></svg></span><span class="anex-dock-expand-lbl">Light Glass</span></button>',
 			'<span class="anex-dock-sep"></span>',
-			'<button type="button" class="anex-pill-btn" id="anex-tools-btn" title="CIDR, Topology Builder, Export & Share">&#9881; Lab Tools</button>'
+			'<button type="button" class="anex-pill-btn anex-dock-btn anex-dock-hover-pill" id="anex-tools-btn" title="CIDR, Topology Builder, Export & Share"><span class="anex-dock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.3A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.7L14 8.5V3"/></svg></span><span class="anex-dock-expand-lbl">Lab Tools</span></button>',
+			'<button type="button" class="anex-pill-btn anex-dock-btn anex-dock-hover-pill" id="anex-cmd-btn" title="Quick Command & Search (Ctrl+K)"><span class="anex-dock-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></span><span class="anex-dock-expand-lbl">Quick Find</span></button>'
 		].join('');
 		document.body.appendChild(dock);
 		this.dockEl = dock;
@@ -606,12 +615,12 @@
 		var miniWrap = document.createElement('div');
 		miniWrap.id = 'anex-minimap-wrap';
 		miniWrap.innerHTML = [
-			'<div id="anex-minimap-canvas"></div>',
+			'<div id="anex-minimap-canvas"><span id="anex-minimap-empty">Canvas Overview</span></div>',
 			'<div class="anex-zoom-bar">',
 			'  <button type="button" class="anex-pill-btn" id="anex-zoom-out" title="Zoom Out">-</button>',
 			'  <button type="button" class="anex-pill-btn" id="anex-zoom-pct" title="Reset 100%">100%</button>',
 			'  <button type="button" class="anex-pill-btn" id="anex-zoom-in" title="Zoom In">+</button>',
-			'  <button type="button" class="anex-pill-btn" id="anex-zoom-fit" title="Fit Diagram">Fit</button>',
+			'  <button type="button" class="anex-pill-btn" id="anex-zoom-fit" title="Fit &amp; Recenter All Elements">Fit</button>',
 			'  <button type="button" class="anex-pill-btn" id="anex-minimap-toggle" title="Toggle Minimap">Map</button>',
 			'</div>'
 		].join('');
@@ -625,13 +634,13 @@
 		panel.id = 'anex-studio-panel';
 		panel.innerHTML = [
 			'<div class="anex-panel-hdr">',
-			'  <div class="anex-panel-title">&#128736; AnexDRAW Student &amp; Network Lab Tools</div>',
+			'  <div class="anex-panel-title">&#128736; AnexDRAW Creative &amp; Study Lab</div>',
 			'  <button type="button" class="anex-icon-close" id="anex-panel-close">&times;</button>',
 			'</div>',
 			'<div class="anex-tabs">',
-			'  <button type="button" class="anex-tab-btn active" data-tab="cidr">CIDR &amp; Ports</button>',
-			'  <button type="button" class="anex-tab-btn" data-tab="topo">Auto Topology</button>',
-			'  <button type="button" class="anex-tab-btn" data-tab="export">Light Export</button>',
+			'  <button type="button" class="anex-tab-btn active" data-tab="build">Smart Build</button>',
+			'  <button type="button" class="anex-tab-btn" data-tab="study">Quiz &amp; Present</button>',
+			'  <button type="button" class="anex-tab-btn" data-tab="export">Export</button>',
 			'  <button type="button" class="anex-tab-btn" data-tab="share">Save &amp; Share</button>',
 			'</div>',
 			'<div class="anex-panel-body" id="anex-panel-body"></div>'
@@ -685,6 +694,13 @@
 			if (!open) self.renderTabContent();
 			self.syncPositions();
 		};
+		var cmdBtn = document.getElementById('anex-cmd-btn');
+		if (cmdBtn) {
+			cmdBtn.onclick = function() {
+				var ws = self.ui && self.ui.__anexWorkspaceMounted;
+				if (ws && typeof ws.openCommandPalette === 'function') ws.openCommandPalette();
+			};
+		}
 		document.getElementById('anex-panel-close').onclick = function() {
 			panel.style.display = 'none';
 			document.getElementById('anex-tools-btn').classList.remove('active');
@@ -704,11 +720,14 @@
 		document.getElementById('anex-zoom-out').onclick = function() { self.graph.zoomOut(); };
 		document.getElementById('anex-zoom-in').onclick = function() { self.graph.zoomIn(); };
 		document.getElementById('anex-zoom-pct').onclick = function() { self.graph.zoomTo(1); };
-		document.getElementById('anex-zoom-fit').onclick = function() { self.graph.fit(90, false, 0, true, false, false); };
+		document.getElementById('anex-zoom-fit').onclick = function() { self.fitAndRecenter(); };
 		document.getElementById('anex-minimap-toggle').onclick = function() {
 			self.minimapCollapsed = !self.minimapCollapsed;
 			self.minimapCanvas.style.display = self.minimapCollapsed ? 'none' : 'block';
 			document.getElementById('anex-minimap-toggle').classList.toggle('active', !self.minimapCollapsed);
+			if (!self.minimapCollapsed && self.outline) {
+				setTimeout(function() { self.outline.update(true); }, 30);
+			}
 			self.syncPositions();
 		};
 		document.getElementById('anex-minimap-toggle').classList.add('active');
@@ -721,7 +740,9 @@
 		var toggleBtn = document.getElementById('anex-flow-toggle');
 		if (!toggleBtn) return;
 		toggleBtn.classList.toggle('active', this.flowEnabled);
-		toggleBtn.innerHTML = this.flowEnabled ? '&#9654; Flow' : '&#9208; Flow';
+		var ico = toggleBtn.querySelector('.anex-dock-ico');
+		if (ico) ico.innerHTML = this.flowEnabled ? '&#9654;' : '&#9208;';
+		else toggleBtn.innerHTML = this.flowEnabled ? '&#9654; Flow' : '&#9208; Flow';
 	};
 
 	AnexStudioController.prototype.updateModeButtons = function() {
@@ -794,7 +815,7 @@
 
 	// --- Tab Panels ---
 	AnexStudioController.prototype.openTab = function(tabName) {
-		this.activeTab = tabName || 'cidr';
+		this.activeTab = tabName || 'build';
 		if (this.ui && this.ui.__anexWorkspaceMounted) {
 			this.ui.__anexWorkspaceMounted.openTab('lab', this.activeTab);
 			var tb = document.getElementById('anex-tools-btn');
@@ -814,131 +835,130 @@
 	};
 
 	AnexStudioController.prototype.renderTabContent = function() {
-		if (this.activeTab === 'cidr') return this.renderCidrTab();
-		if (this.activeTab === 'topo') return this.renderTopologyTab();
+		if (this.activeTab === 'build' || this.activeTab === 'cidr' || this.activeTab === 'topo') return this.renderSmartBuildTab();
+		if (this.activeTab === 'study') return this.renderStudyTab();
 		if (this.activeTab === 'export') return this.renderExportTab();
 		return this.renderShareTab();
 	};
 
-	AnexStudioController.prototype.renderCidrTab = function() {
+	AnexStudioController.prototype.renderSmartBuildTab = function() {
 		var self = this;
+		var presets = {
+			study: 'Topic Concept -> Key Formulas -> Solved Examples -> Practice Quiz',
+			workflow: 'Idea Brief -> Design Draft -> Team Review, QA Test -> Publish',
+			decision: 'Start -> Check Criteria -> Option A, Option B -> Summary Result',
+			app: 'User Browser -> API Service -> Core Logic, Worker -> Database'
+		};
 		this.panelBody.innerHTML = [
 			'<div class="anex-card">',
-			'  <div class="anex-label">IPv4 Subnet / CIDR Calculator</div>',
-			'  <div class="anex-row">',
-			'    <input class="anex-input" id="anex-cidr-in" value="192.168.10.0/24" placeholder="e.g. 10.0.1.0/26">',
-			'    <button type="button" class="anex-btn" id="anex-cidr-apply">Apply Node</button>',
-			'  </div>',
-			'  <div class="anex-grid-2" id="anex-cidr-out"></div>',
+			'  <div class="anex-label">1-Click Flow Templates</div>',
+			'  <div class="anex-chip-grid" id="anex-universal-presets"></div>',
 			'</div>',
 			'<div class="anex-card">',
-			'  <div class="anex-label">Quick TCP/UDP Ports (Click to Append to Node)</div>',
-			'  <div class="anex-chip-grid" id="anex-port-chips"></div>',
-			'</div>'
-		].join('');
-
-		var input = document.getElementById('anex-cidr-in');
-		var out = document.getElementById('anex-cidr-out');
-		var updateCalc = function() {
-			var res = global.AnexNetLab.parseCidr(input.value);
-			if (res.error) {
-				out.innerHTML = '<div class="anex-kv" style="grid-column:span 2"><span>Error</span><strong style="color:#EF4444">' + escapeHtml(res.error) + '</strong></div>';
-				return null;
-			}
-			out.innerHTML = [
-				kvHtml('Network', res.network),
-				kvHtml('Mask', res.mask),
-				kvHtml('First Usable', res.firstHost),
-				kvHtml('Last Usable', res.lastHost),
-				kvHtml('Broadcast', res.broadcast),
-				kvHtml('Usable Hosts', res.usableHosts)
-			].join('');
-			return res;
-		};
-		input.oninput = updateCalc;
-		var currentCalc = updateCalc();
-
-		document.getElementById('anex-cidr-apply').onclick = function() {
-			currentCalc = updateCalc();
-			if (!currentCalc) return;
-			var sel = self.graph.getSelectionCell();
-			if (!sel) {
-				self.showToast('Select a router/subnet node first');
-				return;
-			}
-			var prev = String(sel.value || '').trim();
-			var block = currentCalc.cidr + '\nMask: ' + currentCalc.mask + '\nRange: ' + currentCalc.firstHost + ' - ' + currentCalc.lastHost;
-			self.graph.getModel().beginUpdate();
-			try {
-				self.graph.getModel().setValue(sel, prev ? (prev + '\n' + block) : block);
-			} finally {
-				self.graph.getModel().endUpdate();
-			}
-			self.showToast('Applied subnet info to selected node');
-		};
-
-		var chips = document.getElementById('anex-port-chips');
-		global.AnexNetLab.COMMON_PORTS.forEach(function(p) {
-			var chip = document.createElement('button');
-			chip.type = 'button';
-			chip.className = 'anex-chip';
-			chip.textContent = p.name + ' (' + p.port + ')';
-			chip.onclick = function() {
-				var sel = self.graph.getSelectionCell();
-				if (!sel) {
-					self.showToast('Select a node or line first');
-					return;
-				}
-				var cur = String(sel.value || '').trim();
-				var tag = p.name + ':' + p.port + '/' + p.proto;
-				self.graph.getModel().beginUpdate();
-				try {
-					self.graph.getModel().setValue(sel, cur ? (cur + ' [' + tag + ']') : tag);
-				} finally {
-					self.graph.getModel().endUpdate();
-				}
-				self.showToast('Inserted ' + tag);
-			};
-			chips.appendChild(chip);
-		});
-	};
-
-	AnexStudioController.prototype.renderTopologyTab = function() {
-		var self = this;
-		this.panelBody.innerHTML = [
-			'<div class="anex-card">',
-			'  <div class="anex-label">Quick Presets</div>',
-			'  <div class="anex-chip-grid" id="anex-topo-presets"></div>',
-			'</div>',
-			'<div class="anex-card">',
-			'  <div class="anex-label">Flow Syntax (Stage1 -&gt; Stage2, Branch -&gt; DB)</div>',
+			'  <div class="anex-label">Text to Diagram (Stage1 -&gt; Stage2, Split -&gt; Goal)</div>',
 			'  <textarea class="anex-textarea" id="anex-topo-input"></textarea>',
 			'  <div class="anex-row">',
-			'    <button type="button" class="anex-btn" id="anex-topo-build" style="flex:1">Generate Animated Topology</button>',
+			'    <button type="button" class="anex-btn" id="anex-topo-build" style="flex:1">Build Diagram on Canvas</button>',
 			'  </div>',
+			'</div>',
+			'<div class="anex-card">',
+			'  <div class="anex-label">Quick Status &amp; Note Badges (Append to Selected)</div>',
+			'  <div class="anex-chip-grid" id="anex-universal-tags"></div>',
 			'</div>'
 		].join('');
 
 		var ta = document.getElementById('anex-topo-input');
-		ta.value = global.AnexNetLab.TOPOLOGY_PRESETS.campus;
+		ta.value = presets.study;
 
-		var presetsBox = document.getElementById('anex-topo-presets');
+		var presetsBox = document.getElementById('anex-universal-presets');
 		[
-			{ id: 'campus', name: 'Campus LAN' },
-			{ id: 'cloud', name: 'Cloud WAF + LB' },
-			{ id: 'vpn', name: 'IPsec VPN' },
-			{ id: 'microservices', name: 'Microservices' }
+			{ id: 'study', name: 'Study Plan' },
+			{ id: 'workflow', name: 'Project Workflow' },
+			{ id: 'decision', name: 'Decision Tree' },
+			{ id: 'app', name: 'App System' }
 		].forEach(function(item) {
 			var b = document.createElement('button');
 			b.type = 'button';
 			b.className = 'anex-chip';
 			b.textContent = item.name;
-			b.onclick = function() { ta.value = global.AnexNetLab.TOPOLOGY_PRESETS[item.id]; };
+			b.onclick = function() { ta.value = presets[item.id]; };
 			presetsBox.appendChild(b);
 		});
 
 		document.getElementById('anex-topo-build').onclick = function() {
 			self.generateTopologyOnCanvas(ta.value);
+		};
+
+		var tagBox = document.getElementById('anex-universal-tags');
+		['Done', 'In Progress', 'Priority: High', 'Key Concept', 'Review', 'Step 1', 'Important', 'Verified'].forEach(function(tagText) {
+			var chip = document.createElement('button');
+			chip.type = 'button';
+			chip.className = 'anex-chip';
+			chip.textContent = '+ ' + tagText;
+			chip.onclick = function() {
+				var sel = self.graph.getSelectionCell();
+				if (!sel) {
+					self.showToast('Select any shape or connector on canvas first');
+					return;
+				}
+				var cur = String(sel.value || '').trim();
+				self.graph.getModel().beginUpdate();
+				try {
+					self.graph.getModel().setValue(sel, cur ? (cur + ' [' + tagText + ']') : tagText);
+				} finally {
+					self.graph.getModel().endUpdate();
+				}
+				self.showToast('Added [' + tagText + '] badge');
+			};
+			tagBox.appendChild(chip);
+		});
+	};
+
+	AnexStudioController.prototype.renderStudyTab = function() {
+		var self = this;
+		this.panelBody.innerHTML = [
+			'<div class="anex-card">',
+			'  <div class="anex-label">Self-Test Quiz Mode</div>',
+			'  <div style="font-size:11px;color:#475569;line-height:1.45;">Temporarily hides labels behind question marks so you can click items to test recall &amp; study.</div>',
+			'  <div class="anex-row">',
+			'    <button type="button" class="anex-btn" id="anex-lab-quiz-toggle" style="flex:1">' + (this.quizState.active ? 'Exit Quiz Mode' : 'Start Quiz Mode') + '</button>',
+			'    <button type="button" class="anex-btn secondary" id="anex-lab-quiz-rev">Reveal All</button>',
+			'  </div>',
+			'</div>',
+			'<div class="anex-card">',
+			'  <div class="anex-label">Step-by-Step Presentation</div>',
+			'  <div style="font-size:11px;color:#475569;line-height:1.45;">Spotlights connected nodes in sequence so anyone can follow the flow effortlessly.</div>',
+			'  <div class="anex-row">',
+			'    <button type="button" class="anex-btn" id="anex-lab-walk-toggle" style="flex:1">' + (this.walkState.active ? 'Stop Walkthrough' : 'Start Walkthrough') + '</button>',
+			'    <button type="button" class="anex-btn secondary" id="anex-lab-glass-btn">Light Glass All</button>',
+			'  </div>',
+			'</div>',
+			'<div class="anex-card">',
+			'  <div class="anex-label">Flow Line Animation</div>',
+			'  <div class="anex-row">',
+			'    <button type="button" class="anex-btn secondary" id="anex-lab-flow-tgl" style="flex:1">' + (this.flowEnabled ? 'Pause Motion' : 'Resume Motion') + '</button>',
+			'  </div>',
+			'</div>'
+		].join('');
+
+		document.getElementById('anex-lab-quiz-toggle').onclick = function() {
+			self.toggleQuizMode();
+			self.renderStudyTab();
+		};
+		document.getElementById('anex-lab-quiz-rev').onclick = function() {
+			self.revealAllQuiz();
+		};
+		document.getElementById('anex-lab-walk-toggle').onclick = function() {
+			self.toggleWalkthrough();
+			self.renderStudyTab();
+		};
+		document.getElementById('anex-lab-glass-btn').onclick = function() {
+			self.applyCyberDarkToSelection();
+		};
+		document.getElementById('anex-lab-flow-tgl').onclick = function() {
+			self.flowEnabled = !self.flowEnabled;
+			self.applyFlowSettings();
+			self.renderStudyTab();
 		};
 	};
 
@@ -1073,10 +1093,122 @@
 		};
 	};
 
+	AnexStudioController.prototype.fitAndRecenter = function() {
+		var g = this.graph;
+		if (!g) return;
+		var cells = g.getChildCells(g.getDefaultParent(), true, true);
+		if (cells && cells.length > 0) {
+			if (typeof global.__anexRecenterAndFit === 'function') {
+				global.__anexRecenterAndFit(g);
+			} else {
+				g.fit(96, false, 0, true, false, false);
+				g.view.setScale(Math.min(1.18, g.view.scale * 0.88));
+				var b = g.getGraphBounds();
+				var c = g.container;
+				if (b && c) {
+					c.scrollLeft = Math.max(0, b.x + b.width / 2 - c.clientWidth / 2);
+					c.scrollTop = Math.max(0, b.y + b.height / 2 - c.clientHeight / 2);
+				}
+			}
+		} else {
+			g.zoomTo(1);
+			if (g.container) {
+				g.container.scrollLeft = 0;
+				g.container.scrollTop = 0;
+			}
+			this.showToast('Canvas centered at 100%');
+		}
+		if (this.zoomPctBtn) {
+			this.zoomPctBtn.textContent = Math.round((g.view.scale || 1) * 100) + '%';
+		}
+		if (this.outline && typeof this.outline.update === 'function') {
+			var out = this.outline;
+			setTimeout(function() { out.update(true); }, 35);
+		}
+	};
+
+	AnexStudioController.prototype.syncMinimapEmptyState = function() {
+		var badge = document.getElementById('anex-minimap-empty');
+		if (!badge || !this.graph) return;
+		var cells = this.graph.getChildCells(this.graph.getDefaultParent(), true, true);
+		badge.style.display = (cells && cells.length > 0) ? 'none' : 'flex';
+	};
+
 	AnexStudioController.prototype.initMinimap = function() {
 		if (global.mxOutline && this.minimapCanvas) {
+			var self = this;
 			this.minimapCanvas.style.colorScheme = 'light';
-			this.outline = new global.mxOutline(this.graph, this.minimapCanvas);
+			var outline = new global.mxOutline(this.graph, this.minimapCanvas);
+			outline.border = 10;
+			outline.updateOnPan = true;
+
+			outline.getViewBox = function() {
+				var src = this.source;
+				var gb = src.getGraphBounds();
+				var c = src.container;
+				var vw = c ? (c.clientWidth || 960) : 960;
+				var vh = c ? (c.clientHeight || 640) : 640;
+				var vx = this.isScrolling() ? c.scrollLeft : -src.panDx;
+				var vy = this.isScrolling() ? c.scrollTop : -src.panDy;
+
+				var minX = vx;
+				var minY = vy;
+				var maxX = vx + vw;
+				var maxY = vy + vh;
+
+				if (gb && gb.width > 0 && gb.height > 0) {
+					minX = Math.min(minX, gb.x - 40);
+					minY = Math.min(minY, gb.y - 40);
+					maxX = Math.max(maxX, gb.x + gb.width + 40);
+					maxY = Math.max(maxY, gb.y + gb.height + 40);
+				}
+
+				var uW = Math.max(600, maxX - minX);
+				var uH = Math.max(360, maxY - minY);
+				var targetRatio = 200 / 112;
+				if (uW / uH < targetRatio) {
+					var newW = uH * targetRatio;
+					minX -= (newW - uW) / 2;
+					uW = newW;
+				} else {
+					var newH = uW / targetRatio;
+					minY -= (newH - uH) / 2;
+					uH = newH;
+				}
+				return new global.mxRectangle(Math.round(minX), Math.round(minY), Math.round(uW), Math.round(uH));
+			};
+
+			var origCreateSvg = outline.createSvg;
+			outline.createSvg = function() {
+				var svg = origCreateSvg.apply(this, arguments);
+				svg.style.overflow = 'hidden';
+				svg.style.borderRadius = '0px';
+				svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+				return svg;
+			};
+
+			var origCreateVp = outline.createViewport;
+			outline.createViewport = function() {
+				var vp = origCreateVp.apply(this, arguments);
+				vp.setAttribute('stroke', '#0284C7');
+				vp.setAttribute('fill', '#0EA5E9');
+				vp.setAttribute('fill-opacity', '0.13');
+				vp.setAttribute('stroke-width', '2');
+				vp.setAttribute('rx', '4');
+				return vp;
+			};
+
+			var origUpdate = outline.update;
+			outline.update = function(revalidate) {
+				self.syncMinimapEmptyState();
+				return origUpdate.call(this, revalidate);
+			};
+
+			this.outline = outline;
+			this.syncMinimapEmptyState();
+			setTimeout(function() {
+				outline.update(true);
+			}, 120);
 		}
 	};
 
@@ -1131,19 +1263,19 @@
 		var centerX = r.left + r.width / 2;
 
 		if (this.minimapWrap) {
-			this.minimapWrap.style.left = Math.max(r.left + 8, r.right - miniW - 12) + 'px';
-			this.minimapWrap.style.top = Math.max(r.top + 8, r.bottom - miniH - 12) + 'px';
+			this.minimapWrap.style.left = Math.max(r.left + 8, r.right - miniW - 14) + 'px';
+			this.minimapWrap.style.top = Math.max(r.top + 8, r.bottom - miniH - 18) + 'px';
 		}
 		if (this.dockEl) {
-			var maxDockRight = r.right - miniW - 22;
-			var desiredLeft = centerX - dockW / 2;
-			if (desiredLeft + dockW > maxDockRight) {
-				desiredLeft = Math.max(r.left + 10, maxDockRight - dockW);
-			}
-			this.dockEl.style.left = Math.max(r.left + 10, desiredLeft) + 'px';
-			this.dockEl.style.top = (r.bottom - 44) + 'px';
-			this.dockEl.style.transform = 'none';
-			this.dockEl.style.maxWidth = Math.max(260, r.width - miniW - 34) + 'px';
+			var availW = Math.max(220, r.width - miniW - 40);
+			var maxCenterX = r.right - miniW - 24 - Math.min(dockW / 2, availW / 2);
+			var desiredCenter = Math.min(centerX, maxCenterX);
+			var minCenter = r.left + 14 + Math.min(dockW / 2, availW / 2);
+			desiredCenter = Math.max(minCenter, desiredCenter);
+			this.dockEl.style.left = Math.round(desiredCenter) + 'px';
+			this.dockEl.style.top = (r.bottom - 76) + 'px';
+			this.dockEl.style.transform = 'translateX(-50%)';
+			this.dockEl.style.maxWidth = availW + 'px';
 		}
 		if (this.hudBanner && this.hudBanner.style.display === 'flex') {
 			this.hudBanner.style.left = centerX + 'px';

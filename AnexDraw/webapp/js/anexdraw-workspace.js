@@ -20,8 +20,8 @@
 		{ id: 'layout', label: 'Layout', desc: 'Auto-arrange, align, page size & canvas glow', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3.2" fill="currentColor" fill-opacity="0.1"/><rect class="anex-ico-card-back" x="5.5" y="5.5" width="13" height="4.5" rx="1.2" fill="currentColor" fill-opacity="0.28"/><rect x="5.5" y="12.5" width="5.5" height="6" rx="1.2" fill="currentColor" fill-opacity="0.2"/><rect x="13" y="12.5" width="5.5" height="6" rx="1.2" fill="currentColor" fill-opacity="0.2"/></svg>' },
 		{ id: 'templates', label: 'Templates', desc: '190+ starter diagrams, favorites & blueprints', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect class="anex-ico-card-back" x="3.5" y="5" width="12.5" height="15" rx="2.5" fill="currentColor" fill-opacity="0.16"/><rect x="7" y="3.5" width="12.5" height="15" rx="2.5" fill="currentColor" fill-opacity="0.22"/><path d="M10.5 8.5h5.5M10.5 12h4"/><path class="anex-ico-spark" d="M19.5 15l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z" fill="currentColor" fill-opacity="0.45"/></svg>' },
 		{ id: 'recent', label: 'Recent', desc: 'Snapshots, autosave history & cloud projects', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="12" r="5.5" stroke-dasharray="2 2.5" stroke-opacity="0.45"/><path class="anex-ico-hand" d="M12 7v5l3.5 2"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>' },
-		{ id: 'upload', label: 'Upload', desc: 'Images, brand badges, SVGs & .anexdraw files', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="currentColor" fill-opacity="0.16"/><g class="anex-ico-upload-arrow"><polyline points="17 8.5 12 3.5 7 8.5"/><line x1="12" y1="3.5" x2="12" y2="16"/></g></svg>' },
-		{ id: 'lab', label: 'Lab', desc: 'CIDR calculator, topology AI, export & share', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.3A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.7L14 8.5V3"/><path d="M6.8 15h10.4L18.5 17.5A2 2 0 0 1 16.7 20.5H7.3A2 2 0 0 1 5.5 17.5z" fill="currentColor" fill-opacity="0.28" stroke="none"/><circle class="anex-ico-bubble1" cx="10.5" cy="17.5" r="1.1" fill="currentColor"/><circle class="anex-ico-bubble2" cx="14" cy="15.5" r="0.95" fill="currentColor"/></svg>' }
+		{ id: 'upload', label: 'Upload', desc: 'Upload local images, icons, SVGs & .anexdraw files', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="currentColor" fill-opacity="0.16"/><g class="anex-ico-upload-arrow"><polyline points="17 8.5 12 3.5 7 8.5"/><line x1="12" y1="3.5" x2="12" y2="16"/></g></svg>' },
+		{ id: 'lab', label: 'Lab', desc: 'Smart builder, quiz & walkthrough, export & share', icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v5.5L5.2 17.3A2.4 2.4 0 0 0 7.3 21h9.4a2.4 2.4 0 0 0 2.1-3.7L14 8.5V3"/><path d="M6.8 15h10.4L18.5 17.5A2 2 0 0 1 16.7 20.5H7.3A2 2 0 0 1 5.5 17.5z" fill="currentColor" fill-opacity="0.28" stroke="none"/><circle class="anex-ico-bubble1" cx="10.5" cy="17.5" r="1.1" fill="currentColor"/><circle class="anex-ico-bubble2" cx="14" cy="15.5" r="0.95" fill="currentColor"/></svg>' }
 	];
 
 	var CANVAS_THEMES = [
@@ -87,6 +87,7 @@
 		this.uploadFilter = 'all';
 		this.uploadFramed = false;
 		this.templateCategory = 'all';
+		this.templateTagQuery = '';
 		this.templateQuery = '';
 		this.templateGroups = [];
 		this.allExpandedTemplates = false;
@@ -94,6 +95,8 @@
 		this.canvasThemeId = 'prism-ice';
 		this.copiedStyle = null;
 		this.heroDismissed = false;
+		this.studioImg = null;
+		this.studioRenderRaf = null;
 		this.uploads = toSafeJsonList(UPLOADS_KEY);
 		this.favTemplates = new Set(toSafeJsonList(FAV_TEMPLATES_KEY));
 
@@ -105,6 +108,7 @@
 		this.buildWorkspaceShell();
 		this.buildEmptyHero();
 		this.buildGuideModal();
+		this.buildCommandPalette();
 		this.adoptNativeSidebars();
 		this.hookEditorUi();
 		this.bindEvents();
@@ -259,7 +263,8 @@
 		}
 
 		if (this.ui.formatContainer && editPane) {
-			editPane.appendChild(this.ui.formatContainer);
+			var editScroll = this.editScrollEl || editPane;
+			editScroll.appendChild(this.ui.formatContainer);
 			this.ui.formatContainer.style.display = 'block';
 			this.ui.formatContainer.style.width = '100%';
 			this.ui.formatContainer.style.visibility = 'visible';
@@ -311,18 +316,17 @@
 					var act = ui.actions.get(name);
 					if (act) act.funct = function() { ui.toggleFormatPanel(); };
 				});
-				var shapesAct = ui.actions.get('shapes');
-				if (shapesAct) {
-					shapesAct.funct = function() {
-						if (self.activeTab === 'elements' && !self.collapsed) {
-							self.setCollapsed(true);
-						} else {
-							self.setCollapsed(false);
-							self.selectTab('elements');
-						}
-					};
-				}
+				// Keep native ui.actions.get('shapes') untouched so "+ More Shapes" opens MoreShapesDialog cleanly.
 			}
+			ui.toggleShapesPanel = function(visible) {
+				var show = visible != null ? Boolean(visible) : (self.collapsed || self.activeTab !== 'elements');
+				if (show) {
+					self.setCollapsed(false);
+					self.selectTab('elements');
+				} else {
+					self.setCollapsed(true);
+				}
+			};
 		}
 
 		var tplBtn = document.getElementById('anexdraw-practice-btn');
@@ -570,7 +574,7 @@
 		};
 	};
 
-	// --- 3. Edit Pane Enhancements (Moved Format Panel + Swatches + Format Painter + Actions) ---
+	// --- 3. Edit Pane Enhancements (Context-Aware: Elements, Text, Image Studio, Tables) ---
 	AnexWorkspaceController.prototype.buildEditControls = function() {
 		var self = this;
 		var pane = this.panes.edit;
@@ -590,26 +594,184 @@
 			hdr.appendChild(glassBtn);
 		}
 
+		var editScroll = document.createElement('div');
+		editScroll.className = 'anex-pane-scroll anex-edit-scroll';
+		this.editScrollEl = editScroll;
+
 		var quickWrap = document.createElement('div');
 		quickWrap.className = 'anex-edit-quick-wrap';
 		quickWrap.innerHTML = [
-			'<div class="anex-selection-banner" id="anex-edit-sel-banner"><span id="anex-edit-sel-txt">Click a shape on canvas to style</span></div>',
-			'<div class="anex-swatch-grid" id="anex-edit-swatches"></div>',
-			'<div class="anex-filter-row">',
-			'  <button type="button" class="anex-action-btn" style="flex:1;height:25px;font-size:10px;" id="anex-copy-style" title="Copy style from selected item">' + tabIco('<rect x="9" y="9" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', 11) + '<span>Copy</span></button>',
-			'  <button type="button" class="anex-action-btn" style="flex:1;height:25px;font-size:10px;" id="anex-paste-style" title="Apply copied style">' + tabIco('<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.2"/>', 11) + '<span>Paste</span></button>',
-			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-dup-sel" title="Duplicate selected">' + tabIco('<rect x="8" y="8" width="12" height="12" rx="2" fill="currentColor" fill-opacity="0.18"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', 11) + '<span>Dup</span></button>',
-			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-del-sel" title="Delete selected">' + tabIco('<polyline points="3 6 5 6 21 6"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>', 11) + '<span>Del</span></button>',
+			'<div class="anex-selection-banner" id="anex-edit-sel-banner"><span id="anex-edit-sel-txt">Click an element, text, image, or table to edit</span></div>',
+
+			// Context 0: Empty Selection Helper Card
+			'<div class="anex-glass-card" id="anex-edit-empty-card">',
+			'  <div class="anex-sec-title"><span>Nothing Selected</span></div>',
+			'  <div style="font-size:11px;color:#475569;line-height:1.45;">Click any item on the canvas to unlock its dedicated editor here: <b>Shapes</b>, <b>Text</b>, <b>Images (Remove BG &amp; Rotate)</b>, or <b>Tables</b>.</div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" style="flex:1;height:26px;" id="anex-edit-sel-all">Select All</button>',
+			'    <button type="button" class="anex-action-btn primary" style="flex:1;height:26px;" id="anex-edit-paste-fallback">Paste Clipboard</button>',
+			'  </div>',
 			'</div>',
-			'<div class="anex-filter-row">',
-			'  <button type="button" class="anex-filter-pill" id="anex-tgl-round">' + tabIco('<rect x="4" y="5" width="16" height="14" rx="5" fill="currentColor" fill-opacity="0.16"/>', 10) + '<span>Rounded</span></button>',
-			'  <button type="button" class="anex-filter-pill" id="anex-tgl-shadow">' + tabIco('<rect x="4" y="4" width="13" height="13" rx="2"/><path d="M9 17v3h10V10h-3" stroke-opacity="0.55"/>', 10) + '<span>Shadow</span></button>',
-			'  <button type="button" class="anex-filter-pill" id="anex-tgl-dash">' + tabIco('<line x1="4" y1="12" x2="8" y2="12"/><line x1="10.5" y1="12" x2="14" y2="12"/><line x1="16.5" y1="12" x2="20" y2="12"/>', 10) + '<span>Dashed</span></button>',
-			'  <button type="button" class="anex-filter-pill" id="anex-front-sel">' + tabIco('<rect x="8" y="4" width="12" height="12" rx="2" fill="currentColor" fill-opacity="0.22"/><path d="M4 8v12h12" stroke-opacity="0.55"/>', 10) + '<span>Front</span></button>',
-			'  <button type="button" class="anex-filter-pill" id="anex-back-sel">' + tabIco('<rect x="4" y="8" width="12" height="12" rx="2" fill="currentColor" fill-opacity="0.15"/><path d="M8 4h12v12"/>', 10) + '<span>Back</span></button>',
+
+			// Context 1: Image Studio Card (Clean Background Remover, Rotate, Flip, Masks, Filters, Palette)
+			'<div class="anex-glass-card anex-img-studio" id="anex-img-studio" style="display:none;">',
+			'  <div class="anex-sec-title">',
+			'    <span id="anex-img-title">Image Studio</span>',
+			'    <span id="anex-img-dims" style="font-size:9.5px;color:#0284C7;font-weight:700;"></span>',
+			'  </div>',
+			'  <div class="anex-img-stage" id="anex-img-stage" title="Click anywhere on preview to pick exact background color (Eyedropper)">',
+			'    <canvas id="anex-img-preview-canvas"></canvas>',
+			'    <div class="anex-img-stage-hud"><span id="anex-img-pick-swatch"></span><span id="anex-img-pick-label">Auto Edge BG (Click to Pick)</span></div>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn primary" id="anex-img-bg-btn" style="flex:1;height:28px;white-space:nowrap;">' + tabIco('<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" fill-opacity="0.24"/>', 12) + '<span>Remove BG</span></button>',
+			'    <button type="button" class="anex-filter-pill active" data-bgpreset="auto" title="Auto Corner Sample">Auto</button>',
+			'    <button type="button" class="anex-filter-pill" data-bgpreset="white" title="Pure White Background">White</button>',
+			'    <button type="button" class="anex-filter-pill" data-bgpreset="dark" title="Dark Backdrop">Dark</button>',
+			'  </div>',
+			'  <div class="anex-img-subbox" id="anex-img-bg-opts">',
+			'    <div class="anex-filter-row" style="justify-content:space-between;">',
+			'      <span style="font-size:10px;font-weight:700;color:#475569;">Cutout Mode</span>',
+			'      <div class="anex-filter-row">',
+			'        <button type="button" class="anex-filter-pill active" data-bgmode="flood" style="height:21px;font-size:9.5px;">Edge Flood</button>',
+			'        <button type="button" class="anex-filter-pill" data-bgmode="global" style="height:21px;font-size:9.5px;">Color Key</button>',
+			'      </div>',
+			'    </div>',
+			'    <div class="anex-slider-row"><span>Tolerance</span><input type="range" id="anex-img-tol" min="6" max="95" value="34"><strong id="anex-img-tol-v">34</strong></div>',
+			'    <div class="anex-slider-row"><span>Feather</span><input type="range" id="anex-img-soft" min="0" max="32" value="14"><strong id="anex-img-soft-v">14</strong></div>',
+			'    <div class="anex-filter-row" style="gap:6px;">',
+			'      <label class="anex-chk-chip"><input type="checkbox" id="anex-img-holes" checked>Inner Holes</label>',
+			'      <label class="anex-chk-chip"><input type="checkbox" id="anex-img-halo" checked>Anti-Halo</label>',
+			'      <label class="anex-chk-chip"><input type="checkbox" id="anex-img-trim" checked>Auto-Trim</label>',
+			'    </div>',
+			'  </div>',
+			'  <div class="anex-sec-title" style="margin-top:2px;"><span>Rotate, Flip &amp; Frame</span><span id="anex-img-rot-v" style="font-size:9.5px;color:#0284C7;">0&deg;</span></div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" id="anex-img-rotl" style="flex:1;height:25px;font-size:10px;">-90&deg;</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-img-rotr" style="flex:1;height:25px;font-size:10px;">+90&deg;</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-img-rot180" style="height:25px;font-size:10px;">180&deg;</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-img-fliph" style="height:25px;font-size:10px;" title="Flip Horizontal">&harr;</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-img-flipv" style="height:25px;font-size:10px;" title="Flip Vertical">&varr;</button>',
+			'  </div>',
+			'  <div class="anex-slider-row"><span>Angle</span><input type="range" id="anex-img-rot" min="-180" max="180" value="0"><button type="button" class="anex-filter-pill" id="anex-img-rot-reset" style="height:20px;font-size:9.5px;padding:0 6px;">0&deg;</button></div>',
+			'  <div class="anex-filter-row" id="anex-img-masks">',
+			'    <button type="button" class="anex-filter-pill active" data-mask="rect" style="height:21px;font-size:9.5px;">Rect</button>',
+			'    <button type="button" class="anex-filter-pill" data-mask="rounded" style="height:21px;font-size:9.5px;">Rounded</button>',
+			'    <button type="button" class="anex-filter-pill" data-mask="circle" style="height:21px;font-size:9.5px;">Circle</button>',
+			'    <button type="button" class="anex-filter-pill" data-mask="diamond" style="height:21px;font-size:9.5px;">Diamond</button>',
+			'  </div>',
+			'  <div class="anex-sec-title" style="margin-top:2px;"><span>Enhance, Filters &amp; Palette</span><button type="button" class="anex-filter-pill" id="anex-img-reset" style="height:20px;font-size:9.5px;padding:0 6px;">Reset All</button></div>',
+			'  <div class="anex-filter-row" id="anex-img-presets">',
+			'    <button type="button" class="anex-filter-pill active" data-ipreset="none" style="height:21px;font-size:9.5px;">Natural</button>',
+			'    <button type="button" class="anex-filter-pill" data-ipreset="crisp" style="height:21px;font-size:9.5px;">Crisp Logo</button>',
+			'    <button type="button" class="anex-filter-pill" data-ipreset="vibrant" style="height:21px;font-size:9.5px;">Vibrant</button>',
+			'    <button type="button" class="anex-filter-pill" data-ipreset="bw" style="height:21px;font-size:9.5px;">B&amp;W</button>',
+			'    <button type="button" class="anex-filter-pill" data-ipreset="blueprint" style="height:21px;font-size:9.5px;">Blueprint</button>',
+			'  </div>',
+			'  <div class="anex-slider-row"><span>Bright</span><input type="range" id="anex-img-bri" min="-50" max="50" value="0"><strong id="anex-img-bri-v">0</strong></div>',
+			'  <div class="anex-slider-row"><span>Contrast</span><input type="range" id="anex-img-con" min="-50" max="50" value="0"><strong id="anex-img-con-v">0</strong></div>',
+			'  <div class="anex-slider-row"><span>Color</span><input type="range" id="anex-img-sat" min="-100" max="100" value="0"><strong id="anex-img-sat-v">0</strong></div>',
+			'  <div class="anex-slider-row"><span>Opacity</span><input type="range" id="anex-img-opa" min="15" max="100" value="100"><strong id="anex-img-opa-v">100%</strong></div>',
+			'  <div class="anex-img-palette-row"><span>Colors:</span><div id="anex-img-palette" class="anex-filter-row"></div></div>',
+			'  <div class="anex-filter-row" style="margin-top:2px;">',
+			'    <button type="button" class="anex-action-btn primary" id="anex-img-apply-canvas" style="flex:1;height:28px;">Apply to Canvas</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-img-save-lib" style="height:28px;" title="Save PNG to gallery">Save PNG</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-img-dl-png" style="height:28px;" title="Download PNG">&#11015;</button>',
+			'  </div>',
+			'</div>',
+
+			// Context 2: Text Editing Card
+			'<div class="anex-glass-card" id="anex-edit-text-card" style="display:none;">',
+			'  <div class="anex-sec-title"><span>Text &amp; Typography Tools</span><button type="button" class="anex-filter-pill active" id="anex-etxt-inline" style="height:20px;font-size:9.5px;padding:0 7px;">Edit Label</button></div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" data-efont="Segoe UI, sans-serif" style="flex:1;height:25px;font-size:10px;">Sans</button>',
+			'    <button type="button" class="anex-action-btn" data-efont="Georgia, serif" style="flex:1;height:25px;font-size:10px;font-family:Georgia,serif;">Serif</button>',
+			'    <button type="button" class="anex-action-btn" data-efont="Consolas, monospace" style="flex:1;height:25px;font-size:10px;font-family:monospace;">Mono</button>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" id="anex-efsize-dn" style="height:25px;font-size:11px;">A-</button>',
+			'    <button type="button" class="anex-action-btn" data-efsize="12" style="flex:1;height:25px;font-size:10px;">12</button>',
+			'    <button type="button" class="anex-action-btn" data-efsize="16" style="flex:1;height:25px;font-size:10px;">16</button>',
+			'    <button type="button" class="anex-action-btn" data-efsize="22" style="flex:1;height:25px;font-size:10px;">22</button>',
+			'    <button type="button" class="anex-action-btn" data-efsize="28" style="flex:1;height:25px;font-size:10px;">28</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-efsize-up" style="height:25px;font-size:11px;">A+</button>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" id="anex-etxt-bold" style="flex:1;height:25px;"><b>B</b></button>',
+			'    <button type="button" class="anex-action-btn" id="anex-etxt-italic" style="flex:1;height:25px;"><i>I</i></button>',
+			'    <button type="button" class="anex-action-btn" id="anex-etxt-under" style="flex:1;height:25px;"><u>U</u></button>',
+			'    <button type="button" class="anex-action-btn" data-etalign="left" style="height:25px;font-size:10px;">Left</button>',
+			'    <button type="button" class="anex-action-btn" data-etalign="center" style="height:25px;font-size:10px;">Mid</button>',
+			'    <button type="button" class="anex-action-btn" data-etalign="right" style="height:25px;font-size:10px;">Right</button>',
+			'  </div>',
+			'  <div class="anex-filter-row" id="anex-etxt-colors">',
+			'    <button type="button" class="anex-img-pal-dot" data-fcol="#0F172A" style="background:#0F172A;" title="Dark Slate Ink"></button>',
+			'    <button type="button" class="anex-img-pal-dot" data-fcol="#0284C7" style="background:#0284C7;" title="Sky Blue"></button>',
+			'    <button type="button" class="anex-img-pal-dot" data-fcol="#7C3AED" style="background:#7C3AED;" title="Royal Violet"></button>',
+			'    <button type="button" class="anex-img-pal-dot" data-fcol="#059669" style="background:#059669;" title="Emerald"></button>',
+			'    <button type="button" class="anex-img-pal-dot" data-fcol="#D97706" style="background:#D97706;" title="Amber"></button>',
+			'    <button type="button" class="anex-img-pal-dot" data-fcol="#E11D48" style="background:#E11D48;" title="Rose"></button>',
+			'    <button type="button" class="anex-img-pal-dot" data-fcol="#FFFFFF" style="background:#FFFFFF;" title="White Ink"></button>',
+			'  </div>',
+			'</div>',
+
+			// Context 3: Table Editing Card
+			'<div class="anex-glass-card" id="anex-edit-table-card" style="display:none;">',
+			'  <div class="anex-sec-title"><span>Table Structure &amp; Style</span></div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-row-above" style="flex:1;height:25px;font-size:10px;">+ Row Top</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-row-below" style="flex:1;height:25px;font-size:10px;">+ Row Bot</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-row-del" style="height:25px;font-size:10px;">- Row</button>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-col-left" style="flex:1;height:25px;font-size:10px;">+ Col Left</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-col-right" style="flex:1;height:25px;font-size:10px;">+ Col Right</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-col-del" style="height:25px;font-size:10px;">- Col</button>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-merge" style="flex:1;height:24px;font-size:10px;">Merge Cells</button>',
+			'    <button type="button" class="anex-action-btn" id="anex-tbl-unmerge" style="flex:1;height:24px;font-size:10px;">Unmerge</button>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-filter-pill" data-tbltheme="sky" style="height:22px;font-size:9.5px;">Sky Header</button>',
+			'    <button type="button" class="anex-filter-pill" data-tbltheme="violet" style="height:22px;font-size:9.5px;">Violet</button>',
+			'    <button type="button" class="anex-filter-pill" data-tbltheme="mint" style="height:22px;font-size:9.5px;">Mint</button>',
+			'    <button type="button" class="anex-filter-pill" data-tbltheme="clean" style="height:22px;font-size:9.5px;">Clean White</button>',
+			'  </div>',
+			'</div>',
+
+			// Context 4: Element / Shape / Connector Style Card
+			'<div class="anex-glass-card" id="anex-edit-element-card" style="display:none;gap:7px;">',
+			'  <div class="anex-sec-title"><span>Element Style &amp; Borders</span><div class="anex-filter-row"><button type="button" class="anex-filter-pill" id="anex-el-rotl" style="height:20px;font-size:9.5px;padding:0 6px;">-90&deg;</button><button type="button" class="anex-filter-pill" id="anex-el-rotr" style="height:20px;font-size:9.5px;padding:0 6px;">+90&deg;</button></div></div>',
+			'  <div class="anex-swatch-grid" id="anex-edit-swatches"></div>',
+			'  <div class="anex-filter-row" id="anex-edit-strokes">',
+			'    <span style="font-size:10px;font-weight:600;color:#475569;margin-right:2px;">Line</span>',
+			'    <button type="button" class="anex-filter-pill" data-sw="1" style="height:21px;font-size:9.5px;">1px</button>',
+			'    <button type="button" class="anex-filter-pill" data-sw="2" style="height:21px;font-size:9.5px;">2px</button>',
+			'    <button type="button" class="anex-filter-pill" data-sw="3" style="height:21px;font-size:9.5px;">3px</button>',
+			'    <button type="button" class="anex-filter-pill" data-sw="4" style="height:21px;font-size:9.5px;">4px</button>',
+			'    <button type="button" class="anex-filter-pill" id="anex-el-lock" style="height:21px;font-size:9.5px;margin-left:auto;">Lock</button>',
+			'  </div>',
+			'  <div class="anex-filter-row">',
+			'    <button type="button" class="anex-filter-pill" id="anex-tgl-round">' + tabIco('<rect x="4" y="5" width="16" height="14" rx="5" fill="currentColor" fill-opacity="0.16"/>', 10) + '<span>Rounded</span></button>',
+			'    <button type="button" class="anex-filter-pill" id="anex-tgl-shadow">' + tabIco('<rect x="4" y="4" width="13" height="13" rx="2"/><path d="M9 17v3h10V10h-3" stroke-opacity="0.55"/>', 10) + '<span>Shadow</span></button>',
+			'    <button type="button" class="anex-filter-pill" id="anex-tgl-dash">' + tabIco('<line x1="4" y1="12" x2="8" y2="12"/><line x1="10.5" y1="12" x2="14" y2="12"/><line x1="16.5" y1="12" x2="20" y2="12"/>', 10) + '<span>Dashed</span></button>',
+			'  </div>',
+			'</div>',
+
+			// Shared Common Arrange/Clipboard Actions Bar (3x2 grid, zero horizontal clip)
+			'<div class="anex-common-grid" id="anex-edit-common-row" style="display:none;">',
+			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-copy-style" title="Copy style">' + tabIco('<rect x="9" y="9" width="11" height="11" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>', 11) + '<span>Copy</span></button>',
+			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-paste-style" title="Paste style">' + tabIco('<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" fill="currentColor" fill-opacity="0.2"/>', 11) + '<span>Paste</span></button>',
+			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-dup-sel" title="Duplicate">' + tabIco('<rect x="8" y="8" width="12" height="12" rx="2" fill="currentColor" fill-opacity="0.18"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', 11) + '<span>Dup</span></button>',
+			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-front-sel" title="Bring Front">Front</button>',
+			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-back-sel" title="Send Back">Back</button>',
+			'  <button type="button" class="anex-action-btn" style="height:25px;font-size:10px;" id="anex-del-sel" title="Delete">' + tabIco('<polyline points="3 6 5 6 21 6"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>', 11) + '<span>Del</span></button>',
 			'</div>'
 		].join('');
-		pane.appendChild(quickWrap);
+		editScroll.appendChild(quickWrap);
+		pane.appendChild(editScroll);
+		this.bindImageStudioControls(quickWrap);
 
 		var swBox = quickWrap.querySelector('#anex-edit-swatches');
 		EDIT_SWATCHES.forEach(function(sw) {
@@ -694,17 +856,236 @@
 
 		this.editSelBanner = quickWrap.querySelector('#anex-edit-sel-banner');
 		this.editSelTxt = quickWrap.querySelector('#anex-edit-sel-txt');
+		this.editQuickWrap = quickWrap;
+		this.editEmptyCard = quickWrap.querySelector('#anex-edit-empty-card');
+		this.editImgStudioCard = quickWrap.querySelector('#anex-img-studio');
+		this.editTextCard = quickWrap.querySelector('#anex-edit-text-card');
+		this.editTableCard = quickWrap.querySelector('#anex-edit-table-card');
+		this.editElementCard = quickWrap.querySelector('#anex-edit-element-card');
+		this.editCommonRow = quickWrap.querySelector('#anex-edit-common-row');
+
+		// Empty card buttons
+		quickWrap.querySelector('#anex-edit-sel-all').onclick = function() {
+			var act = self.ui.actions && self.ui.actions.get('selectAll');
+			if (act && act.funct) act.funct();
+		};
+		quickWrap.querySelector('#anex-edit-paste-fallback').onclick = function() {
+			var act = self.ui.actions && self.ui.actions.get('paste');
+			if (act && act.funct) act.funct();
+		};
+
+		// Text Toolkit handlers
+		quickWrap.querySelector('#anex-etxt-inline').onclick = function() {
+			var cell = self.graph.getSelectionCell();
+			if (cell) self.graph.startEditingAtCell(cell);
+		};
+		quickWrap.querySelectorAll('[data-efont]').forEach(function(btn) {
+			btn.onclick = function() {
+				var cells = self.graph.getSelectionCells();
+				if (cells.length) self.graph.setCellStyles('fontFamily', btn.getAttribute('data-efont'), cells);
+			};
+		});
+		quickWrap.querySelectorAll('[data-efsize]').forEach(function(btn) {
+			btn.onclick = function() {
+				var cells = self.graph.getSelectionCells();
+				if (cells.length) self.graph.setCellStyles('fontSize', btn.getAttribute('data-efsize'), cells);
+			};
+		});
+		var stepFontSize = function(delta) {
+			var cells = self.graph.getSelectionCells();
+			if (!cells.length) return;
+			var st = self.graph.getCellStyle(cells[0]) || {};
+			var cur = parseInt(st.fontSize || 13, 10) || 13;
+			self.graph.setCellStyles('fontSize', String(Math.max(8, Math.min(72, cur + delta))), cells);
+		};
+		quickWrap.querySelector('#anex-efsize-dn').onclick = function() { stepFontSize(-2); };
+		quickWrap.querySelector('#anex-efsize-up').onclick = function() { stepFontSize(2); };
+		var toggleFontBit = function(bit) {
+			var cells = self.graph.getSelectionCells();
+			if (!cells.length) return;
+			var st = self.graph.getCellStyle(cells[0]) || {};
+			var fs = parseInt(st.fontStyle || 0, 10) || 0;
+			self.graph.setCellStyles('fontStyle', String(fs ^ bit), cells);
+		};
+		quickWrap.querySelector('#anex-etxt-bold').onclick = function() { toggleFontBit(1); };
+		quickWrap.querySelector('#anex-etxt-italic').onclick = function() { toggleFontBit(2); };
+		quickWrap.querySelector('#anex-etxt-under').onclick = function() { toggleFontBit(4); };
+		quickWrap.querySelectorAll('[data-etalign]').forEach(function(btn) {
+			btn.onclick = function() {
+				var cells = self.graph.getSelectionCells();
+				if (cells.length) self.graph.setCellStyles('align', btn.getAttribute('data-etalign'), cells);
+			};
+		});
+		quickWrap.querySelectorAll('#anex-etxt-colors [data-fcol]').forEach(function(dot) {
+			dot.onclick = function() {
+				var cells = self.graph.getSelectionCells();
+				if (cells.length) self.graph.setCellStyles('fontColor', dot.getAttribute('data-fcol'), cells);
+			};
+		});
+
+		// Table Toolkit handlers
+		var resolveTableRoot = function() {
+			var g = self.graph;
+			var c = g.getSelectionCell();
+			if (!c) return null;
+			var m = g.getModel();
+			if (typeof g.isTableCell === 'function' && g.isTableCell(c)) c = m.getParent(c);
+			if (typeof g.isTableRow === 'function' && g.isTableRow(c)) c = m.getParent(c);
+			return c;
+		};
+		var runTableOp = function(op, arg) {
+			var g = self.graph;
+			var tbl = resolveTableRoot();
+			if (!tbl) { self.showToast('Select a table cell or row first'); return; }
+			try {
+				if (typeof g.isStack === 'function' && g.isStack(tbl) && op === 'row') g.insertLane(tbl, arg);
+				else if (typeof g.isStack === 'function' && g.isStack(tbl) && op === 'delRow') g.deleteLane(tbl);
+				else if (op === 'row' && typeof g.insertTableRow === 'function') g.insertTableRow(tbl, arg);
+				else if (op === 'delRow' && typeof g.deleteTableRow === 'function') g.deleteTableRow(tbl);
+				else if (op === 'col' && typeof g.insertTableColumn === 'function') g.insertTableColumn(tbl, arg);
+				else if (op === 'delCol' && typeof g.deleteTableColumn === 'function') g.deleteTableColumn(tbl);
+			} catch (e) {
+				self.showToast('Select a cell inside the table');
+			}
+		};
+		quickWrap.querySelector('#anex-tbl-row-above').onclick = function() { runTableOp('row', true); };
+		quickWrap.querySelector('#anex-tbl-row-below').onclick = function() { runTableOp('row', false); };
+		quickWrap.querySelector('#anex-tbl-row-del').onclick = function() { runTableOp('delRow'); };
+		quickWrap.querySelector('#anex-tbl-col-left').onclick = function() { runTableOp('col', true); };
+		quickWrap.querySelector('#anex-tbl-col-right').onclick = function() { runTableOp('col', false); };
+		quickWrap.querySelector('#anex-tbl-col-del').onclick = function() { runTableOp('delCol'); };
+		quickWrap.querySelector('#anex-tbl-merge').onclick = function() {
+			var act = self.ui.actions && self.ui.actions.get('mergeCells');
+			if (act && act.funct) act.funct();
+		};
+		quickWrap.querySelector('#anex-tbl-unmerge').onclick = function() {
+			var act = self.ui.actions && self.ui.actions.get('unmergeCells');
+			if (act && act.funct) act.funct();
+		};
+		quickWrap.querySelectorAll('[data-tbltheme]').forEach(function(btn) {
+			btn.onclick = function() {
+				var tbl = resolveTableRoot();
+				if (!tbl) return;
+				var g = self.graph;
+				var m = g.getModel();
+				var t = btn.getAttribute('data-tbltheme');
+				var map = {
+					sky: { fill: '#E0F2FE', stroke: '#0284C7', font: '#0C4A6E' },
+					violet: { fill: '#F3E8FF', stroke: '#7C3AED', font: '#4C1D95' },
+					mint: { fill: '#ECFDF5', stroke: '#059669', font: '#064E3B' },
+					clean: { fill: '#FFFFFF', stroke: '#94A3B8', font: '#0F172A' }
+				}[t];
+				if (!map) return;
+				m.beginUpdate();
+				try {
+					g.setCellStyles('strokeColor', map.stroke, [tbl]);
+					var kids = m.getChildCells(tbl, true, false) || [];
+					if (kids[0]) {
+						g.setCellStyles('fillColor', map.fill, [kids[0]]);
+						g.setCellStyles('fontColor', map.font, [kids[0]]);
+					}
+				} finally {
+					m.endUpdate();
+				}
+				self.showToast('Updated table style');
+			};
+		});
+
+		// Element Extra Toolkit handlers (stroke width, rotate shapes, lock)
+		quickWrap.querySelectorAll('#anex-edit-strokes [data-sw]').forEach(function(btn) {
+			btn.onclick = function() {
+				var cells = self.graph.getSelectionCells();
+				if (cells.length) self.graph.setCellStyles('strokeWidth', btn.getAttribute('data-sw'), cells);
+			};
+		});
+		var rotateShapeBy = function(deg) {
+			var cells = self.graph.getSelectionCells();
+			if (!cells.length) return;
+			cells.forEach(function(c) {
+				var st = self.graph.getCellStyle(c) || {};
+				var cur = parseInt(st.rotation || 0, 10) || 0;
+				self.graph.setCellStyles('rotation', String((cur + deg + 360) % 360), [c]);
+			});
+		};
+		quickWrap.querySelector('#anex-el-rotl').onclick = function() { rotateShapeBy(-90); };
+		quickWrap.querySelector('#anex-el-rotr').onclick = function() { rotateShapeBy(90); };
+		quickWrap.querySelector('#anex-el-lock').onclick = function() {
+			var act = self.ui.actions && self.ui.actions.get('lockUnlock');
+			if (act && act.funct) act.funct();
+		};
+	};
+
+	AnexWorkspaceController.prototype.getSelectedImageCell = function() {
+		var cells = this.graph.getSelectionCells() || [];
+		for (var i = 0; i < cells.length; i++) {
+			var st = this.graph.getCellStyle(cells[i]) || {};
+			if (st.image) return cells[i];
+		}
+		return null;
+	};
+
+	AnexWorkspaceController.prototype.getSelectionKind = function() {
+		var g = this.graph;
+		if (g.isSelectionEmpty()) return 'empty';
+		var cells = g.getSelectionCells() || [];
+		var primary = cells[0];
+		var m = g.getModel();
+		var st = g.getCellStyle(primary) || {};
+		if (this.getSelectedImageCell()) return 'image';
+
+		// Check Table (native Draw.io table/row/cell or stack or HTML <table>)
+		var isTbl = (typeof g.isTable === 'function' && g.isTable(primary))
+			|| (typeof g.isTableRow === 'function' && g.isTableRow(primary))
+			|| (typeof g.isTableCell === 'function' && g.isTableCell(primary))
+			|| st.shape === 'table'
+			|| /<table\b/i.test(String(primary.value || ''));
+		if (!isTbl && this.ui && typeof this.ui.getSelectionState === 'function') {
+			var ss = this.ui.getSelectionState();
+			if (ss && (ss.table || ss.row || ss.cell)) isTbl = true;
+		}
+		if (isTbl) return 'table';
+
+		// Check Text element (explicit text flag, note, or unbordered label without shape fill)
+		var isEdge = m.isEdge(primary);
+		var isPureText = st.text === '1'
+			|| st.shape === 'note'
+			|| (!isEdge && (!st.strokeColor || st.strokeColor === 'none') && (!st.fillColor || st.fillColor === 'none'));
+		if (isPureText) return 'text';
+
+		return 'element';
 	};
 
 	AnexWorkspaceController.prototype.syncEditSelectionBanner = function() {
 		if (!this.editSelBanner || !this.editSelTxt) return;
 		var count = this.graph.getSelectionCount();
-		if (count === 0) {
+		var kind = this.getSelectionKind();
+		var imgCell = kind === 'image' ? this.getSelectedImageCell() : null;
+
+		if (this.editEmptyCard) this.editEmptyCard.style.display = kind === 'empty' ? 'flex' : 'none';
+		if (this.editImgStudioCard) this.editImgStudioCard.style.display = kind === 'image' ? 'flex' : 'none';
+		if (this.editTextCard) this.editTextCard.style.display = kind === 'text' ? 'flex' : 'none';
+		if (this.editTableCard) this.editTableCard.style.display = kind === 'table' ? 'flex' : 'none';
+		if (this.editElementCard) this.editElementCard.style.display = kind === 'element' ? 'flex' : 'none';
+		if (this.editCommonRow) this.editCommonRow.style.display = kind !== 'empty' ? 'grid' : 'none';
+
+		if (kind === 'empty') {
 			this.editSelBanner.classList.remove('active');
-			this.editSelTxt.textContent = 'No selection • Click a shape to pick swatches or edit below';
+			this.editSelTxt.textContent = 'Select an Element, Text, Image, or Table to edit';
+		} else if (kind === 'image') {
+			this.editSelBanner.classList.add('active');
+			this.editSelTxt.textContent = 'Image Selected • Clean BG, Rotate, Crop & Enhance';
+			if (imgCell && (!this.studioImg || this.studioImg.targetCell !== imgCell)) {
+				this.loadCanvasImageIntoStudio(imgCell, { stayInTab: true });
+			}
+		} else if (kind === 'table') {
+			this.editSelBanner.classList.add('active');
+			this.editSelTxt.textContent = 'Table Selected • Rows, Columns, Merge & Theme';
+		} else if (kind === 'text') {
+			this.editSelBanner.classList.add('active');
+			this.editSelTxt.textContent = 'Text Selected • Font, Size, Style & Alignment';
 		} else {
 			this.editSelBanner.classList.add('active');
-			this.editSelTxt.textContent = count + (count === 1 ? ' item selected • Pick preset or fine-tune' : ' items selected • Style & align');
+			this.editSelTxt.textContent = count + (count === 1 ? ' Element Selected • Swatches, Borders & Rotate' : ' Elements Selected • Batch Style & Arrange');
 		}
 	};
 
@@ -984,8 +1365,12 @@
 			return;
 		}
 		if (mode === 'fit-center') {
-			g.fit(100, false, 0, true, false, false);
-			g.view.setScale(Math.min(1.15, g.view.scale * 0.88));
+			if (ui && ui.__anexStudioMounted && typeof ui.__anexStudioMounted.fitAndRecenter === 'function') {
+				ui.__anexStudioMounted.fitAndRecenter();
+			} else {
+				g.fit(96, false, 0, true, false, false);
+				g.view.setScale(Math.min(1.18, g.view.scale * 0.88));
+			}
 			return;
 		}
 
@@ -1055,15 +1440,20 @@
 		body.className = 'anex-pane-scroll';
 
 		body.innerHTML = [
-			'<div class="anex-helper-tip">' + tabIco('<polygon points="12 2 15 8.5 22 9.3 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.3 9 8.5" fill="currentColor" fill-opacity="0.22"/>', 14) + '<span>Hover any item to preview, click to load, or star favorites.</span></div>',
-			'<input type="text" class="anex-search-box" id="anex-tpl-search" placeholder="Search Network, Cloud, Flowchart...">',
+			'<div class="anex-helper-tip">' + tabIco('<polygon points="12 2 15 8.5 22 9.3 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.3 9 8.5" fill="currentColor" fill-opacity="0.22"/>', 14) + '<span>Hover to preview, click to load, or filter Student Study &amp; Most Used Tags.</span></div>',
+			'<input type="text" class="anex-search-box" id="anex-tpl-search" placeholder="Search Study, DSA, OS, DBMS, Network, Cloud...">',
 			'<div class="anex-filter-row" id="anex-tpl-cats">',
 			'  <button type="button" class="anex-filter-pill active" data-tcat="all">' + tabIco('<rect x="3" y="3" width="7" height="7" rx="1.5" fill="currentColor" fill-opacity="0.2"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', 11) + '<span>All</span></button>',
 			'  <button type="button" class="anex-filter-pill" data-tcat="starred">' + tabIco('<polygon points="12 2 15 8.5 22 9.3 17 14 18.5 21 12 17.5 5.5 21 7 14 2 9.3 9 8.5" fill="currentColor" fill-opacity="0.28"/>', 11) + '<span>Starred</span></button>',
 			'  <button type="button" class="anex-filter-pill" data-tcat="prompt">' + tabIco('<path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" fill="currentColor" fill-opacity="0.25"/>', 11) + '<span>From Text</span></button>',
+			'  <button type="button" class="anex-filter-pill" data-tcat="study">' + tabIco('<path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="currentColor" fill-opacity="0.2"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>', 11) + '<span>Student Study</span></button>',
 			'  <button type="button" class="anex-filter-pill" data-tcat="net">' + tabIco('<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 11l7-4M8.5 13l7 4"/>', 11) + '<span>Network</span></button>',
 			'  <button type="button" class="anex-filter-pill" data-tcat="cloud">' + tabIco('<path d="M17.5 19H7a4.5 4.5 0 0 1-.8-8.9A5.5 5.5 0 0 1 17 9.5a4 4 0 0 1 .5 9.5z" fill="currentColor" fill-opacity="0.18"/>', 11) + '<span>Cloud</span></button>',
 			'  <button type="button" class="anex-filter-pill" data-tcat="biz">' + tabIco('<rect x="3" y="7" width="18" height="13" rx="2" fill="currentColor" fill-opacity="0.16"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', 11) + '<span>Business</span></button>',
+			'</div>',
+			'<div class="anex-glass-card" id="anex-tpl-tags-card" style="padding:8px 9px;gap:6px;">',
+			'  <div class="anex-sec-title"><span>Most Used Tags</span><span id="anex-tpl-study-badge" style="font-size:9.5px;color:#0284C7;text-transform:none;font-weight:700;">50+ Study Charts</span></div>',
+			'  <div class="anex-filter-row" id="anex-tpl-popular-tags"></div>',
 			'</div>',
 			'<div style="display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#64748B;">',
 			'  <span id="anex-tpl-count">Loading templates...</span>',
@@ -1074,6 +1464,27 @@
 
 		pane.appendChild(body);
 		this.tplBody = body;
+
+		var popWrap = body.querySelector('#anex-tpl-popular-tags');
+		var popTags = (global.AnexTemplatesCatalog && typeof global.AnexTemplatesCatalog.getPopularTags === 'function')
+			? global.AnexTemplatesCatalog.getPopularTags()
+			: [{ id: '', label: 'All Tags', query: '' }, { id: 'study', label: 'Study', query: 'study' }, { id: 'flowchart', label: 'Flowchart', query: 'flowchart' }, { id: 'network', label: 'Network', query: 'network' }, { id: 'cloud', label: 'Cloud', query: 'cloud' }, { id: 'dsa', label: 'DSA', query: 'dsa' }, { id: 'os', label: 'OS', query: 'os' }, { id: 'dbms', label: 'DBMS / SQL', query: 'dbms' }];
+		popTags.forEach(function(tg, idx) {
+			var btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'anex-filter-pill' + (idx === 0 ? ' active' : '');
+			btn.setAttribute('data-poptag', tg.query);
+			btn.style.height = '22px';
+			btn.style.fontSize = '9.5px';
+			btn.style.padding = '0 7px';
+			btn.textContent = tg.label;
+			btn.onclick = function() {
+				self.templateTagQuery = tg.query;
+				popWrap.querySelectorAll('[data-poptag]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+				self.renderTemplatesList();
+			};
+			popWrap.appendChild(btn);
+		});
 
 		body.querySelector('#anex-tpl-search').oninput = function(e) {
 			self.templateQuery = e.target.value;
@@ -1089,7 +1500,8 @@
 		body.querySelector('#anex-tpl-expand-all').onclick = function() {
 			self.allExpandedTemplates = !self.allExpandedTemplates;
 			self.templateGroups.forEach(function(g) { g.expanded = self.allExpandedTemplates; });
-			body.querySelector('#anex-tpl-expand-all').textContent = self.allExpandedTemplates ? 'Collapse All' : 'Expand All';
+			var lblSpan = body.querySelector('#anex-tpl-expand-all span:last-child');
+			if (lblSpan) lblSpan.textContent = self.allExpandedTemplates ? 'Collapse All' : 'Expand All';
 			self.renderTemplatesList();
 		};
 	};
@@ -1106,16 +1518,20 @@
 		var self = this;
 		var listEl = this.tplBody.querySelector('#anex-tpl-list');
 		var countEl = this.tplBody.querySelector('#anex-tpl-count');
+		var studyBadge = this.tplBody.querySelector('#anex-tpl-study-badge');
 		var q = String(this.templateQuery || '').trim().toLowerCase();
+		var tagQ = String(this.templateTagQuery || '').trim().toLowerCase();
 		var cat = this.templateCategory;
 
 		listEl.innerHTML = '';
 		var shown = 0;
+		var studyCount = 0;
 
 		var matchesCat = function(grp) {
 			if (cat === 'all' || cat === 'starred') return true;
 			var t = (grp.title + ' ' + grp.id + ' ' + grp.department).toLowerCase();
 			if (cat === 'prompt') return /from text|prompt/.test(t);
+			if (cat === 'study') return /student-study|academic|mind map|venn|uml|flowchart|software|engineering|educational|net-security/.test(t);
 			if (cat === 'net') return /net|sec|soc|vlan|campus|cisco|topology/.test(t);
 			if (cat === 'cloud') return /cloud|aws|azure|gcp|micro|dev|sys/.test(t);
 			if (cat === 'biz') return /biz|business|org|dept|flow|chart|uml|er/.test(t);
@@ -1123,12 +1539,18 @@
 		};
 
 		this.templateGroups.forEach(function(grp) {
+			grp.items.forEach(function(it) {
+				var hayAll = (it.label + ' ' + it.tag + ' ' + (it.keywords || '') + ' ' + grp.title).toLowerCase();
+				if (hayAll.indexOf('study') !== -1 || /builtin-(maps|venn|uml|software|flowcharts|other|engineering)/.test(grp.id)) studyCount++;
+			});
 			if (!matchesCat(grp)) return;
 			var items = grp.items.filter(function(it) {
 				var fKey = it.file || it.label;
 				if (cat === 'starred' && !self.favTemplates.has(fKey)) return false;
-				if (!q) return true;
-				return (it.label + ' ' + it.tag + ' ' + grp.title).toLowerCase().indexOf(q) !== -1;
+				var hay = (it.label + ' ' + it.tag + ' ' + (it.keywords || '') + ' ' + grp.title).toLowerCase();
+				if (tagQ && hay.indexOf(tagQ) === -1) return false;
+				if (q && hay.indexOf(q) === -1) return false;
+				return true;
 			});
 			if (!items.length) return;
 			shown += items.length;
@@ -1136,7 +1558,7 @@
 			var box = document.createElement('div');
 			box.className = 'anex-tpl-group';
 
-			var isOpen = q.length > 0 || grp.expanded || cat !== 'all';
+			var isOpen = q.length > 0 || tagQ.length > 0 || grp.expanded || cat !== 'all';
 			var hdr = document.createElement('button');
 			hdr.type = 'button';
 			hdr.className = 'anex-tpl-grp-hdr';
@@ -1183,6 +1605,7 @@
 		if (shown === 0) {
 			listEl.innerHTML = '<div style="padding:18px 8px;text-align:center;font-size:11px;color:#64748B;">' + (cat === 'starred' ? 'No starred templates yet. Click ☆ next to any template.' : 'No matching templates found.') + '</div>';
 		}
+		if (studyBadge && studyCount > 0) studyBadge.textContent = studyCount + ' Study Ready';
 		if (countEl) countEl.textContent = shown + ' templates ready';
 	};
 
@@ -1450,13 +1873,13 @@
 		body.innerHTML = [
 			'<div class="anex-upload-drop" id="anex-upload-drop">',
 			'  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v3a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-3" fill="#0EA5E9" fill-opacity="0.16"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',
-			'  <div style="font-size:12px;font-weight:700;">Drop images or diagram files</div>',
-			'  <div style="font-size:10px;color:#64748B;">PNG, JPG, SVG, WebP or .anexdraw / .drawio</div>',
-			'  <button type="button" class="anex-action-btn primary" id="anex-upload-choose">' + tabIco('<path d="M12 4v12M7 9l5-5 5 5"/>', 11) + '<span>Choose Files</span></button>',
+			'  <div style="font-size:12px;font-weight:700;">Upload from Computer</div>',
+			'  <div style="font-size:10px;color:#64748B;">PNG, JPG, SVG, WebP &bull; Opens Left Edit Image Tools</div>',
+			'  <button type="button" class="anex-action-btn primary" id="anex-upload-choose">' + tabIco('<path d="M12 4v12M7 9l5-5 5 5"/>', 11) + '<span>Choose Local Files</span></button>',
 			'  <input type="file" id="anex-upload-input" multiple accept="image/*,.svg,.anexdraw,.drawio,.xml" style="display:none;">',
 			'</div>',
 			'<div class="anex-glass-card">',
-			'  <div class="anex-sec-title"><span>AnexGATE Brand &amp; Network Icons</span><label style="font-size:9.5px;color:#475569;text-transform:none;font-weight:600;display:flex;align-items:center;gap:4px;"><input type="checkbox" id="anex-upload-framed">Framed</label></div>',
+			'  <div class="anex-sec-title"><span>Default Icons &amp; Badges</span><label style="font-size:9.5px;color:#475569;text-transform:none;font-weight:600;display:flex;align-items:center;gap:4px;"><input type="checkbox" id="anex-upload-framed">Framed</label></div>',
 			'  <div class="anex-upload-grid" id="anex-brand-assets"></div>',
 			'</div>',
 			'<div class="anex-glass-card">',
@@ -1507,15 +1930,17 @@
 			if (!val) return;
 			if (/^<svg/i.test(val)) {
 				var dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(val);
-				var entry = { kind: 'image', name: 'Custom SVG', mime: 'image/svg+xml', dataUrl: dataUrl, width: 140, height: 140, addedAt: new Date().toISOString() };
+				var entry = { kind: 'image', name: 'Custom SVG', mime: 'image/svg+xml', dataUrl: dataUrl, origDataUrl: dataUrl, width: 140, height: 140, addedAt: new Date().toISOString() };
 				self.uploads.unshift(entry);
 				self.saveUploads();
 				self.renderUploadsGrid();
-				self.insertUploadedImage(entry);
+				var insertedSvgCell = self.insertUploadedImage(entry);
+				self.openImageInStudio(entry, 0, { targetCell: insertedSvgCell });
 				inp.value = '';
 			} else {
-				var entryUrl = { kind: 'image', name: 'Web Image', mime: 'image/png', dataUrl: val, width: 180, height: 140, addedAt: new Date().toISOString() };
-				self.insertUploadedImage(entryUrl);
+				var entryUrl = { kind: 'image', name: 'Web Image', mime: 'image/png', dataUrl: val, origDataUrl: val, width: 180, height: 140, addedAt: new Date().toISOString() };
+				var insertedUrlCell = self.insertUploadedImage(entryUrl);
+				self.openImageInStudio(entryUrl, -1, { targetCell: insertedUrlCell });
 				inp.value = '';
 			}
 		};
@@ -1590,11 +2015,12 @@
 							w = Math.round(w * ratio);
 							h = Math.round(h * ratio);
 						}
-						var entry = { kind: 'image', name: name, mime: mime, dataUrl: dataUrl, width: w, height: h, addedAt: new Date().toISOString() };
+						var entry = { kind: 'image', name: name, mime: mime, dataUrl: dataUrl, origDataUrl: dataUrl, width: w, height: h, addedAt: new Date().toISOString() };
 						self.uploads.unshift(entry);
 						self.saveUploads();
 						self.renderUploadsGrid();
-						self.insertUploadedImage(entry);
+						var insertedCell = self.insertUploadedImage(entry);
+						self.openImageInStudio(entry, 0, { targetCell: insertedCell });
 					};
 					img.src = dataUrl;
 				};
@@ -1614,15 +2040,23 @@
 			src = src.substring(0, semi) + src.substring(src.indexOf(',', semi + 1));
 		}
 
+		var insertedCell = null;
 		if (!this.uploadFramed && typeof this.ui.importFile === 'function' && /^data:/i.test(entry.dataUrl)) {
 			var cells = this.ui.importFile(entry.dataUrl, entry.mime || 'image/png', pt.x, pt.y, entry.width, entry.height, entry.name, null, null, true);
-			if (cells && cells.length) g.setSelectionCells(cells);
+			if (cells && cells.length) {
+				g.setSelectionCells(cells);
+				insertedCell = cells[0];
+			}
 		} else {
 			var frameExtra = this.uploadFramed ? 'fillColor=#FFFFFF;strokeColor=#0284C7;strokeWidth=2;rounded=1;shadow=1;' : '';
 			var cell = g.insertVertex(g.getDefaultParent(), null, '', pt.x, pt.y, entry.width, entry.height, 'shape=image;verticalLabelPosition=bottom;labelBackgroundColor=default;verticalAlign=top;aspect=fixed;imageAspect=0;' + frameExtra + 'image=' + src + ';');
-			if (cell) g.setSelectionCell(cell);
+			if (cell) {
+				g.setSelectionCell(cell);
+				insertedCell = cell;
+			}
 		}
 		this.showToast('Inserted ' + entry.name);
+		return insertedCell;
 	};
 
 	AnexWorkspaceController.prototype.renderUploadsGrid = function() {
@@ -1645,8 +2079,21 @@
 			card.className = 'anex-upload-thumb';
 			card.title = item.kind === 'image' ? ('Click to insert ' + item.name) : ('Click to open ' + item.name);
 			if (item.kind === 'image') {
-				card.innerHTML = '<img src="' + item.dataUrl + '" alt="' + escapeHtml(item.name) + '"><div class="anex-upload-meta"><span class="anex-upload-name">' + escapeHtml(item.name) + '</span><span>IMG</span></div>';
-				card.onclick = function() { self.insertUploadedImage(item); };
+				card.innerHTML = '<img src="' + item.dataUrl + '" alt="' + escapeHtml(item.name) + '"><div class="anex-upload-meta"><span class="anex-upload-name">' + escapeHtml(item.name) + '</span><span>Edit</span></div>';
+				card.onclick = function() {
+					var c = self.insertUploadedImage(item);
+					self.openImageInStudio(item, pair.idx, { targetCell: c });
+				};
+				var insBtn = document.createElement('button');
+				insBtn.type = 'button';
+				insBtn.className = 'anex-thumb-ins';
+				insBtn.textContent = '+ Canvas';
+				insBtn.title = 'Insert directly onto canvas';
+				insBtn.onclick = function(e) {
+					e.stopPropagation();
+					self.insertUploadedImage(item);
+				};
+				card.appendChild(insBtn);
 			} else {
 				card.innerHTML = '<div style="height:62px;display:flex;align-items:center;justify-content:center;border-radius:7px;background:linear-gradient(135deg,#EFF6FF,#EDE9FE);color:#2563EB;font-weight:700;font-size:11px;">.anexdraw</div><div class="anex-upload-meta"><span class="anex-upload-name">' + escapeHtml(item.name) + '</span><span>XML</span></div>';
 				card.onclick = function() { self.openXmlDiagram(item.xml, item.name); };
@@ -1667,23 +2114,857 @@
 		});
 	};
 
-	// --- 8. Lab Pane (Hosts Existing Studio Lab Tools + Print Shortcut) ---
+	// --- Left Image Studio & Client-Side Smart Background Removal Engine ---
+	function detectDominantBorderColor(data, w, h) {
+		var buckets = Object.create(null);
+		var samples = 0;
+		var sampleAt = function(x, y) {
+			var i = (y * w + x) * 4;
+			if (data[i + 3] < 40) return;
+			var key = ((data[i] >> 4) << 8) | ((data[i + 1] >> 4) << 4) | (data[i + 2] >> 4);
+			var b = buckets[key];
+			if (!b) buckets[key] = b = { count: 0, r: 0, g: 0, b: 0 };
+			b.count++;
+			b.r += data[i];
+			b.g += data[i + 1];
+			b.b += data[i + 2];
+			samples++;
+		};
+		var stepX = Math.max(1, Math.floor(w / 32));
+		var stepY = Math.max(1, Math.floor(h / 32));
+		for (var x = 0; x < w; x += stepX) { sampleAt(x, 0); sampleAt(x, h - 1); }
+		for (var y = 0; y < h; y += stepY) { sampleAt(0, y); sampleAt(w - 1, y); }
+		if (!samples) return { r: 255, g: 255, b: 255 };
+		var best = null;
+		Object.keys(buckets).forEach(function(k) {
+			if (!best || buckets[k].count > best.count) best = buckets[k];
+		});
+		return {
+			r: Math.round(best.r / best.count),
+			g: Math.round(best.g / best.count),
+			b: Math.round(best.b / best.count)
+		};
+	}
+
+	function rgbDistPerceptual(data, idx4, bg) {
+		var dr = data[idx4] - bg.r;
+		var dg = data[idx4 + 1] - bg.g;
+		var db = data[idx4 + 2] - bg.b;
+		return Math.sqrt(0.30 * dr * dr + 0.59 * dg * dg + 0.11 * db * db);
+	}
+
+	function applyCleanBackgroundRemoval(imgData, w, h, opts) {
+		var data = imgData.data;
+		var bg = opts.pickedRgb || detectDominantBorderColor(data, w, h);
+		var tol = Math.max(4, Number(opts.tolerance) || 34);
+		var soft = Math.max(1, Number(opts.softness) || 14);
+		var maxDist = tol + soft;
+		var total = w * h;
+		var maskRemoved = new Uint8Array(total);
+
+		var applyAlphaAndDefringe = function(pIdx, dist, forceHard) {
+			var idx4 = pIdx * 4;
+			var origA = data[idx4 + 3];
+			if (origA === 0) {
+				maskRemoved[pIdx] = 1;
+				return;
+			}
+			if (dist <= tol || forceHard) {
+				data[idx4 + 3] = 0;
+				maskRemoved[pIdx] = 1;
+				return;
+			}
+			if (dist < maxDist) {
+				var t = (dist - tol) / soft;
+				var smooth = t * t * (3 - 2 * t);
+				var nextA = Math.round(origA * smooth);
+				data[idx4 + 3] = nextA;
+				if (nextA < 16) maskRemoved[pIdx] = 1;
+				// Foreground edge color decontamination so no white/dark fringe remains
+				var aNorm = Math.max(0.22, smooth);
+				for (var c = 0; c < 3; c++) {
+					var bgCh = c === 0 ? bg.r : (c === 1 ? bg.g : bg.b);
+					var fgVal = (data[idx4 + c] - (1 - smooth) * bgCh) / aNorm;
+					data[idx4 + c] = Math.max(0, Math.min(255, Math.round(fgVal)));
+				}
+			}
+		};
+
+		if (opts.bgMode === 'global') {
+			for (var p = 0; p < total; p++) {
+				var d = rgbDistPerceptual(data, p * 4, bg);
+				if (d <= maxDist) applyAlphaAndDefringe(p, d, false);
+			}
+		} else {
+			var visited = new Uint8Array(total);
+			var queue = new Int32Array(total);
+			var head = 0, tail = 0;
+			var trySeed = function(x, y) {
+				var pIdx = y * w + x;
+				if (visited[pIdx]) return;
+				var idx4 = pIdx * 4;
+				var a = data[idx4 + 3];
+				if (a < 28 || rgbDistPerceptual(data, idx4, bg) <= maxDist) {
+					visited[pIdx] = 1;
+					queue[tail++] = pIdx;
+				}
+			};
+			for (var bx = 0; bx < w; bx++) { trySeed(bx, 0); trySeed(bx, h - 1); }
+			for (var by = 0; by < h; by++) { trySeed(0, by); trySeed(w - 1, by); }
+
+			while (head < tail) {
+				var cur = queue[head++];
+				var idx4 = cur * 4;
+				var aCur = data[idx4 + 3];
+				var dCur = aCur < 28 ? 0 : rgbDistPerceptual(data, idx4, bg);
+				applyAlphaAndDefringe(cur, dCur, aCur < 28);
+				if (dCur > tol + soft * 0.45 && aCur >= 28) continue;
+
+				var cx = cur % w;
+				var cy = (cur - cx) / w;
+				if (cx > 0) { var l = cur - 1; if (!visited[l] && (data[l * 4 + 3] < 28 || rgbDistPerceptual(data, l * 4, bg) <= maxDist)) { visited[l] = 1; queue[tail++] = l; } }
+				if (cx < w - 1) { var r = cur + 1; if (!visited[r] && (data[r * 4 + 3] < 28 || rgbDistPerceptual(data, r * 4, bg) <= maxDist)) { visited[r] = 1; queue[tail++] = r; } }
+				if (cy > 0) { var u = cur - w; if (!visited[u] && (data[u * 4 + 3] < 28 || rgbDistPerceptual(data, u * 4, bg) <= maxDist)) { visited[u] = 1; queue[tail++] = u; } }
+				if (cy < h - 1) { var dn = cur + w; if (!visited[dn] && (data[dn * 4 + 3] < 28 || rgbDistPerceptual(data, dn * 4, bg) <= maxDist)) { visited[dn] = 1; queue[tail++] = dn; } }
+			}
+
+			if (opts.innerHoles) {
+				var holeMax = tol * 0.78 + soft * 0.5;
+				for (var ip = 0; ip < total; ip++) {
+					if (visited[ip]) continue;
+					var dHole = rgbDistPerceptual(data, ip * 4, bg);
+					if (dHole <= holeMax) applyAlphaAndDefringe(ip, dHole, dHole <= tol * 0.72);
+				}
+			}
+		}
+
+		if (opts.antiHalo) {
+			var haloCut = tol + soft * 1.45;
+			for (var y = 1; y < h - 1; y++) {
+				for (var x = 1; x < w - 1; x++) {
+					var pos = y * w + x;
+					var p4 = pos * 4;
+					if (data[p4 + 3] < 40) continue;
+					var touchesCleared = maskRemoved[pos - 1] || maskRemoved[pos + 1] || maskRemoved[pos - w] || maskRemoved[pos + w];
+					if (touchesCleared) {
+						var edgeDist = rgbDistPerceptual(data, p4, bg);
+						if (edgeDist < haloCut) {
+							var keepRatio = Math.max(0.28, (edgeDist - tol * 0.5) / Math.max(1, haloCut));
+							data[p4 + 3] = Math.round(data[p4 + 3] * keepRatio);
+							for (var ch = 0; ch < 3; ch++) {
+								var bCh = ch === 0 ? bg.r : (ch === 1 ? bg.g : bg.b);
+								data[p4 + ch] = Math.max(0, Math.min(255, Math.round((data[p4 + ch] - (1 - keepRatio) * bCh) / Math.max(0.35, keepRatio))));
+							}
+						}
+					}
+				}
+			}
+		}
+		return bg;
+	}
+
+	function trimTransparentCanvas(canvas) {
+		var w = canvas.width;
+		var h = canvas.height;
+		if (w <= 2 || h <= 2) return canvas;
+		var ctx = canvas.getContext('2d');
+		var d = ctx.getImageData(0, 0, w, h).data;
+		var minX = w, minY = h, maxX = -1, maxY = -1;
+		for (var y = 0; y < h; y++) {
+			for (var x = 0; x < w; x++) {
+				if (d[(y * w + x) * 4 + 3] > 8) {
+					if (x < minX) minX = x;
+					if (x > maxX) maxX = x;
+					if (y < minY) minY = y;
+					if (y > maxY) maxY = y;
+				}
+			}
+		}
+		if (maxX < minX || maxY < minY) return canvas;
+		var pad = 4;
+		minX = Math.max(0, minX - pad);
+		minY = Math.max(0, minY - pad);
+		maxX = Math.min(w - 1, maxX + pad);
+		maxY = Math.min(h - 1, maxY + pad);
+		var tw = maxX - minX + 1;
+		var th = maxY - minY + 1;
+		if (tw >= w - 2 && th >= h - 2) return canvas;
+		var out = document.createElement('canvas');
+		out.width = tw;
+		out.height = th;
+		out.getContext('2d').drawImage(canvas, minX, minY, tw, th, 0, 0, tw, th);
+		return out;
+	}
+
+	function extractDominantColors(canvas, maxColors) {
+		var w = canvas.width, h = canvas.height;
+		var ctx = canvas.getContext('2d');
+		var data = ctx.getImageData(0, 0, w, h).data;
+		var stride = Math.max(1, Math.floor((w * h) / 2200));
+		var buckets = Object.create(null);
+		for (var i = 0; i < w * h; i += stride) {
+			var idx = i * 4;
+			if (data[idx + 3] < 160) continue;
+			var r = data[idx], g = data[idx + 1], b = data[idx + 2];
+			var key = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+			var entry = buckets[key];
+			if (!entry) buckets[key] = entry = { c: 0, r: 0, g: 0, b: 0 };
+			entry.c++;
+			entry.r += r;
+			entry.g += g;
+			entry.b += b;
+		}
+		var list = Object.keys(buckets).map(function(k) {
+			var b = buckets[k];
+			return { c: b.c, r: Math.round(b.r / b.c), g: Math.round(b.g / b.c), b: Math.round(b.b / b.c) };
+		}).sort(function(a, b) { return b.c - a.c; });
+
+		var picked = [];
+		for (var j = 0; j < list.length && picked.length < (maxColors || 5); j++) {
+			var cur = list[j];
+			var far = picked.every(function(p) {
+				return Math.abs(p.r - cur.r) + Math.abs(p.g - cur.g) + Math.abs(p.b - cur.b) > 72;
+			});
+			if (far) {
+				var toHex = function(n) { return ('0' + Math.max(0, Math.min(255, n)).toString(16)).slice(-2); };
+				picked.push({ r: cur.r, g: cur.g, b: cur.b, hex: ('#' + toHex(cur.r) + toHex(cur.g) + toHex(cur.b)).toUpperCase() });
+			}
+		}
+		return picked;
+	}
+
+	AnexWorkspaceController.prototype.bindImageStudioControls = function(body) {
+		var self = this;
+		var schedule = function() {
+			if (!self.studioImg) return;
+			if (self.studioRenderRaf) cancelAnimationFrame(self.studioRenderRaf);
+			self.studioRenderRaf = requestAnimationFrame(function() {
+				self.renderImageStudioPreview();
+			});
+		};
+
+		var studioUi = this.editQuickWrap;
+		if (studioUi) {
+			var closeEl = studioUi.querySelector('#anex-img-studio-close');
+			if (closeEl) closeEl.onclick = function() {
+				var box = studioUi.querySelector('#anex-img-studio');
+				if (box) box.style.display = 'none';
+			};
+		}
+
+		var stage = body.querySelector('#anex-img-stage');
+		var previewCanvas = body.querySelector('#anex-img-preview-canvas');
+		stage.onclick = function(e) {
+			if (!self.studioImg || !previewCanvas.width || !previewCanvas.height) return;
+			var rect = previewCanvas.getBoundingClientRect();
+			if (!rect.width || !rect.height) return;
+			var px = Math.max(0, Math.min(previewCanvas.width - 1, Math.round((e.clientX - rect.left) * previewCanvas.width / rect.width)));
+			var py = Math.max(0, Math.min(previewCanvas.height - 1, Math.round((e.clientY - rect.top) * previewCanvas.height / rect.height)));
+			var sample = self.renderSourceRotatedCanvas(previewCanvas.width, previewCanvas.height);
+			if (!sample) return;
+			var p = sample.getContext('2d').getImageData(px, py, 1, 1).data;
+			if (p[3] < 20) return;
+			self.studioImg.pickedRgb = { r: p[0], g: p[1], b: p[2] };
+			self.studioImg.removeBg = true;
+			body.querySelectorAll('[data-bgpreset]').forEach(function(b) { b.classList.remove('active'); });
+			self.syncImageStudioUI();
+			schedule();
+			self.showToast('Picked background color RGB(' + p[0] + ',' + p[1] + ',' + p[2] + ')');
+		};
+
+		body.querySelector('#anex-img-bg-btn').onclick = function() {
+			if (!self.studioImg) return;
+			self.studioImg.removeBg = !self.studioImg.removeBg;
+			self.syncImageStudioUI();
+			schedule();
+		};
+		body.querySelectorAll('[data-bgpreset]').forEach(function(btn) {
+			btn.onclick = function() {
+				if (!self.studioImg) return;
+				var p = btn.getAttribute('data-bgpreset');
+				self.studioImg.removeBg = true;
+				if (p === 'white') { self.studioImg.pickedRgb = { r: 255, g: 255, b: 255 }; self.studioImg.tolerance = 36; }
+				else if (p === 'dark') { self.studioImg.pickedRgb = { r: 12, g: 16, b: 24 }; self.studioImg.tolerance = 42; }
+				else { self.studioImg.pickedRgb = null; self.studioImg.tolerance = 34; }
+				body.querySelectorAll('[data-bgpreset]').forEach(function(b) { b.classList.toggle('active', b === btn); });
+				self.syncImageStudioUI();
+				schedule();
+			};
+		});
+		body.querySelectorAll('[data-bgmode]').forEach(function(btn) {
+			btn.onclick = function() {
+				if (!self.studioImg) return;
+				self.studioImg.bgMode = btn.getAttribute('data-bgmode');
+				self.studioImg.removeBg = true;
+				self.syncImageStudioUI();
+				schedule();
+			};
+		});
+
+		var bindRange = function(id, key, lblId, suffix, enablesBg) {
+			var el = body.querySelector(id);
+			if (!el) return;
+			el.oninput = function() {
+				if (!self.studioImg) return;
+				self.studioImg[key] = parseInt(el.value, 10) || 0;
+				if (enablesBg) self.studioImg.removeBg = true;
+				var lbl = body.querySelector(lblId);
+				if (lbl) lbl.textContent = self.studioImg[key] + (suffix || '');
+				schedule();
+			};
+		};
+		bindRange('#anex-img-tol', 'tolerance', '#anex-img-tol-v', '', true);
+		bindRange('#anex-img-soft', 'softness', '#anex-img-soft-v', '', true);
+		bindRange('#anex-img-rot', 'rotateDeg', '#anex-img-rot-v', '°', false);
+		bindRange('#anex-img-bri', 'brightness', '#anex-img-bri-v', '', false);
+		bindRange('#anex-img-con', 'contrast', '#anex-img-con-v', '', false);
+		bindRange('#anex-img-sat', 'saturation', '#anex-img-sat-v', '', false);
+		bindRange('#anex-img-opa', 'opacity', '#anex-img-opa-v', '%', false);
+
+		[['#anex-img-holes', 'innerHoles'], ['#anex-img-halo', 'antiHalo'], ['#anex-img-trim', 'autoTrim']].forEach(function(pair) {
+			var chk = body.querySelector(pair[0]);
+			if (chk) chk.onchange = function() {
+				if (!self.studioImg) return;
+				self.studioImg[pair[1]] = Boolean(chk.checked);
+				schedule();
+			};
+		});
+
+		var addRot = function(delta) {
+			if (!self.studioImg) return;
+			var next = ((self.studioImg.rotateDeg + delta + 180) % 360) - 180;
+			if (next < -180) next += 360;
+			self.studioImg.rotateDeg = next;
+			self.syncImageStudioUI();
+			schedule();
+		};
+		body.querySelector('#anex-img-rotl').onclick = function() { addRot(-90); };
+		body.querySelector('#anex-img-rotr').onclick = function() { addRot(90); };
+		body.querySelector('#anex-img-rot180').onclick = function() { addRot(180); };
+		body.querySelector('#anex-img-rot-reset').onclick = function() {
+			if (!self.studioImg) return;
+			self.studioImg.rotateDeg = 0;
+			self.syncImageStudioUI();
+			schedule();
+		};
+		body.querySelector('#anex-img-fliph').onclick = function() {
+			if (!self.studioImg) return;
+			self.studioImg.flipH = !self.studioImg.flipH;
+			self.syncImageStudioUI();
+			schedule();
+		};
+		body.querySelector('#anex-img-flipv').onclick = function() {
+			if (!self.studioImg) return;
+			self.studioImg.flipV = !self.studioImg.flipV;
+			self.syncImageStudioUI();
+			schedule();
+		};
+
+		body.querySelectorAll('[data-mask]').forEach(function(btn) {
+			btn.onclick = function() {
+				if (!self.studioImg) return;
+				self.studioImg.shapeMask = btn.getAttribute('data-mask');
+				self.syncImageStudioUI();
+				schedule();
+			};
+		});
+		body.querySelectorAll('[data-ipreset]').forEach(function(btn) {
+			btn.onclick = function() {
+				if (!self.studioImg) return;
+				var p = btn.getAttribute('data-ipreset');
+				self.studioImg.filterPreset = p;
+				if (p === 'none') { self.studioImg.brightness = 0; self.studioImg.contrast = 0; self.studioImg.saturation = 0; }
+				else if (p === 'crisp') { self.studioImg.brightness = 8; self.studioImg.contrast = 26; self.studioImg.saturation = 10; }
+				else if (p === 'vibrant') { self.studioImg.brightness = 4; self.studioImg.contrast = 14; self.studioImg.saturation = 45; }
+				else if (p === 'bw') { self.studioImg.brightness = 6; self.studioImg.contrast = 32; self.studioImg.saturation = -100; }
+				else if (p === 'blueprint') { self.studioImg.brightness = 5; self.studioImg.contrast = 20; self.studioImg.saturation = -35; }
+				self.syncImageStudioUI();
+				schedule();
+			};
+		});
+
+		body.querySelector('#anex-img-reset').onclick = function() {
+			if (!self.studioImg) return;
+			self.studioImg.removeBg = false;
+			self.studioImg.pickedRgb = null;
+			self.studioImg.rotateDeg = 0;
+			self.studioImg.flipH = false;
+			self.studioImg.flipV = false;
+			self.studioImg.brightness = 0;
+			self.studioImg.contrast = 0;
+			self.studioImg.saturation = 0;
+			self.studioImg.opacity = 100;
+			self.studioImg.shapeMask = 'rect';
+			self.studioImg.filterPreset = 'none';
+			self.syncImageStudioUI();
+			schedule();
+			self.showToast('Restored original image');
+		};
+
+		body.querySelector('#anex-img-apply-canvas').onclick = function() {
+			self.applyStudioImageToCanvas(true);
+		};
+		body.querySelector('#anex-img-save-lib').onclick = function() {
+			var res = self.processStudioImage(1200);
+			if (!res) return;
+			var cleanName = (self.studioImg.name || 'image').replace(/\.(png|jpe?g|webp|svg)$/i, '') + (self.studioImg.removeBg ? '-nobg.png' : '-edited.png');
+			var scaleRatio = 210 / Math.max(res.width, res.height, 1);
+			var entry = {
+				kind: 'image',
+				name: cleanName,
+				mime: 'image/png',
+				dataUrl: res.dataUrl,
+				origDataUrl: self.studioImg.origDataUrl,
+				width: Math.max(48, Math.round(res.width * Math.min(1, scaleRatio))),
+				height: Math.max(48, Math.round(res.height * Math.min(1, scaleRatio))),
+				addedAt: new Date().toISOString()
+			};
+			self.uploads.unshift(entry);
+			self.saveUploads();
+			self.renderUploadsGrid();
+			self.showToast('Saved "' + cleanName + '" to Uploads');
+		};
+		body.querySelector('#anex-img-dl-png').onclick = function() {
+			var res = self.processStudioImage(1400);
+			if (!res) return;
+			var a = document.createElement('a');
+			a.href = res.dataUrl;
+			a.download = (self.studioImg.name || 'anexdraw-image').replace(/\.[a-z0-9]+$/i, '') + '-clean.png';
+			document.body.appendChild(a);
+			a.click();
+			document.body.removeChild(a);
+			self.showToast('Downloaded clean PNG');
+		};
+	};
+
+	AnexWorkspaceController.prototype.openImageInStudio = function(entry, uploadIdx, opts) {
+		if (!entry || !entry.dataUrl) return;
+		var self = this;
+		var host = this.editQuickWrap || this.uploadBody;
+		var src = entry.origDataUrl || entry.dataUrl;
+		var img = new Image();
+		if (/^https?:/i.test(src)) img.crossOrigin = 'anonymous';
+		img.onload = function() {
+			self.studioImg = {
+				imgEl: img,
+				name: entry.name || 'Uploaded Image',
+				origDataUrl: src,
+				uploadIdx: typeof uploadIdx === 'number' ? uploadIdx : -1,
+				targetCell: (opts && opts.targetCell) || null,
+				removeBg: Boolean(opts && opts.autoRemoveBg),
+				bgMode: 'flood',
+				tolerance: 34,
+				softness: 14,
+				innerHoles: true,
+				antiHalo: true,
+				autoTrim: true,
+				pickedRgb: null,
+				rotateDeg: 0,
+				flipH: false,
+				flipV: false,
+				brightness: 0,
+				contrast: 0,
+				saturation: 0,
+				opacity: 100,
+				shapeMask: 'rect',
+				filterPreset: 'none'
+			};
+			if (!opts || !opts.stayInTab) {
+				self.setCollapsed(false);
+				self.selectTab('edit');
+			}
+			var box = host && host.querySelector('#anex-img-studio');
+			if (box) box.style.display = 'flex';
+			self.syncImageStudioUI();
+			self.renderImageStudioPreview();
+			if (opts && opts.autoApply) {
+				self.applyStudioImageToCanvas(false);
+			}
+			if (self.editScrollEl && (!opts || !opts.stayInTab)) self.editScrollEl.scrollTop = 0;
+		};
+		img.onerror = function() {
+			self.showToast('Cannot edit cross-origin image directly; upload a local file or SVG');
+		};
+		img.src = src;
+	};
+
+	AnexWorkspaceController.prototype.loadCanvasImageIntoStudio = function(cell, opts) {
+		var st = this.graph.getCellStyle(cell) || {};
+		var rawImg = st.image || '';
+		if (!rawImg) return;
+		var dataUrl = rawImg;
+		var semiBase = rawImg.match(/^(data:image\/[^,;]+);([a-z0-9+/=]+)$/i);
+		if (semiBase) {
+			dataUrl = semiBase[1] + ';base64,' + semiBase[2];
+		}
+		var o = Object.assign({ targetCell: cell }, opts || {});
+		this.openImageInStudio({ name: 'Canvas Image', dataUrl: dataUrl }, -1, o);
+	};
+
+	AnexWorkspaceController.prototype.quickTransformCanvasImage = function(cell, deltaRot, toggleFlipH) {
+		var self = this;
+		this.loadCanvasImageIntoStudio(cell, { stayInTab: true });
+		setTimeout(function() {
+			if (!self.studioImg || self.studioImg.targetCell !== cell) return;
+			if (deltaRot) self.studioImg.rotateDeg = ((self.studioImg.rotateDeg + deltaRot + 180) % 360) - 180;
+			if (toggleFlipH) self.studioImg.flipH = !self.studioImg.flipH;
+			self.syncImageStudioUI();
+			self.renderImageStudioPreview();
+			self.applyStudioImageToCanvas(true);
+		}, 90);
+	};
+
+	AnexWorkspaceController.prototype.syncImageStudioUI = function() {
+		var host = this.editQuickWrap || this.uploadBody;
+		if (!host || !this.studioImg) return;
+		var s = this.studioImg;
+		var q = function(sel) { return host.querySelector(sel); };
+		if (q('#anex-img-title')) q('#anex-img-title').textContent = (s.name || 'Image Studio').slice(0, 22);
+		var bgBtn = q('#anex-img-bg-btn');
+		if (bgBtn) {
+			bgBtn.classList.toggle('active', s.removeBg);
+			var lbl = bgBtn.querySelector('span:last-child');
+			if (lbl) lbl.textContent = s.removeBg ? 'BG Removed' : 'Remove BG';
+		}
+		var swEl = q('#anex-img-pick-swatch');
+		var pickLbl = q('#anex-img-pick-label');
+		if (swEl && pickLbl) {
+			if (s.pickedRgb) {
+				var rgbTxt = 'rgb(' + s.pickedRgb.r + ',' + s.pickedRgb.g + ',' + s.pickedRgb.b + ')';
+				swEl.style.background = rgbTxt;
+				pickLbl.textContent = 'Target ' + rgbTxt + ' (Click preview to change)';
+			} else {
+				swEl.style.background = 'linear-gradient(135deg,#FFFFFF,#CBD5E1)';
+				pickLbl.textContent = 'Auto Edge BG (Click preview to pick color)';
+			}
+		}
+		host.querySelectorAll('[data-bgmode]').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-bgmode') === s.bgMode); });
+		host.querySelectorAll('[data-mask]').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-mask') === s.shapeMask); });
+		host.querySelectorAll('[data-ipreset]').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-ipreset') === s.filterPreset); });
+		[['#anex-img-tol', '#anex-img-tol-v', s.tolerance, ''], ['#anex-img-soft', '#anex-img-soft-v', s.softness, ''], ['#anex-img-rot', '#anex-img-rot-v', s.rotateDeg, '°'], ['#anex-img-bri', '#anex-img-bri-v', s.brightness, ''], ['#anex-img-con', '#anex-img-con-v', s.contrast, ''], ['#anex-img-sat', '#anex-img-sat-v', s.saturation, ''], ['#anex-img-opa', '#anex-img-opa-v', s.opacity, '%']].forEach(function(r) {
+			var inp = q(r[0]); if (inp) inp.value = String(r[2]);
+			var v = q(r[1]); if (v) v.textContent = String(r[2]) + r[3];
+		});
+		if (q('#anex-img-fliph')) q('#anex-img-fliph').classList.toggle('active', s.flipH);
+		if (q('#anex-img-flipv')) q('#anex-img-flipv').classList.toggle('active', s.flipV);
+	};
+
+	AnexWorkspaceController.prototype.renderSourceRotatedCanvas = function(maxDim) {
+		var s = this.studioImg;
+		if (!s || !s.imgEl) return null;
+		var nw = s.imgEl.naturalWidth || s.imgEl.width || 240;
+		var nh = s.imgEl.naturalHeight || s.imgEl.height || 180;
+		var rad = (s.rotateDeg || 0) * Math.PI / 180;
+		var absCos = Math.abs(Math.cos(rad));
+		var absSin = Math.abs(Math.sin(rad));
+		var rw = Math.max(1, Math.round(nw * absCos + nh * absSin));
+		var rh = Math.max(1, Math.round(nw * absSin + nh * absCos));
+		var scale = maxDim ? Math.min(1, maxDim / Math.max(rw, rh)) : 1;
+		var cw = Math.max(1, Math.round(rw * scale));
+		var ch = Math.max(1, Math.round(rh * scale));
+
+		var c = document.createElement('canvas');
+		c.width = cw;
+		c.height = ch;
+		var ctx = c.getContext('2d');
+		ctx.imageSmoothingEnabled = true;
+		ctx.imageSmoothingQuality = 'high';
+		ctx.save();
+		ctx.translate(cw / 2, ch / 2);
+		ctx.rotate(rad);
+		ctx.scale(s.flipH ? -1 : 1, s.flipV ? -1 : 1);
+		ctx.drawImage(s.imgEl, -nw * scale / 2, -nh * scale / 2, nw * scale, nh * scale);
+		ctx.restore();
+		return c;
+	};
+
+	AnexWorkspaceController.prototype.processStudioImage = function(maxDim) {
+		var s = this.studioImg;
+		if (!s || !s.imgEl) return null;
+		try {
+			var work = this.renderSourceRotatedCanvas(maxDim || 680);
+			if (!work) return null;
+			var ctx = work.getContext('2d');
+
+			// Apply brightness/contrast/saturation filter cleanly
+			if (s.brightness !== 0 || s.contrast !== 0 || s.saturation !== 0 || s.filterPreset === 'blueprint') {
+				var bri = 100 + s.brightness;
+				var con = 100 + s.contrast;
+				var sat = 100 + s.saturation;
+				var filt = 'brightness(' + bri + '%) contrast(' + con + '%) saturate(' + sat + '%)';
+				if (s.filterPreset === 'blueprint') filt += ' hue-rotate(190deg) saturate(140%)';
+				var fCan = document.createElement('canvas');
+				fCan.width = work.width;
+				fCan.height = work.height;
+				var fCtx = fCan.getContext('2d');
+				fCtx.filter = filt;
+				fCtx.drawImage(work, 0, 0);
+				work = fCan;
+				ctx = fCtx;
+			}
+
+			if (s.removeBg) {
+				var imgData = ctx.getImageData(0, 0, work.width, work.height);
+				var detected = applyCleanBackgroundRemoval(imgData, work.width, work.height, s);
+				ctx.putImageData(imgData, 0, 0);
+				if (s.autoTrim) work = trimTransparentCanvas(work);
+				var host = this.editQuickWrap || this.uploadBody;
+				if (host && !s.pickedRgb && detected) {
+					var swEl = host.querySelector('#anex-img-pick-swatch');
+					if (swEl) swEl.style.background = 'rgb(' + detected.r + ',' + detected.g + ',' + detected.b + ')';
+				}
+			}
+
+			// Optional shape mask or opacity output
+			if (s.shapeMask !== 'rect' || s.opacity < 100) {
+				var mCan = document.createElement('canvas');
+				mCan.width = work.width;
+				mCan.height = work.height;
+				var mCtx = mCan.getContext('2d');
+				mCtx.globalAlpha = Math.max(0.1, (s.opacity || 100) / 100);
+				if (s.shapeMask !== 'rect') {
+					mCtx.beginPath();
+					var w = work.width, h = work.height;
+					if (s.shapeMask === 'circle') {
+						var r = Math.min(w, h) / 2;
+						mCtx.arc(w / 2, h / 2, r, 0, Math.PI * 2);
+					} else if (s.shapeMask === 'rounded') {
+						var cr = Math.round(Math.min(w, h) * 0.16);
+						mCtx.moveTo(cr, 0);
+						mCtx.lineTo(w - cr, 0); mCtx.quadraticCurveTo(w, 0, w, cr);
+						mCtx.lineTo(w, h - cr); mCtx.quadraticCurveTo(w, h, w - cr, h);
+						mCtx.lineTo(cr, h); mCtx.quadraticCurveTo(0, h, 0, h - cr);
+						mCtx.lineTo(0, cr); mCtx.quadraticCurveTo(0, 0, cr, 0);
+					} else if (s.shapeMask === 'diamond') {
+						mCtx.moveTo(w / 2, 0);
+						mCtx.lineTo(w, h / 2);
+						mCtx.lineTo(w / 2, h);
+						mCtx.lineTo(0, h / 2);
+					}
+					mCtx.closePath();
+					mCtx.clip();
+				}
+				mCtx.drawImage(work, 0, 0);
+				work = mCan;
+			}
+
+			return { canvas: work, width: work.width, height: work.height, dataUrl: work.toDataURL('image/png') };
+		} catch (err) {
+			this.showToast('Image processing blocked (CORS); upload local PNG/JPG');
+			return null;
+		}
+	};
+
+	AnexWorkspaceController.prototype.renderImageStudioPreview = function() {
+		var host = this.editQuickWrap || this.uploadBody;
+		if (!host || !this.studioImg) return;
+		var out = this.processStudioImage(560);
+		if (!out) return;
+		var pCan = host.querySelector('#anex-img-preview-canvas');
+		if (pCan) {
+			pCan.width = out.width;
+			pCan.height = out.height;
+			pCan.getContext('2d').drawImage(out.canvas, 0, 0);
+		}
+		var dimsEl = host.querySelector('#anex-img-dims');
+		if (dimsEl) dimsEl.textContent = out.width + '×' + out.height + (this.studioImg.removeBg ? ' PNG' : ' px');
+
+		var palWrap = host.querySelector('#anex-img-palette');
+		if (palWrap) {
+			var colors = extractDominantColors(out.canvas, 5);
+			var self = this;
+			palWrap.innerHTML = '';
+			colors.forEach(function(col) {
+				var dot = document.createElement('button');
+				dot.type = 'button';
+				dot.className = 'anex-img-pal-dot';
+				dot.style.background = col.hex;
+				dot.title = 'Click to apply ' + col.hex + ' to selected shape';
+				dot.onclick = function() {
+					var g = self.graph;
+					if (g.isSelectionEmpty()) { self.showToast('Color ' + col.hex + ' — select shape to apply'); return; }
+					g.setCellStyles('strokeColor', col.hex, g.getSelectionCells());
+					self.showToast('Applied border ' + col.hex);
+				};
+				palWrap.appendChild(dot);
+			});
+		}
+	};
+
+	AnexWorkspaceController.prototype.applyStudioImageToCanvas = function(showNotice) {
+		var res = this.processStudioImage(1400);
+		if (!res || !this.studioImg) return;
+		var src = res.dataUrl;
+		var semi = src.indexOf(';');
+		if (semi > 0 && src.indexOf(',') > semi) {
+			src = src.substring(0, semi) + src.substring(src.indexOf(',', semi + 1));
+		}
+		var g = this.graph;
+		var target = (this.studioImg.targetCell && g.getModel().contains(this.studioImg.targetCell))
+			? this.studioImg.targetCell
+			: this.getSelectedImageCell();
+
+		if (target) {
+			var m = g.getModel();
+			var geo = g.getCellGeometry(target);
+			var curArea = geo ? Math.sqrt(geo.width * geo.height) : 160;
+			var ratio = res.width / Math.max(1, res.height);
+			var newW = Math.max(36, Math.round(curArea * Math.sqrt(ratio)));
+			var newH = Math.max(36, Math.round(newW / ratio));
+			m.beginUpdate();
+			try {
+				g.setCellStyles('image', src, [target]);
+				if (geo) {
+					var cx = geo.x + geo.width / 2;
+					var cy = geo.y + geo.height / 2;
+					m.setGeometry(target, new global.mxGeometry(Math.round(cx - newW / 2), Math.round(cy - newH / 2), newW, newH));
+				}
+			} finally {
+				m.endUpdate();
+			}
+			g.refresh(target);
+			if (showNotice) this.showToast('Updated selected image on canvas');
+		} else {
+			var scale = Math.min(1, 220 / Math.max(res.width, res.height, 1));
+			var entry = {
+				kind: 'image',
+				name: (this.studioImg.name || 'Edited Image').replace(/\.[^.]+$/, '') + '.png',
+				mime: 'image/png',
+				dataUrl: res.dataUrl,
+				width: Math.max(48, Math.round(res.width * scale)),
+				height: Math.max(48, Math.round(res.height * scale))
+			};
+			this.insertUploadedImage(entry);
+		}
+	};
+
+	// --- Quick Command & Spotlight Search (Ctrl+K) ---
+	AnexWorkspaceController.prototype.buildCommandPalette = function() {
+		var self = this;
+		var backdrop = document.createElement('div');
+		backdrop.id = 'anex-cmd-backdrop';
+		backdrop.innerHTML = [
+			'<div id="anex-cmd-modal" role="dialog" aria-label="Quick Command Search">',
+			'  <div class="anex-cmd-input-wrap">',
+			'    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>',
+			'    <input type="text" id="anex-cmd-input" placeholder="Type command, Study template, DSA, Remove BG, Print, Fit...">',
+			'    <span class="anex-kbd">ESC</span>',
+			'  </div>',
+			'  <div id="anex-cmd-results"></div>',
+			'</div>'
+		].join('');
+		document.body.appendChild(backdrop);
+		this.cmdBackdrop = backdrop;
+		this.cmdInput = backdrop.querySelector('#anex-cmd-input');
+		this.cmdResults = backdrop.querySelector('#anex-cmd-results');
+		this.cmdActiveIdx = 0;
+
+		backdrop.onclick = function(e) { if (e.target === backdrop) self.closeCommandPalette(); };
+		this.cmdInput.oninput = function() {
+			self.cmdActiveIdx = 0;
+			self.renderCommandResults();
+		};
+		this.cmdInput.onkeydown = function(e) {
+			var rows = self.cmdResults.querySelectorAll('.anex-cmd-row');
+			if (!rows.length) return;
+			if (e.key === 'ArrowDown') {
+				e.preventDefault();
+				self.cmdActiveIdx = (self.cmdActiveIdx + 1) % rows.length;
+				rows.forEach(function(r, idx) { r.classList.toggle('active', idx === self.cmdActiveIdx); });
+				rows[self.cmdActiveIdx].scrollIntoView({ block: 'nearest' });
+			} else if (e.key === 'ArrowUp') {
+				e.preventDefault();
+				self.cmdActiveIdx = (self.cmdActiveIdx - 1 + rows.length) % rows.length;
+				rows.forEach(function(r, idx) { r.classList.toggle('active', idx === self.cmdActiveIdx); });
+				rows[self.cmdActiveIdx].scrollIntoView({ block: 'nearest' });
+			} else if (e.key === 'Enter') {
+				e.preventDefault();
+				if (rows[self.cmdActiveIdx]) rows[self.cmdActiveIdx].click();
+			}
+		};
+	};
+
+	AnexWorkspaceController.prototype.openCommandPalette = function() {
+		if (!this.cmdBackdrop) return;
+		this.cmdBackdrop.style.display = 'flex';
+		this.cmdInput.value = '';
+		this.cmdActiveIdx = 0;
+		this.renderCommandResults();
+		var inp = this.cmdInput;
+		setTimeout(function() { inp.focus(); }, 20);
+	};
+
+	AnexWorkspaceController.prototype.closeCommandPalette = function() {
+		if (this.cmdBackdrop) this.cmdBackdrop.style.display = 'none';
+	};
+
+	AnexWorkspaceController.prototype.renderCommandResults = function() {
+		if (!this.cmdResults) return;
+		var self = this;
+		var q = String(this.cmdInput.value || '').trim().toLowerCase();
+		var actions = [
+			{ title: 'Edit Selected / Open Image Studio (Remove BG & Rotate)', badge: 'Edit Tools', run: function() { self.openTab('edit'); } },
+			{ title: 'Fit & Recenter Diagram', badge: 'View', run: function() { self.runAutoLayout('fit-center'); } },
+			{ title: 'Auto Arrange: Flow Left to Right', badge: 'Layout', run: function() { self.runAutoLayout('flow-h'); } },
+			{ title: 'Auto Arrange: Vertical Hierarchy Tree', badge: 'Layout', run: function() { self.runAutoLayout('tree-v'); } },
+			{ title: 'Browse Student Study Templates', badge: 'Study Pack', run: function() { self.openTab('templates'); self.templateCategory = 'study'; self.renderTemplatesList(); } },
+			{ title: 'Smart Text-to-Diagram Builder', badge: 'Lab', run: function() { self.openTab('lab', 'build'); } },
+			{ title: 'Apply Light Glass Theme to Shapes', badge: 'Style', run: function() { if (self.ui.__anexStudioMounted) self.ui.__anexStudioMounted.applyCyberDarkToSelection(); } },
+			{ title: 'Print & Export with Watermark', badge: 'Print', run: function() { if (global.AnexPrint) global.AnexPrint.open(); } },
+			{ title: 'Open Quick Guide & Shortcuts', badge: 'Help', run: function() { self.openGuideModal(); } }
+		];
+
+		var candidates = [];
+		actions.forEach(function(a) {
+			if (!q || (a.title + ' ' + a.badge).toLowerCase().indexOf(q) !== -1) candidates.push(a);
+		});
+		this.templateGroups.forEach(function(grp) {
+			grp.items.forEach(function(it) {
+				var hay = (it.label + ' ' + it.tag + ' ' + (it.keywords || '') + ' ' + grp.title).toLowerCase();
+				if (!q || hay.indexOf(q) !== -1) {
+					candidates.push({
+						title: it.label,
+						badge: it.tag,
+						run: function() { self.loadTemplateItem(it); }
+					});
+				}
+			});
+		});
+
+		this.cmdResults.innerHTML = '';
+		candidates.slice(0, 14).forEach(function(item, idx) {
+			var row = document.createElement('button');
+			row.type = 'button';
+			row.className = 'anex-cmd-row' + (idx === self.cmdActiveIdx ? ' active' : '');
+			row.innerHTML = '<span>' + escapeHtml(item.title) + '</span><span class="anex-tpl-tag">' + escapeHtml(item.badge) + '</span>';
+			row.onclick = function() {
+				self.closeCommandPalette();
+				item.run();
+			};
+			self.cmdResults.appendChild(row);
+		});
+		if (!candidates.length) {
+			this.cmdResults.innerHTML = '<div style="padding:18px;text-align:center;font-size:11.5px;color:#64748B;">No matching commands or templates.</div>';
+		}
+	};
+
+	// --- 8. Lab Pane (Universal Creative, Study Quiz, Export & Collaboration Tools) ---
 	AnexWorkspaceController.prototype.buildLabPane = function() {
 		var self = this;
 		var pane = this.panes.lab;
 		var body = document.createElement('div');
 		body.className = 'anex-pane-scroll';
 		body.innerHTML = [
-			'<div class="anex-helper-tip">' + tabIco('<path d="M9 3h6M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3.5L14 9V3" fill="currentColor" fill-opacity="0.18"/>', 14) + '<span>Build topologies from text, calculate subnets, or print crisp light sheets.</span></div>',
+			'<div class="anex-helper-tip">' + tabIco('<path d="M9 3h6M10 3v6l-4.5 7.5A2 2 0 0 0 7.2 20h9.6a2 2 0 0 0 1.7-3.5L14 9V3" fill="currentColor" fill-opacity="0.18"/>', 14) + '<span>Generate flows from text, test yourself in Quiz mode, or export &amp; print cleanly.</span></div>',
 			'<div class="anex-lab-subtabs" id="anex-lab-subtabs">',
-			'  <button type="button" class="anex-filter-pill active" data-ltab="cidr">' + tabIco('<circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity="0.16"/><line x1="3.6" y1="9" x2="20.4" y2="9"/><line x1="3.6" y1="15" x2="20.4" y2="15"/>', 11) + '<span>CIDR &amp; Ports</span></button>',
-			'  <button type="button" class="anex-filter-pill" data-ltab="topo">' + tabIco('<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="currentColor" fill-opacity="0.22"/>', 11) + '<span>Auto Topology</span></button>',
-			'  <button type="button" class="anex-filter-pill" data-ltab="export">' + tabIco('<circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.24"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>', 11) + '<span>Light Export</span></button>',
+			'  <button type="button" class="anex-filter-pill active" data-ltab="build">' + tabIco('<path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z" fill="currentColor" fill-opacity="0.22"/>', 11) + '<span>Smart Build</span></button>',
+			'  <button type="button" class="anex-filter-pill" data-ltab="study">' + tabIco('<path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="currentColor" fill-opacity="0.2"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>', 11) + '<span>Quiz &amp; Present</span></button>',
+			'  <button type="button" class="anex-filter-pill" data-ltab="export">' + tabIco('<circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.24"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2"/>', 11) + '<span>Export</span></button>',
 			'  <button type="button" class="anex-filter-pill" data-ltab="share">' + tabIco('<circle cx="18" cy="5" r="3" fill="currentColor" fill-opacity="0.22"/><circle cx="6" cy="12" r="3" fill="currentColor" fill-opacity="0.22"/><circle cx="18" cy="19" r="3" fill="currentColor" fill-opacity="0.22"/><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/>', 11) + '<span>Save &amp; Share</span></button>',
 			'</div>',
 			'<div id="anex-lab-mount" style="display:flex;flex-direction:column;gap:8px;"></div>',
 			'<div class="anex-glass-card">',
-			'  <div class="anex-sec-title"><span>Quick Print &amp; Modes</span></div>',
+			'  <div class="anex-sec-title"><span>Quick Print &amp; Presentation</span></div>',
 			'  <div class="anex-filter-row">',
 			'    <button type="button" class="anex-action-btn primary" style="flex:1" id="anex-lab-print-btn">' + tabIco('<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" fill="currentColor" fill-opacity="0.2"/>', 12) + '<span>Printer Setup</span></button>',
 			'    <button type="button" class="anex-action-btn" style="flex:1" id="anex-lab-walk-btn">' + tabIco('<polygon points="6 4 20 12 6 20" fill="currentColor" fill-opacity="0.22"/>', 11) + '<span>Walkthrough</span></button>',
@@ -1734,9 +3015,9 @@
 			'  <span class="anex-hero-title">Start Designing in AnexDRAW Studio</span>',
 			'  <button type="button" class="anex-icon-close" id="anex-hero-close" title="Hide quick start">&times;</button>',
 			'</div>',
-			'<div style="font-size:11.5px;color:#475569;text-align:center;">Drag shapes from <b>Elements</b>, drop images in <b>Upload</b>, or launch a 1-click starter below:</div>',
+			'<div style="font-size:11.5px;color:#475569;text-align:center;">Drag shapes from <b>Elements</b>, upload images in <b>Upload</b>, or launch a 1-click starter below:</div>',
 			'<div class="anex-hero-actions">',
-			'  <button type="button" class="anex-action-btn primary" id="anex-hero-starter">+ Starter Architecture</button>',
+			'  <button type="button" class="anex-action-btn primary" id="anex-hero-starter">+ Starter Flow</button>',
 			'  <button type="button" class="anex-action-btn" id="anex-hero-node">+ Add Box</button>',
 			'  <button type="button" class="anex-action-btn" id="anex-hero-tpl">Browse Templates</button>',
 			'  <button type="button" class="anex-action-btn" id="anex-hero-guide">? Quick Guide</button>',
@@ -1751,7 +3032,7 @@
 		};
 		hero.querySelector('#anex-hero-starter').onclick = function() {
 			if (self.ui.__anexStudioMounted) {
-				self.ui.__anexStudioMounted.generateTopologyOnCanvas('Client -> Firewall -> App Server, App Server -> Database');
+				self.ui.__anexStudioMounted.generateTopologyOnCanvas('Idea Plan -> Design Draft -> Core Build, Review -> Final Output');
 			}
 		};
 		hero.querySelector('#anex-hero-node').onclick = function() {
@@ -1827,14 +3108,68 @@
 		if (this.guideBackdrop) this.guideBackdrop.style.display = 'flex';
 	};
 
+	AnexWorkspaceController.prototype.shouldAutoOpenEdit = function() {
+		var studio = this.ui && this.ui.__anexStudioMounted;
+		if (studio && studio.quizState && studio.quizState.active) return false;
+		return !!(this.graph && !this.graph.isSelectionEmpty());
+	};
+
+	AnexWorkspaceController.prototype.activateEditTabFromCanvas = function() {
+		if (!this.shouldAutoOpenEdit()) return;
+		if (this.collapsed) this.setCollapsed(false);
+		if (this.activeTab !== 'edit') {
+			this.selectTab('edit');
+		} else {
+			this.syncEditSelectionBanner();
+		}
+	};
+
 	AnexWorkspaceController.prototype.bindEvents = function() {
 		var self = this;
 		var g = this.graph;
+		this._canvasPointerDown = false;
+		this._canvasPointerAt = 0;
+
+		if (g && g.container) {
+			var markCanvasDown = function(e) {
+				if (e && typeof e.button === 'number' && e.button !== 0) return;
+				self._canvasPointerDown = true;
+				self._canvasPointerAt = Date.now();
+			};
+			var markCanvasUp = function() {
+				if (!self._canvasPointerDown) return;
+				self._canvasPointerDown = false;
+				self._canvasPointerAt = Date.now();
+			};
+			g.container.addEventListener('pointerdown', markCanvasDown, true);
+			g.container.addEventListener('mousedown', markCanvasDown, true);
+			window.addEventListener('pointerup', markCanvasUp, true);
+			window.addEventListener('mouseup', markCanvasUp, true);
+		}
 
 		g.getSelectionModel().addListener(global.mxEvent.CHANGE, function() {
 			var hasSel = !g.isSelectionEmpty();
 			if (self.railButtons.edit) self.railButtons.edit.classList.toggle('has-selection', hasSel);
-			self.syncEditSelectionBanner();
+			var fromCanvas = self._canvasPointerDown || (Date.now() - (self._canvasPointerAt || 0) < 600);
+			if (hasSel && fromCanvas) {
+				self.activateEditTabFromCanvas();
+			} else {
+				self.syncEditSelectionBanner();
+			}
+		});
+
+		g.addListener(global.mxEvent.CLICK, function(_sender, evt) {
+			var cell = evt && evt.getProperty ? evt.getProperty('cell') : null;
+			var mouseEvt = evt && evt.getProperty ? evt.getProperty('event') : null;
+			if (!cell || (mouseEvt && global.mxEvent && global.mxEvent.isPopupTrigger && global.mxEvent.isPopupTrigger(mouseEvt))) {
+				return;
+			}
+			self._canvasPointerAt = Date.now();
+			global.setTimeout(function() {
+				if (!g.isSelectionEmpty()) {
+					self.activateEditTabFromCanvas();
+				}
+			}, 0);
 		});
 
 		g.getModel().addListener(global.mxEvent.CHANGE, function() {
@@ -1842,8 +3177,15 @@
 		});
 
 		window.addEventListener('keydown', function(e) {
-			if (e.key === 'Escape' && self.guideBackdrop && self.guideBackdrop.style.display === 'flex') {
-				self.guideBackdrop.style.display = 'none';
+			if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+				e.preventDefault();
+				if (self.cmdBackdrop && self.cmdBackdrop.style.display === 'flex') self.closeCommandPalette();
+				else self.openCommandPalette();
+				return;
+			}
+			if (e.key === 'Escape') {
+				if (self.cmdBackdrop && self.cmdBackdrop.style.display === 'flex') self.closeCommandPalette();
+				if (self.guideBackdrop && self.guideBackdrop.style.display === 'flex') self.guideBackdrop.style.display = 'none';
 			}
 		});
 

@@ -18,32 +18,106 @@
 	z-index: 9998;
 	display: none;
 	align-items: center;
-	gap: 6px;
-	padding: 5px 9px;
-	border-radius: 16px;
+	gap: 5px;
+	padding: 5px 8px;
+	border-radius: 18px;
 	border: 1px solid rgba(255, 255, 255, 0.96);
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(242, 248, 255, 0.86) 55%, rgba(232, 242, 254, 0.92) 100%);
 	backdrop-filter: blur(28px) saturate(190%);
 	-webkit-backdrop-filter: blur(28px) saturate(190%);
-	box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 18px rgba(10, 156, 255, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(10, 156, 255, 0.12);
+	box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 18px rgba(10, 156, 255, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(10, 156, 255, 0.12);
 	color: #0F172A;
 	white-space: nowrap;
 	max-width: calc(100vw - 480px);
-	overflow-x: auto;
-}
-
-#anex-studio-dock::-webkit-scrollbar {
-	height: 0;
+	overflow: visible;
+	transition: left 0.48s cubic-bezier(0.22, 1, 0.36, 1), top 0.48s cubic-bezier(0.22, 1, 0.36, 1), padding 0.44s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.42s ease;
 }
 
 .anex-dock-group {
 	display: inline-flex;
 	align-items: center;
-	gap: 3px;
+	gap: 0;
 	padding: 2px;
-	border-radius: 9px;
+	border-radius: 11px;
 	background: rgba(15, 23, 42, 0.04);
 	border: 1px solid rgba(148, 163, 184, 0.24);
+	transition: gap 0.46s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.38s ease, border-color 0.38s ease;
+}
+
+.anex-dock-group.anex-dock-hoverable:hover,
+.anex-dock-group.anex-dock-hoverable:focus-within {
+	gap: 4px;
+	background: rgba(224, 242, 254, 0.55);
+	border-color: rgba(10, 156, 255, 0.38);
+}
+
+.anex-dock-extra {
+	display: inline-flex;
+	align-items: center;
+	gap: 3px;
+	max-width: 0;
+	opacity: 0;
+	overflow: hidden;
+	transform: translateX(-4px) scale(0.95);
+	pointer-events: none;
+	transition: max-width 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.42s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-dock-group.anex-dock-hoverable:hover .anex-dock-extra,
+.anex-dock-group.anex-dock-hoverable:focus-within .anex-dock-extra {
+	max-width: 190px;
+	opacity: 1;
+	transform: translateX(0) scale(1);
+	pointer-events: auto;
+}
+
+.anex-dock-btn {
+	height: 27px;
+	padding: 0 8px !important;
+	gap: 0 !important;
+	border-radius: 9px !important;
+	transition: padding 0.46s cubic-bezier(0.22, 1, 0.36, 1), gap 0.46s cubic-bezier(0.22, 1, 0.36, 1), background 0.36s ease, transform 0.44s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease !important;
+}
+
+.anex-dock-btn .anex-dock-ico {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 11px;
+	line-height: 1;
+	flex-shrink: 0;
+}
+
+.anex-dock-btn .anex-dock-label {
+	margin-left: 5px;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.anex-dock-expand-lbl {
+	display: inline-block;
+	max-width: 0;
+	opacity: 0;
+	overflow: hidden;
+	margin-left: 0;
+	transform: translateX(-4px);
+	transition: max-width 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.40s ease, margin-left 0.44s cubic-bezier(0.22, 1, 0.36, 1), transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anex-dock-hover-pill:hover,
+.anex-dock-hover-pill:focus-visible,
+.anex-dock-hover-pill.active {
+	padding: 0 11px !important;
+	transform: translateY(-1px);
+}
+
+.anex-dock-hover-pill:hover .anex-dock-expand-lbl,
+.anex-dock-hover-pill:focus-visible .anex-dock-expand-lbl,
+.anex-dock-hover-pill.active .anex-dock-expand-lbl {
+	max-width: 110px;
+	opacity: 1;
+	margin-left: 6px;
+	transform: translateX(0);
 }
 
 .anex-dock-sep {
@@ -427,28 +501,49 @@
 	z-index: 9997;
 	display: none;
 	flex-direction: column;
+	width: 204px;
 	border-radius: 14px;
 	border: 1px solid rgba(255, 255, 255, 0.96);
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 247, 255, 0.88) 55%, rgba(232, 242, 254, 0.92) 100%);
+	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 247, 255, 0.90) 55%, rgba(232, 242, 254, 0.94) 100%);
 	backdrop-filter: blur(26px) saturate(190%);
 	-webkit-backdrop-filter: blur(26px) saturate(190%);
-	box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 18px rgba(10, 156, 255, 0.10), inset 0 1.5px 0 rgba(255, 255, 255, 1);
+	box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14), 0 0 18px rgba(10, 156, 255, 0.12), inset 0 1.5px 0 rgba(255, 255, 255, 1);
 	overflow: hidden;
 	color: #0F172A;
+	transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1), top 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
 }
 
 #anex-minimap-canvas {
 	width: 100%;
-	min-width: 192px;
-	height: 102px;
-	background: rgba(246, 250, 255, 0.95);
+	min-width: 196px;
+	height: 112px;
+	background-color: #F6FAFF;
+	background-image: radial-gradient(rgba(2, 132, 199, 0.16) 1px, transparent 1px);
+	background-size: 12px 12px;
 	border-bottom: 1px solid rgba(148, 163, 184, 0.24);
 	position: relative;
 	overflow: hidden;
 }
 
+#anex-minimap-empty {
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+	color: #64748B;
+	pointer-events: none;
+}
+
 #anex-minimap-canvas svg {
 	background: transparent !important;
+	background-color: transparent !important;
+	width: 100% !important;
+	height: 100% !important;
 }
 
 .anex-zoom-bar {
@@ -493,7 +588,7 @@
 #anex-studio-toast {
 	position: fixed;
 	z-index: 10030;
-	bottom: 92px;
+	bottom: 128px;
 	left: 50%;
 	transform: translateX(-50%);
 	display: none;
@@ -537,9 +632,10 @@
 }
 
 #anex-print-modal {
-	width: 820px;
+	width: min(1140px, 95vw);
+	height: min(88vh, 800px);
 	max-width: 96vw;
-	max-height: 90vh;
+	max-height: 92vh;
 	display: flex;
 	flex-direction: column;
 	border-radius: 18px;
@@ -554,28 +650,66 @@
 
 .anex-print-body {
 	display: grid;
-	grid-template-columns: 1.05fr 0.95fr;
-	gap: 14px;
+	grid-template-columns: 375px minmax(0, 1fr);
+	gap: 16px;
 	padding: 14px;
-	overflow-y: auto;
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
+	#anex-print-modal {
+		height: auto;
+	}
 	.anex-print-body {
 		grid-template-columns: 1fr;
+		overflow-y: auto;
 	}
 }
 
-.anex-print-col,
+.anex-print-col {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	overflow-y: auto;
+	padding-right: 4px;
+}
+
 .anex-print-preview-col {
 	display: flex;
 	flex-direction: column;
-	gap: 9px;
+	gap: 8px;
 	min-width: 0;
+	min-height: 0;
+}
+
+.anex-print-preview-hdr {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.anex-pcheck {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 8px;
+	border-radius: 999px;
+	border: 1px solid rgba(148, 163, 184, 0.30);
+	background: #FFFFFF;
+	font-size: 10px;
+	font-weight: 600;
+	color: #334155;
+	cursor: pointer;
 }
 
 #anex-printer-list {
-	max-height: 176px;
+	max-height: 152px;
+	flex-shrink: 0;
 	overflow-y: auto;
 	display: flex;
 	flex-direction: column;
@@ -662,28 +796,27 @@
 
 .anex-print-stage {
 	flex: 1 1 auto;
-	min-height: 230px;
-	padding: 14px;
+	min-height: 360px;
+	padding: 16px;
 	border-radius: 12px;
 	border: 1px solid rgba(148, 163, 184, 0.28);
-	background: linear-gradient(160deg, #EEF4FC 0%, #E2ECFA 100%);
+	background: linear-gradient(160deg, #EAF1FA 0%, #DCE8F8 100%);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	overflow: hidden;
+	overflow: auto;
 }
 
 #anex-print-sheet {
-	width: 100%;
-	max-width: 310px;
 	border-radius: 4px;
-	padding: 8px;
 	box-sizing: border-box;
-	box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+	box-shadow: 0 18px 44px rgba(15, 23, 42, 0.22), 0 0 0 1px rgba(148, 163, 184, 0.25);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	overflow: hidden;
+	flex-shrink: 0;
+	transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), height 0.22s cubic-bezier(0.22, 1, 0.36, 1), padding 0.2s ease;
 }
 
 .anex-print-sheet-meta {

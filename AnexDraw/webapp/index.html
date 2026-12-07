@@ -450,7 +450,7 @@ document.addEventListener('click', function(e) {
 					if (window.AnexPrint && typeof window.AnexPrint.mount === 'function') {
 						window.AnexPrint.mount(this);
 					}
-					btn.style.display = 'flex';
+					btn.style.display = 'none';
 					var sb = document.querySelector('.geSidebarContainer') || this.sidebarContainer;
 					if (sb) {
 						var footer = sb.querySelector('.geSidebarFooter');
@@ -483,25 +483,33 @@ document.addEventListener('click', function(e) {
 
 	var btn = document.createElement('button');
 	btn.id = 'anexdraw-recenter-btn';
-	btn.title = 'Recenter & Fit All Elements';
+	btn.title = 'Recenter & Fit All Elements (Integrated into Fit button)';
 	btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Recenter</span>';
-	btn.style.cssText = 'position:fixed;top:106px;right:18px;z-index:9999;height:32px;padding:0 13px;gap:6px;border-radius:10px;border:1px solid rgba(255,255,255,0.95);background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(235,245,255,0.90) 100%);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);color:#0369A1;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:inset 0 1.5px 0 #FFFFFF,0 6px 18px rgba(15,23,42,0.12),0 0 14px rgba(10,156,255,0.14);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);';
-	btn.onmouseenter = function() { btn.style.transform = 'translateY(-1px)'; btn.style.borderColor = '#0A9CFF'; btn.style.boxShadow = 'inset 0 1.5px 0 #FFFFFF, 0 8px 22px rgba(10,156,255,0.24)'; };
-	btn.onmouseleave = function() { btn.style.transform = 'translateY(0)'; btn.style.borderColor = 'rgba(255,255,255,0.95)'; btn.style.boxShadow = 'inset 0 1.5px 0 #FFFFFF, 0 6px 18px rgba(15,23,42,0.12)'; };
+	btn.style.cssText = 'display:none !important;';
+	var recenterAndFit = function(graph) {
+		if (!graph) return;
+		var cells = graph.getChildCells(graph.getDefaultParent(), true, true);
+		if (cells && cells.length > 0) {
+			graph.fit(96, false, 0, true, false, false);
+			graph.view.setScale(Math.min(1.18, graph.view.scale * 0.88));
+			var b = graph.getGraphBounds();
+			var c = graph.container;
+			if (b && c) {
+				c.scrollLeft = Math.max(0, b.x + b.width / 2 - c.clientWidth / 2);
+				c.scrollTop = Math.max(0, b.y + b.height / 2 - c.clientHeight / 2);
+			}
+		} else {
+			graph.zoomTo(1);
+			if (graph.container) {
+				graph.container.scrollLeft = 0;
+				graph.container.scrollTop = 0;
+			}
+		}
+	};
+	window.__anexRecenterAndFit = recenterAndFit;
 	btn.onclick = function() {
 		if (activeUi && activeUi.editor && activeUi.editor.graph) {
-			var graph = activeUi.editor.graph;
-			var cells = graph.getChildCells(graph.getDefaultParent(), true, true);
-			if (cells && cells.length > 0) {
-				graph.fit(120, false, 0, true, false, false);
-				graph.view.setScale(graph.view.scale * 0.85);
-				var b = graph.getGraphBounds();
-				var c = graph.container;
-				if (b && c) {
-					c.scrollLeft = Math.max(0, b.x + b.width / 2 - c.clientWidth / 2);
-					c.scrollTop = Math.max(0, b.y + b.height / 2 - c.clientHeight / 2);
-				}
-			}
+			recenterAndFit(activeUi.editor.graph);
 		}
 	};
 	document.body.appendChild(btn);
