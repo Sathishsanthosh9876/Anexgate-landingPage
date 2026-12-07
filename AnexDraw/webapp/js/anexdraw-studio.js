@@ -1061,6 +1061,7 @@
 
 	AnexStudioController.prototype.initMinimap = function() {
 		if (global.mxOutline && this.minimapCanvas) {
+			this.minimapCanvas.style.colorScheme = 'light';
 			this.outline = new global.mxOutline(this.graph, this.minimapCanvas);
 		}
 	};

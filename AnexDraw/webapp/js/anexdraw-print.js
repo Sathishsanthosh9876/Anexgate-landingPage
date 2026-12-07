@@ -30,9 +30,12 @@
 		if (PrintManager.offscreenGraph) return PrintManager.offscreenGraph;
 		if (!global.Graph || !global.mxCodec || !global.mxUtils) return null;
 		var host = document.createElement('div');
-		host.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1400px;height:950px;visibility:hidden;pointer-events:none;overflow:hidden;';
+		host.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1400px;height:950px;visibility:hidden;pointer-events:none;overflow:hidden;color-scheme:light;';
 		document.body.appendChild(host);
 		var pg = new global.Graph(host);
+		pg.defaultPageBackgroundColor = '#FFFFFF';
+		pg.shapeForegroundColor = '#0F172A';
+		pg.shapeBackgroundColor = '#FFFFFF';
 		pg.setEnabled(false);
 		pg.setTooltips(false);
 		PrintManager.offscreenHost = host;
@@ -52,17 +55,26 @@
 		return luminance < 140;
 	}
 
-	function convertColorForPaper(hex, isFont, keepLightText) {
+	function convertColorForPaper(hex, role, keepLightText) {
 		if (!hex) return hex;
 		var low = String(hex).trim().toLowerCase();
-		if (low === '#05070b' || low === '#090d16' || low === '#060a13' || low === '#0f172a') {
-			return isFont ? '#0F172A' : '#F8FAFC';
+		if (low === '#05070b' || low === '#090d16' || low === '#060a13') {
+			return (role === 'font' || role === 'stroke') ? '#0F172A' : '#F8FAFC';
+		}
+		if (low === '#0f172a') {
+			if (role === 'font') return keepLightText ? '#FFFFFF' : '#0F172A';
+			if (role === 'stroke') return '#0F172A';
+			return '#F8FAFC';
 		}
 		if (low === '#0f3a8a') {
-			return isFont ? '#1E3A8A' : '#DBEAFE';
+			if (role === 'font') return keepLightText ? '#FFFFFF' : '#1E3A8A';
+			if (role === 'stroke') return '#1D4ED8';
+			return '#DBEAFE';
 		}
-		if ((low === '#ffffff' || low === '#e2e8f0' || low === '#f1f5f9' || low === '#cbd5e1') && !keepLightText) {
-			return '#0F172A';
+		if (low === '#ffffff' || low === '#e2e8f0' || low === '#f1f5f9' || low === '#cbd5e1') {
+			if (role === 'fill') return '#FFFFFF';
+			if (role === 'stroke') return '#334155';
+			return keepLightText ? '#FFFFFF' : '#0F172A';
 		}
 		if (low === '#00f0ff') {
 			return '#0284C7';
@@ -90,10 +102,10 @@
 						var c = cells[id];
 						if (!c) return;
 						var st = pg.getCellStyle(c) || {};
-						var fill = convertColorForPaper(st.fillColor, false, false);
-						var stroke = convertColorForPaper(st.strokeColor, false, false);
+						var fill = convertColorForPaper(st.fillColor, 'fill', false);
+						var stroke = convertColorForPaper(st.strokeColor, 'stroke', false);
 						var keepLightFont = model.isVertex(c) && fill && fill !== 'none' && isMediumOrDarkHex(fill);
-						var font = convertColorForPaper(st.fontColor || '#E2E8F0', true, keepLightFont);
+						var font = convertColorForPaper(st.fontColor || (keepLightFont ? '#FFFFFF' : '#0F172A'), 'font', keepLightFont);
 						if (model.isVertex(c)) {
 							if (fill && st.fillColor) pg.setCellStyles('fillColor', fill, [c]);
 							if (stroke && st.strokeColor) pg.setCellStyles('strokeColor', stroke, [c]);

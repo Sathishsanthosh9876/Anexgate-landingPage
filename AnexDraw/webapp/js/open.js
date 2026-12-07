@@ -48,8 +48,7 @@ function main()
 		document.body.innerText = '';
 		var div = document.createElement('div');
 		div.style.fontFamily = 'Arial';
-		var darkMode = (typeof window.parent.Editor.isDarkMode === 'function' &&
-			window.parent.Editor.isDarkMode());
+		var darkMode = false;
 
 		window.parent.listBrowserFiles(function(filesInfo)
 		{
@@ -71,8 +70,8 @@ function main()
 					
 					var table = document.createElement('table');
 					var hrow = document.createElement('tr');
-					hrow.style.backgroundColor = (darkMode) ? '#000' : '#D6D6D6';
-					hrow.style.color = (darkMode) ? '#cccccc' : '';
+					hrow.style.backgroundColor = '#E8F2FF';
+					hrow.style.color = '#0F172A';
 					hrow.style.height = '25px';
 					hrow.style.textAlign = 'left';
 					table.appendChild(hrow);
@@ -105,7 +104,7 @@ function main()
 							
 							if ((i & 1) == 1)
 							{
-								row.style.backgroundColor = (darkMode) ? '#000' : '#E6E6E6';
+								row.style.backgroundColor = '#F1F6FE';
 							}
 								
 							var nameTd = document.createElement('td');

@@ -14,7 +14,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 	<meta name="msapplication-config" content="images/browserconfig.xml">
     <meta name="mobile-web-app-capable" content="yes">
-	<meta name="theme-color" content="#d89000">
+	<meta name="theme-color" content="#0A9CFF">
     <link rel="canonical" href="https://app.diagrams.net">
 	<link rel="manifest" href="images/manifest.json">
 	<link rel="icon" href="favicon.ico" sizes="any">
@@ -66,6 +66,11 @@
 				transform:scale(0.95);
 			}
 		}
+		:root, html, body {
+			color-scheme: light !important;
+			background: #F4F8FD !important;
+			color: #0F172A !important;
+		}
 	</style>
 </head>
 <body class="geEditor geClassic">
@@ -87,6 +92,11 @@
 		</p>
 	</noscript>
 </div>
+<script type="text/javascript">
+window.urlParams = window.urlParams || {};
+window.urlParams['dark'] = '0';
+if (window.urlParams['ui'] === 'dark' || window.urlParams['ui'] === 'classic') { window.urlParams['ui'] = 'kennedy'; }
+</script>
 <script src="js/main.js"></script>
 </body>
 </html>

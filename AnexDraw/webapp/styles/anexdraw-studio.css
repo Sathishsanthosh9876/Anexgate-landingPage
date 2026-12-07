@@ -4,10 +4,13 @@
 #anex-hud-banner,
 #anex-minimap-wrap,
 #anex-autosave-toast,
-#anex-studio-toast {
+#anex-studio-toast,
+#anex-print-backdrop,
+#anex-print-modal {
 	font-family: inherit;
 	box-sizing: border-box;
 	user-select: none;
+	color-scheme: light;
 }
 
 #anex-studio-dock {
@@ -435,7 +438,8 @@
 }
 
 #anex-minimap-canvas {
-	width: 168px;
+	width: 100%;
+	min-width: 192px;
 	height: 102px;
 	background: rgba(246, 250, 255, 0.95);
 	border-bottom: 1px solid rgba(148, 163, 184, 0.24);
@@ -453,6 +457,17 @@
 	justify-content: space-between;
 	gap: 3px;
 	padding: 4px 6px;
+}
+
+.anex-zoom-bar .anex-pill-btn {
+	height: 22px;
+	padding: 0 7px;
+	font-size: 10.5px;
+	color: #0F172A;
+}
+
+.anex-zoom-bar .anex-pill-btn.active {
+	color: #FFFFFF;
 }
 
 /* Auto-save recovery & status toast */

@@ -103,11 +103,31 @@
 			display: none !important;
 		}
 		/* AnexGATE Light Liquid Glass Theme */
+		:root,
+		html,
 		body.geEditor,
 		.geEditor {
+			color-scheme: light !important;
+			--ge-panel-color: #FFFFFF;
+			--toolbar-color: #F4F8FD;
+			--workspace-color: #F6FAFF;
+			--inactive-color: #E2ECF8;
+			--active-color: #CBD5E1;
+			--border-color: rgba(148, 163, 184, 0.28);
+			--highlight-color: #E0F2FE;
+			--text-color: #0F172A;
+			--strong-text-color: #0F172A;
+			--secondary-text-color: #475569;
+			--field-color: #FFFFFF;
+			--field-border-color: rgba(148, 163, 184, 0.38);
+			--card-color: #FFFFFF;
 			background-color: #F4F8FD !important;
 			color: #0F172A !important;
 			font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+		}
+		#geInfo,
+		#geStatus {
+			color: #0F172A;
 		}
 		.geMenubarContainer,
 		.geToolbarContainer,
@@ -121,9 +141,11 @@
 		.geFormatContainer {
 			background: rgba(255, 255, 255, 0.90) !important;
 			border-color: rgba(148, 163, 184, 0.28) !important;
+			color: #0F172A !important;
 		}
 		.geMenubarContainer .geItem:hover,
 		.geToolbarButton:hover,
+		.geToolbarContainer .geButton:hover:not([disabled], .mxDisabled, .geZoomInput),
 		.geSidebar .geItem:hover {
 			background-color: rgba(10, 156, 255, 0.12) !important;
 			border-radius: 6px;
@@ -140,7 +162,7 @@
 		}
 		.geDialog {
 			background: rgba(255, 255, 255, 0.96) !important;
-			border: 1px solid rgba(255, 255, 255, 0.96) !important;
+			border: 1px solid rgba(148, 163, 184, 0.32) !important;
 			box-shadow: 0 18px 44px rgba(15, 23, 42, 0.16) !important;
 			color: #0F172A !important;
 		}
@@ -178,6 +200,40 @@
 <script>
 window.urlParams = window.urlParams || {};
 window.urlParams['page'] = '0';
+window.urlParams['dark'] = '0';
+if (window.urlParams['ui'] == 'dark' || window.urlParams['ui'] == 'classic') {
+	window.urlParams['ui'] = 'kennedy';
+}
+try {
+	if (window.localStorage) {
+		var rawCfg = localStorage.getItem('.drawio-config');
+		if (rawCfg) {
+			var parsedCfg = JSON.parse(rawCfg);
+			if (parsedCfg && typeof parsedCfg === 'object') {
+				var dirtyCfg = false;
+				if (parsedCfg.darkMode !== false) {
+					parsedCfg.darkMode = false;
+					dirtyCfg = true;
+				}
+				if (parsedCfg.ui === 'dark' || parsedCfg.ui === 'classic') {
+					parsedCfg.ui = 'kennedy';
+					dirtyCfg = true;
+				}
+				if (dirtyCfg) {
+					localStorage.setItem('.drawio-config', JSON.stringify(parsedCfg));
+				}
+			}
+		}
+	}
+} catch (e) {}
+if (document.documentElement) {
+	document.documentElement.style.colorScheme = 'light';
+	document.documentElement.classList.remove('geDarkMode');
+}
+if (document.body) {
+	document.body.style.colorScheme = 'light';
+	document.body.classList.remove('geDarkMode');
+}
 </script>
 <script src="js/main.js"></script>
 <script>
@@ -269,10 +325,41 @@ document.addEventListener('click', function(e) {
 
 	var origInit = null;
 	var origSetGraphXml = null;
-	var hookTimer = setInterval(function() {
+	var enforceLightTheme = function(uiInstance) {
+		try {
+			if (window.Editor) {
+				Editor.darkMode = false;
+			}
+			if (window.mxSettings && mxSettings.settings) {
+				mxSettings.settings.darkMode = false;
+			}
+			if (document.documentElement) {
+				document.documentElement.style.colorScheme = 'light';
+				document.documentElement.classList.remove('geDarkMode');
+			}
+			if (document.body) {
+				document.body.style.colorScheme = 'light';
+				document.body.classList.remove('geDarkMode');
+			}
+			if (uiInstance) {
+				if (uiInstance.container) {
+					uiInstance.container.classList.remove('geDarkMode');
+					uiInstance.container.style.colorScheme = 'light';
+				}
+				if (uiInstance.actions && typeof uiInstance.actions.get === 'function') {
+					var darkAct = uiInstance.actions.get('darkMode');
+					var autoAct = uiInstance.actions.get('autoMode');
+					if (darkAct && typeof darkAct.setEnabled === 'function') darkAct.setEnabled(false);
+					if (autoAct && typeof autoAct.setEnabled === 'function') autoAct.setEnabled(false);
+				}
+			}
+		} catch (err) {}
+	};
+	var attachAnexHooks = function() {
 		if (window.Editor && Editor.prototype && Editor.prototype.setGraphXml && !origSetGraphXml) {
 			origSetGraphXml = Editor.prototype.setGraphXml;
 			Editor.prototype.setGraphXml = function() {
+				enforceLightTheme(activeUi);
 				applyAnexEdgeDefaults(this.graph);
 				var xmlRes = origSetGraphXml.apply(this, arguments);
 				applyAnexEdgeDefaults(this.graph);
@@ -282,13 +369,38 @@ document.addEventListener('click', function(e) {
 				return xmlRes;
 			};
 		}
+		if (window.EditorUi && EditorUi.prototype) {
+			if (typeof EditorUi.prototype.setDarkMode === 'function' && !EditorUi.prototype.__anexLightModeLocked) {
+				var origSetDarkMode = EditorUi.prototype.setDarkMode;
+				EditorUi.prototype.__anexLightModeLocked = true;
+				EditorUi.prototype.setDarkMode = function() {
+					var r = origSetDarkMode.call(this, false);
+					enforceLightTheme(this);
+					return r;
+				};
+			}
+			if (typeof EditorUi.prototype.setAndPersistDarkMode === 'function' && !EditorUi.prototype.__anexPersistLightLocked) {
+				var origSetAndPersistDarkMode = EditorUi.prototype.setAndPersistDarkMode;
+				EditorUi.prototype.__anexPersistLightLocked = true;
+				EditorUi.prototype.setAndPersistDarkMode = function() {
+					var r = origSetAndPersistDarkMode.call(this, false);
+					enforceLightTheme(this);
+					return r;
+				};
+			}
+		}
 		if (window.EditorUi && EditorUi.prototype && !origInit) {
 			origInit = EditorUi.prototype.init;
 			EditorUi.prototype.init = function() {
 				activeUi = this;
+				enforceLightTheme(this);
 				applyAnexEdgeDefaults(null);
 				var res = origInit.apply(this, arguments);
 				try {
+					if (typeof this.setDarkMode === 'function') {
+						this.setDarkMode(false);
+					}
+					enforceLightTheme(this);
 					if (typeof this.getBaseFilename === 'function') {
 						var origGetBase = this.getBaseFilename;
 						this.getBaseFilename = function(includeExtension) {
@@ -351,9 +463,14 @@ document.addEventListener('click', function(e) {
 				} catch (err) {}
 				return res;
 			};
-			clearInterval(hookTimer);
+			if (hookTimer) {
+				clearInterval(hookTimer);
+				hookTimer = null;
+			}
 		}
-	}, 50);
+	};
+	var hookTimer = setInterval(attachAnexHooks, 50);
+	attachAnexHooks();
 
 	var btn = document.createElement('button');
 	btn.id = 'anexdraw-recenter-btn';
@@ -478,9 +595,12 @@ document.addEventListener('click', function(e) {
 		if (offscreenPreviewGraph) return offscreenPreviewGraph;
 		if (!window.Graph || !window.mxCodec || !window.mxUtils) return null;
 		offscreenPreviewHost = document.createElement('div');
-		offscreenPreviewHost.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:900px;height:650px;visibility:hidden;pointer-events:none;overflow:hidden;';
+		offscreenPreviewHost.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:900px;height:650px;visibility:hidden;pointer-events:none;overflow:hidden;color-scheme:light;';
 		document.body.appendChild(offscreenPreviewHost);
 		offscreenPreviewGraph = new Graph(offscreenPreviewHost);
+		offscreenPreviewGraph.defaultPageBackgroundColor = '#F6FAFF';
+		offscreenPreviewGraph.shapeForegroundColor = '#0F172A';
+		offscreenPreviewGraph.shapeBackgroundColor = '#FFFFFF';
 		offscreenPreviewGraph.setEnabled(false);
 		offscreenPreviewGraph.setTooltips(false);
 		applyAnexEdgeDefaults(offscreenPreviewGraph);
@@ -896,36 +1016,74 @@ document.addEventListener('click', function(e) {
 })();
 </script>
 <style id="anexgate-theme">
+:root,
+html,
 body.geEditor,
 body.geEditor .geEditor,
 html body.geEditor,
 .geDiagramContainer {
+	color-scheme: light !important;
 	background-color: #F6FAFF !important;
 	color: #0F172A !important;
+}
+body.geEditor.geDarkMode .geButton,
+body.geEditor.geDarkMode .geHelpIcon,
+body.geEditor.geDarkMode .mxPopupMenuItem > div:not(:has(img)),
+body.geEditor.geDarkMode .geAdaptiveAsset,
+body.geEditor.geDarkMode .geTitle,
+body.geEditor.geDarkMode .geBtnStepper > div,
+body.geEditor.geDarkMode .geColorDropper,
+body.geEditor.geDarkMode .geStyleMenuItem,
+body.geEditor.geDarkMode .gePropHeader > .gePropHeaderCell:first-child,
+body.geEditor.geDarkMode .geStyleBtn .geAdaptiveAsset.geArrow {
+	filter: none !important;
 }
 body.geEditor .geMenubarContainer,
 body.geEditor .geToolbarContainer,
 body.geEditor .geFooterContainer,
 body.geEditor .geTabContainer,
 body.geEditor .geSidebarContainer,
-body.geEditor .geFormatContainer,
-body.geEditor .geHsplit,
-body.geEditor .geVsplit {
+body.geEditor .geFormatContainer {
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 247, 255, 0.88) 55%, rgba(232, 241, 253, 0.90) 100%) !important;
 	backdrop-filter: blur(28px) saturate(185%) !important;
 	-webkit-backdrop-filter: blur(28px) saturate(185%) !important;
 	border-color: rgba(148, 163, 184, 0.28) !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 24px rgba(15, 23, 42, 0.06) !important;
 	color: #0F172A !important;
-	transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+	transition: background-color 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+body.geEditor .geHsplit {
+	background: linear-gradient(#0A9CFF, #0A9CFF) no-repeat left/2px 100% !important;
+	box-shadow: none !important;
 }
 body.geEditor .geMenubarContainer {
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 246, 255, 0.92) 100%) !important;
 	border-bottom: 1px solid rgba(148, 163, 184, 0.28) !important;
 }
+body.geEditor .geMenubarContainer .geItem,
+body.geEditor .geMenubarContainer .geFilename,
+body.geEditor .geMenubarContainer .geStatus {
+	color: #0F172A !important;
+}
+body.geEditor .geStatus .geStatusAlert {
+	background-color: #DC2626 !important;
+	color: #FFFFFF !important;
+	border-radius: 6px !important;
+}
 body.geEditor .geToolbarContainer {
 	background: linear-gradient(180deg, rgba(252, 254, 255, 0.94) 0%, rgba(236, 244, 255, 0.90) 100%) !important;
 	border-bottom: 1px solid rgba(2, 132, 199, 0.16) !important;
+}
+body.geEditor .geToolbarContainer .geSeparator {
+	background-color: rgba(148, 163, 184, 0.42) !important;
+}
+body.geEditor .geToolbarContainer .geButton:not(.mxDisabled, .mxDisabled *, [disabled], .geZoomInput) {
+	opacity: 0.85;
+	color: #0F172A !important;
+}
+body.geEditor .geToolbarContainer .geButton[disabled],
+body.geEditor .geToolbarContainer .geButton.mxDisabled {
+	opacity: 0.32 !important;
 }
 body.geEditor .geDiagramContainer {
 	background-color: #F6FAFF !important;
@@ -944,23 +1102,130 @@ body.geEditor .geDiagramContainer > svg {
 }
 body.geEditor .geMenubarContainer .geItem:hover,
 body.geEditor .geToolbarButton:hover,
-body.geEditor .geSidebar .geItem:hover,
-body.geEditor .geFormatSection:hover {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(219, 234, 254, 0.85) 100%) !important;
+body.geEditor .geToolbarContainer .geButton:hover:not([disabled], .mxDisabled, .geZoomInput),
+body.geEditor .geSidebar .geItem:hover {
+	background-color: rgba(219, 234, 254, 0.88) !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 2px 8px rgba(2, 132, 199, 0.12) !important;
 	border-radius: 7px !important;
+	opacity: 1 !important;
 }
 body.geEditor .geToolbarButton.geSelected,
-body.geEditor .geToolbarButton:active {
-	background: linear-gradient(180deg, rgba(224, 242, 254, 0.98) 0%, rgba(186, 230, 253, 0.92) 100%) !important;
+body.geEditor .geToolbarButton:active,
+body.geEditor .geToolbarContainer .geButton.geSelected,
+body.geEditor .geToolbarContainer .geButton:active:not([disabled], .mxDisabled, .geZoomInput),
+body.geEditor .geToolbarContainer .geButton[aria-expanded="true"]:not(.geZoomInput) {
+	background-color: rgba(186, 230, 253, 0.94) !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 10px rgba(2, 132, 199, 0.18) !important;
 	border-radius: 7px !important;
+	opacity: 1 !important;
+}
+body.geEditor .geButton.geZoomInput {
+	background-color: #FFFFFF !important;
+	color: #0F172A !important;
+	border: 1px solid rgba(148, 163, 184, 0.38) !important;
+	border-radius: 8px !important;
+	opacity: 1 !important;
+}
+body.geEditor .geRuler {
+	background: #F8FBFF !important;
+	border-color: rgba(148, 163, 184, 0.35) !important;
+}
+body.geEditor .geTabContainer {
+	color: #0F172A !important;
+}
+body.geEditor .gePageTab,
+body.geEditor .gePageGroupTab {
+	color: #334155 !important;
+}
+body.geEditor .gePageTab:hover,
+body.geEditor .gePageGroupTab:hover {
+	background-color: rgba(219, 234, 254, 0.78) !important;
+	color: #0F172A !important;
 }
 body.geEditor .geActivePage,
 body.geEditor .geTabItem.geActiveTab {
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(224, 242, 254, 0.92) 100%) !important;
 	border-bottom: 2px solid #0284C7 !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 12px rgba(2, 132, 199, 0.12) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geTabContainer .geButton:not([disabled]) {
+	opacity: 0.85;
+}
+body.geEditor .geFormatTitleContainer {
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+body.geEditor .geFormatTitle {
+	background-color: rgba(226, 238, 252, 0.76) !important;
+	border-color: rgba(148, 163, 184, 0.28) !important;
+	color: #475569 !important;
+	opacity: 1 !important;
+}
+body.geEditor .geFormatTitle:hover {
+	background-color: #E0F2FE !important;
+	color: #0F172A !important;
+}
+body.geEditor .geFormatTitle.geActiveFormatTitle {
+	background-color: rgba(255, 255, 255, 0.98) !important;
+	border-bottom: 2px solid #0284C7 !important;
+	color: #0284C7 !important;
+	font-weight: 700 !important;
+}
+body.geEditor .geFormatSection {
+	border-top-color: rgba(148, 163, 184, 0.24) !important;
+	color: #1E293B !important;
+}
+body.geEditor .geFormatSectionTitle,
+body.geEditor .geCollapsibleTitle {
+	color: #0F172A !important;
+}
+body.geEditor .geFormatSection button:not(.geColorBtn):not(.geStyleBtn):not(.geGraphStyleTile):not(.geOptionInfo):not(.geFormatSearchButton):not(.gePrimaryBtn),
+body.geEditor .geDialog button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.gePreviewTile):not(.gePreviewFormat):not(.geToastBtn):not(.geOptionInfo):not(.geButton),
+body.geEditor .mxWindow button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.geButton) {
+	background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%) !important;
+	border: 1px solid rgba(148, 163, 184, 0.42) !important;
+	box-shadow: inset 0 1px 0 #FFFFFF, 0 1px 4px rgba(15, 23, 42, 0.06) !important;
+	color: #0F172A !important;
+	border-radius: 7px !important;
+	font-weight: 500;
+}
+body.geEditor .geFormatSection button:not(.geColorBtn):not(.geStyleBtn):not(.geGraphStyleTile):not(.geOptionInfo):not(.geFormatSearchButton):not(.gePrimaryBtn):hover:not([disabled]),
+body.geEditor .geDialog button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.gePreviewTile):not(.gePreviewFormat):not(.geToastBtn):not(.geOptionInfo):not(.geButton):hover:not([disabled]),
+body.geEditor .mxWindow button:not(.gePrimaryBtn):not(.geBtn):not(.geColorBtn):not(.geStyleBtn):not(.geButton):hover:not([disabled]) {
+	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
+	border-color: rgba(2, 132, 199, 0.48) !important;
+	color: #0369A1 !important;
+}
+body.geEditor .geFormatSection button[disabled],
+body.geEditor .geBtn[disabled] {
+	opacity: 0.48 !important;
+	color: #475569 !important;
+}
+body.geEditor .geBtnStepper {
+	border-color: rgba(148, 163, 184, 0.42) !important;
+	background-color: #F8FAFC !important;
+}
+body.geEditor .geBtnStepper > div:hover {
+	background-color: #E0F2FE !important;
+}
+body.geEditor .geStyleBtn {
+	background-color: #FFFFFF !important;
+	border-color: rgba(148, 163, 184, 0.42) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geColorBtn {
+	border-color: rgba(148, 163, 184, 0.48) !important;
+}
+body.geEditor .geGraphStyleTile {
+	background-color: rgba(255, 255, 255, 0.90) !important;
+	border-color: rgba(148, 163, 184, 0.36) !important;
+	color: #0F172A !important;
+}
+body.geEditor .geGraphStyleTile:hover {
+	border-color: #0A9CFF !important;
+	background-color: #F0F9FF !important;
+}
+body.geEditor .geGraphStyleName {
 	color: #0F172A !important;
 }
 body.geEditor .geBtn,
@@ -972,8 +1237,8 @@ body.geEditor button.geBtn {
 	border-radius: 9px !important;
 	transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
-body.geEditor .geBtn:hover,
-body.geEditor button.geBtn:hover {
+body.geEditor .geBtn:hover:not([disabled]),
+body.geEditor button.geBtn:hover:not([disabled]) {
 	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
 	border-color: rgba(2, 132, 199, 0.45) !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 4px 14px rgba(2, 132, 199, 0.14) !important;
@@ -988,60 +1253,109 @@ body.geEditor button.gePrimaryBtn {
 	color: #FFFFFF !important;
 	border-radius: 9px !important;
 }
-body.geEditor .gePrimaryBtn:hover,
-body.geEditor .geBtn.gePrimaryBtn:hover,
-body.geEditor button.gePrimaryBtn:hover {
+body.geEditor .gePrimaryBtn:hover:not([disabled]),
+body.geEditor .geBtn.gePrimaryBtn:hover:not([disabled]),
+body.geEditor button.gePrimaryBtn:hover:not([disabled]) {
 	background: linear-gradient(180deg, #7DD3FC 0%, #0EA5E9 48%, #0284C7 100%) !important;
 	border-color: #0284C7 !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 22px rgba(2, 132, 199, 0.32) !important;
 }
-body.geEditor input,
+body.geEditor input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]),
 body.geEditor select,
 body.geEditor textarea {
-	background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+	background-color: #FFFFFF !important;
 	border: 1px solid rgba(148, 163, 184, 0.38) !important;
 	box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05) !important;
 	border-radius: 8px !important;
 	color: #0F172A !important;
 	transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
 }
-body.geEditor input:focus,
+body.geEditor input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):focus,
 body.geEditor select:focus,
 body.geEditor textarea:focus {
 	border-color: rgba(2, 132, 199, 0.65) !important;
 	box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.16), inset 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 	outline: none !important;
 }
+body.geEditor .geSearchSidebar input::placeholder {
+	color: #64748B !important;
+}
 body.geEditor .geDialog,
 body.geEditor .mxWindow,
-body.geEditor .mxPopupMenu {
+body.geEditor .mxPopupMenu,
+body.geEditor .geShapePicker,
+body.geEditor .geSidebarTooltip {
+	color-scheme: light !important;
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(241, 247, 255, 0.95) 100%) !important;
 	backdrop-filter: blur(34px) saturate(190%) !important;
 	-webkit-backdrop-filter: blur(34px) saturate(190%) !important;
-	border: 1px solid rgba(255, 255, 255, 0.92) !important;
+	border: 1px solid rgba(148, 163, 184, 0.32) !important;
 	border-radius: 18px !important;
 	box-shadow: 0 24px 64px rgba(15, 23, 42, 0.16), 0 0 24px rgba(2, 132, 199, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1) !important;
 	color: #0F172A !important;
+}
+body.geEditor .geDialog h3,
+body.geEditor .geDialogFormLabel,
+body.geEditor .gePreviewSectionTitle,
+body.geEditor .geDialogTitle,
+body.geEditor .mxWindowTitle {
+	color: #0F172A !important;
+}
+body.geEditor .geDialogHint,
+body.geEditor .geSecondaryText,
+body.geEditor .geDialogDisabledReason {
+	color: #475569 !important;
+}
+body.geEditor .geDialogSection {
+	background: rgba(241, 247, 255, 0.72) !important;
+	border-color: rgba(148, 163, 184, 0.24) !important;
 }
 body.geEditor .mxWindowTitle,
 body.geEditor .geDialogTitle {
 	background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 238, 255, 0.85) 100%) !important;
 	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+}
+body.geEditor table.mxPopupMenu tr.mxPopupMenuItem,
+body.geEditor table.mxPopupMenu td.mxPopupMenuItem {
 	color: #0F172A !important;
+}
+body.geEditor table.mxPopupMenu hr {
+	background-color: rgba(148, 163, 184, 0.28) !important;
+	border-color: rgba(148, 163, 184, 0.28) !important;
 }
 body.geEditor .mxPopupMenuItemHover {
 	background: linear-gradient(90deg, rgba(2, 132, 199, 0.12) 0%, rgba(10, 156, 255, 0.16) 55%, rgba(124, 58, 237, 0.12) 100%) !important;
 	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
 	color: #0F172A !important;
 }
+body.geEditor .geSidebarContainer .geTitle,
 body.geEditor .geSidebar .geTitle {
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 243, 254, 0.86) 100%) !important;
-	border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+	background-color: rgba(240, 247, 255, 0.94) !important;
+	border-bottom: 1px solid rgba(148, 163, 184, 0.24) !important;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 1px 3px rgba(15, 23, 42, 0.04) !important;
 	color: #0F172A !important;
+	opacity: 1 !important;
 }
+body.geEditor .geSidebarContainer .geTitle:hover,
 body.geEditor .geSidebar .geTitle:hover {
-	background: linear-gradient(180deg, #FFFFFF 0%, #E0F2FE 100%) !important;
+	background-color: #E0F2FE !important;
+	color: #0369A1 !important;
+}
+body.geEditor .geSidebarContainer .geTitle > span,
+body.geEditor .geSidebar .geTitle > span {
+	color: inherit !important;
+}
+body.geEditor .geSidebar .geItem {
+	opacity: 0.96;
+}
+body.geEditor .geSidebarContainer .geDropTarget {
+	color: #475569 !important;
+	border-color: rgba(10, 156, 255, 0.42) !important;
+	background-color: rgba(248, 250, 252, 0.72) !important;
+}
+body.geEditor .geSidebarText,
+body.geEditor .geSidebarContainer .geUsedShapesEmpty {
+	color: #475569 !important;
 }
 body.geEditor .geSidebarContainer:not(.geFormatContainer):not([style*="display: none"]):not([style*="display:none"]) {
 	display: flex !important;
