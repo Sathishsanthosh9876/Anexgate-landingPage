@@ -7,7 +7,7 @@ import WorkWithUsContent from '@/components/work-with-us/WorkWithUsContent';
 export const metadata: Metadata = {
   title: 'Collaborate With Us | Speak With AnexGATE Architects',
   description:
-    'Connect with AnexGATE sales and technical support in Bengaluru and Delhi for appliance sizing, POC evaluations, datasheets, and channel partnerships.',
+    'Connect with AnexGATE sales and technical support in Bengaluru and Coimbatore for appliance sizing, POC evaluations, datasheets, and channel partnerships.',
 };
 
 export default function WorkWithUsPage() {

@@ -58,18 +58,14 @@ export default function SectionBridge({
               </div>
             </div>
 
-            {/* Lane 1: 2-Line Request (→) & Response (←) */}
-            <div className="flex flex-col justify-center gap-2 py-1">
+            {/* Lane 1: OT Network -> OT Shield (Green OT-data) */}
+            <div className="flex flex-col justify-center py-1">
               <div className="relative h-5 flex items-center">
-                <div className="w-full h-[2px] rounded-full bg-gradient-to-r from-emerald-400/70 to-[#E11D48]/60" />
-                <span className="absolute right-0 text-[10px] text-[#E11D48] font-bold leading-none">→</span>
+                <div className="w-full h-[2px] rounded-full bg-gradient-to-r from-emerald-400/70 to-emerald-600/80" />
+                <span className="absolute right-0 text-[10px] text-emerald-600 font-bold leading-none">→</span>
                 <span className="fw-secure-1 absolute top-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">
                   OT-data →
                 </span>
-              </div>
-              <div className="relative h-5 flex items-center">
-                <div className="w-full h-[2px] rounded-full bg-gradient-to-l from-rose-400/65 to-slate-300/60" />
-                <span className="absolute left-0 text-[10px] text-rose-500 font-bold leading-none">←</span>
               </div>
             </div>
 
@@ -109,33 +105,42 @@ export default function SectionBridge({
               </div>
             </div>
 
-            {/* 3. IT Network */}
-            <div className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-blue-50/90 border border-blue-200/90 shadow-sm w-full">
-              <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-500/15 text-[#1E3A8A] shrink-0">
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="2" y="3" width="20" height="14" rx="2" />
-                  <path d="M8 21h8M12 17v4" strokeLinecap="round" />
-                </svg>
+            {/* 3. IT Network (Continuous Processing) */}
+            <div className="relative w-full">
+              <span className="absolute left-1/2 -translate-x-1/2 -top-2.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#1E3A8A] text-white text-[9px] font-mono font-bold whitespace-nowrap shadow-sm pointer-events-none z-10">
+                <span className="w-2 h-2 rounded-full border-[1.5px] border-white/40 border-t-white animate-spin" />
+                PROCESSING
               </span>
-              <div className="flex flex-col leading-tight min-w-0">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A] truncate">IT Network</span>
-                <span className="text-[10px] font-mono text-slate-600 truncate">ERP · Analytics</span>
+              <div className="relative rounded-xl p-[1.5px] overflow-hidden shadow-sm w-full">
+                <div
+                  className="absolute inset-[-100%] animate-spin"
+                  style={{
+                    animationDuration: '3s',
+                    background: 'conic-gradient(from 0deg, transparent 0%, #3B82F6 25%, #10B981 50%, transparent 75%)',
+                  }}
+                />
+                <div className="relative flex items-center justify-center gap-2 px-3 py-2.5 rounded-[10.5px] bg-blue-50/95 border border-blue-200/70 w-full">
+                  <span className="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-blue-500/15 text-[#1E3A8A] shrink-0">
+                    <svg className="w-4 h-4 animate-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <rect x="2" y="3" width="20" height="14" rx="2" />
+                      <path d="M8 21h8M12 17v4" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                  <div className="flex flex-col leading-tight min-w-0">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#1E3A8A] truncate">IT Network</span>
+                    <span className="text-[10px] font-mono text-blue-700/80 truncate">Processing Data...</span>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* Lane 3: AnexUSG -> IT Network (Green Trusted) & DDoS Blocked */}
-            <div className="flex flex-col justify-center gap-2 py-1">
+            {/* Lane 3: AnexUSG -> IT Network (Green Secure) */}
+            <div className="flex flex-col justify-center py-1">
               <div className="relative h-5 flex items-center">
                 <div className="w-full h-[2px] rounded-full bg-gradient-to-l from-emerald-500/70 to-emerald-600/80" />
                 <span className="absolute left-0 text-[10px] text-emerald-600 font-bold leading-none">←</span>
                 <span className="fw-attack-left-1 absolute top-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-mono font-bold shadow-sm whitespace-nowrap">
                   ← Secure ✓
-                </span>
-              </div>
-              <div className="relative h-5 flex items-center">
-                <div className="w-full h-[2px] rounded-full border-t border-dashed border-rose-300" />
-                <span className="mx-auto px-1.5 rounded bg-rose-100 text-[9px] font-mono font-bold text-rose-700">
-                  ✕ DDoS Blocked
                 </span>
               </div>
             </div>

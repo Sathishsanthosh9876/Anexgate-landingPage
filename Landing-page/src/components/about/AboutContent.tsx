@@ -33,8 +33,8 @@ export default function AboutContent() {
           </div>
           <div className="p-5 rounded-2xl cyber-card cyber-card-purple border-t-2 border-t-[#7C3AED]">
             <p className="text-xs font-mono font-bold text-[#7C3AED] uppercase mb-1">Presence</p>
-            <p className="text-2xl font-extrabold text-slate-900">BLR &amp; Delhi</p>
-            <p className="text-xs text-slate-600 mt-1">Headquarters &amp; North India office</p>
+            <p className="text-2xl font-extrabold text-slate-900">BLR &amp; Coimbatore</p>
+            <p className="text-xs text-slate-600 mt-1">Headquarters &amp; R&amp;D center</p>
           </div>
           <div className="p-5 rounded-2xl cyber-card cyber-card-green border-t-2 border-t-[#059669]">
             <p className="text-xs font-mono font-bold text-[#059669] uppercase mb-1">OEM Status</p>
@@ -69,7 +69,7 @@ export default function AboutContent() {
             <h2 className="text-xl font-bold text-slate-900 mb-3">End-to-End Platform Stewardship</h2>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               From hardware assembly and routing software to VPN clients, AnexConnect NMS, AnexHub zero-touch
-              deployment, and direct Bengaluru &amp; Delhi engineering support, AnexGATE owns the complete lifecycle.
+              deployment, and direct Bengaluru &amp; Coimbatore engineering support, AnexGATE owns the complete lifecycle.
             </p>
           </div>
         </section>

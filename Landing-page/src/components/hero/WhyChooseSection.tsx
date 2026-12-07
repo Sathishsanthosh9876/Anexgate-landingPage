@@ -42,11 +42,11 @@ const PILLARS = [
   },
   {
     code: '04',
-    title: 'Direct BLR & DEL Desks',
+    title: 'Direct Engineering Desks',
     challenge: 'Slow Overseas Escalation',
     challengeDetail: 'Tiered ticket queues delay critical branch rollouts.',
     defense: 'Direct Domestic Engineering',
-    defenseDetail: 'Rapid support from Bengaluru HQ & Delhi teams.',
+    defenseDetail: 'Rapid support from Bengaluru HQ & Coimbatore R&D teams.',
     color: '#059669',
     metric: '20+ Yrs',
     ringDash: '210',

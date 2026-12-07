@@ -25,7 +25,7 @@ export default function ContactCTASection() {
           Let&apos;s Build a More Secure, Connected Future.
         </h2>
         <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
-          Collaborate with our Bengaluru and Delhi engineering and solution architects for appliance sizing, official
+          Collaborate with our Bengaluru and Coimbatore engineering and solution architects for appliance sizing, official
           specifications, proof-of-concept pilots, or channel partnerships.
         </p>
 

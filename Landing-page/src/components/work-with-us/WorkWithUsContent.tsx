@@ -46,7 +46,7 @@ export default function WorkWithUsContent() {
             Collaborate With Our <span className="text-gradient-tricolor">Architecture &amp; Engineering Team</span>
           </h1>
           <p className="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-            Partner directly with our Bengaluru and Delhi teams for AnexGATE appliance sizing, multi-WAN deployments,
+            Partner directly with our Bengaluru and Coimbatore teams for AnexGATE appliance sizing, multi-WAN deployments,
             official datasheets, or strategic channel initiatives.
           </p>
         </div>
