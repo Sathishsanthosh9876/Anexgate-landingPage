@@ -22,12 +22,14 @@
     <link rel="apple-touch-icon" href="images/anexgate-icon.png">
     <link rel="stylesheet" type="text/css" href="styles/grapheditor.css">
 	<link rel="stylesheet" type="text/css" href="styles/anexdraw-studio.css">
+	<link rel="stylesheet" type="text/css" href="styles/anexdraw-workspace.css">
 	<link rel="stylesheet" media="(forced-colors: active)" href="styles/high-contrast.css" id="high-contrast-stylesheet">
 	<script src="js/bootstrap.js"></script>
 	<script src="js/anexdraw-templates-catalog.js"></script>
 	<script src="js/anexdraw-netlab.js"></script>
 	<script src="js/anexdraw-print.js"></script>
 	<script src="js/anexdraw-studio.js"></script>
+	<script src="js/anexdraw-workspace.js"></script>
 	<style type="text/css">
 		#geInfo {
 			display:flex;
@@ -433,7 +435,7 @@ document.addEventListener('click', function(e) {
 								var gx = (g.view.translate.x * g.view.scale).toFixed(2) + 'px';
 								var gy = (g.view.translate.y * g.view.scale).toFixed(2) + 'px';
 								var gpos = gx + ' ' + gy;
-								g.container.style.setProperty('background-color', '#F6FAFF', 'important');
+								g.container.style.setProperty('background-color', g.container.dataset.anexBgColor || '#F6FAFF', 'important');
 								g.container.style.setProperty('background-position', '0 0, 0 0, ' + gpos + ', ' + gpos + ', ' + gpos + ', ' + gpos, 'important');
 							}
 						};
@@ -460,6 +462,13 @@ document.addEventListener('click', function(e) {
 							practiceWrap.style.display = 'block';
 						}
 					}
+					if (window.AnexWorkspace && typeof window.AnexWorkspace.mount === 'function') {
+						window.AnexWorkspace.mount(this, {
+							handleTemplateSelect: handleTemplateSelect,
+							showPreviewForItem: showPreviewForItem,
+							hidePreviewCard: hidePreviewCard
+						});
+					}
 				} catch (err) {}
 				return res;
 			};
@@ -476,7 +485,7 @@ document.addEventListener('click', function(e) {
 	btn.id = 'anexdraw-recenter-btn';
 	btn.title = 'Recenter & Fit All Elements';
 	btn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg><span>Recenter</span>';
-	btn.style.cssText = 'position:fixed;top:106px;right:256px;z-index:9999;height:32px;padding:0 13px;gap:6px;border-radius:10px;border:1px solid rgba(255,255,255,0.95);background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(235,245,255,0.90) 100%);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);color:#0369A1;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:inset 0 1.5px 0 #FFFFFF,0 6px 18px rgba(15,23,42,0.12),0 0 14px rgba(10,156,255,0.14);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);';
+	btn.style.cssText = 'position:fixed;top:106px;right:18px;z-index:9999;height:32px;padding:0 13px;gap:6px;border-radius:10px;border:1px solid rgba(255,255,255,0.95);background:linear-gradient(180deg,rgba(255,255,255,0.96) 0%,rgba(235,245,255,0.90) 100%);backdrop-filter:blur(22px) saturate(190%);-webkit-backdrop-filter:blur(22px) saturate(190%);color:#0369A1;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:inset 0 1.5px 0 #FFFFFF,0 6px 18px rgba(15,23,42,0.12),0 0 14px rgba(10,156,255,0.14);transition:all 0.18s cubic-bezier(0.22,1,0.36,1);';
 	btn.onmouseenter = function() { btn.style.transform = 'translateY(-1px)'; btn.style.borderColor = '#0A9CFF'; btn.style.boxShadow = 'inset 0 1.5px 0 #FFFFFF, 0 8px 22px rgba(10,156,255,0.24)'; };
 	btn.onmouseleave = function() { btn.style.transform = 'translateY(0)'; btn.style.borderColor = 'rgba(255,255,255,0.95)'; btn.style.boxShadow = 'inset 0 1.5px 0 #FFFFFF, 0 6px 18px rgba(15,23,42,0.12)'; };
 	btn.onclick = function() {
@@ -642,9 +651,12 @@ document.addEventListener('click', function(e) {
 		var key = item.file || (item.kind + ':' + (item.action || item.label));
 		activeHoverKey = key;
 
-		var menuRect = practiceMenu.getBoundingClientRect();
 		var rowRect = rowEl.getBoundingClientRect();
-		var leftPos = Math.min(window.innerWidth - 310, Math.round(menuRect.right + 10));
+		var wsDrawer = document.querySelector('.anex-left-drawer');
+		var anchorRight = (practiceMenu.style.display === 'flex')
+			? practiceMenu.getBoundingClientRect().right
+			: ((wsDrawer && wsDrawer.getBoundingClientRect().width > 0) ? wsDrawer.getBoundingClientRect().right : rowRect.right);
+		var leftPos = Math.min(window.innerWidth - 310, Math.round(anchorRight + 12));
 		var topPos = Math.max(8, Math.min(window.innerHeight - 252, Math.round(rowRect.top - 48)));
 
 		previewCard.style.left = leftPos + 'px';
@@ -742,7 +754,7 @@ document.addEventListener('click', function(e) {
 		graph.setGridEnabled(true);
 		graph.autoExtend = true;
 		if (graph.container) {
-			graph.container.style.setProperty('background-color', '#F6FAFF', 'important');
+			graph.container.style.setProperty('background-color', graph.container.dataset.anexBgColor || '#F6FAFF', 'important');
 		}
 		graph.view.validateBackground();
 		var parent = graph.getDefaultParent();

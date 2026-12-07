@@ -671,6 +671,14 @@
 		document.getElementById('anex-quiz-btn').onclick = function() { self.toggleQuizMode(); };
 		document.getElementById('anex-dark-btn').onclick = function() { self.applyCyberDarkToSelection(); };
 		document.getElementById('anex-tools-btn').onclick = function() {
+			var ws = self.ui && self.ui.__anexWorkspaceMounted;
+			if (ws) {
+				var alreadyOpen = ws.activeTab === 'lab' && !ws.collapsed;
+				ws.setCollapsed(alreadyOpen);
+				if (!alreadyOpen) ws.openTab('lab', self.activeTab);
+				document.getElementById('anex-tools-btn').classList.toggle('active', !alreadyOpen);
+				return;
+			}
 			var open = panel.style.display === 'flex';
 			panel.style.display = open ? 'none' : 'flex';
 			document.getElementById('anex-tools-btn').classList.toggle('active', !open);
@@ -787,6 +795,12 @@
 	// --- Tab Panels ---
 	AnexStudioController.prototype.openTab = function(tabName) {
 		this.activeTab = tabName || 'cidr';
+		if (this.ui && this.ui.__anexWorkspaceMounted) {
+			this.ui.__anexWorkspaceMounted.openTab('lab', this.activeTab);
+			var tb = document.getElementById('anex-tools-btn');
+			if (tb) tb.classList.add('active');
+			return;
+		}
 		if (this.panelEl) {
 			this.panelEl.style.display = 'flex';
 			var toolsBtn = document.getElementById('anex-tools-btn');
