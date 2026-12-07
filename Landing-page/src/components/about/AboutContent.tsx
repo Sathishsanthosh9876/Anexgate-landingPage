@@ -10,7 +10,7 @@ export default function AboutContent() {
         {/* Header */}
         <div className="max-w-3xl mb-10">
           <span className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.15em] text-[#1E3A8A] font-bold glossy-pill px-3 py-1 rounded-full">
-            Who We Are · Established {COMPANY_INFO.foundedYear}
+            Our Story · Established {COMPANY_INFO.foundedYear}
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 mt-4 leading-tight">
             Indigenous Networking &amp; Cyber Engineering Built in{' '}

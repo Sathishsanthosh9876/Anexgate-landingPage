@@ -83,7 +83,7 @@ export default function Navigation() {
     };
   }, []);
 
-  const rightAlignedMenus = new Set(['Who We Are']);
+  const rightAlignedMenus = new Set(['Our Story']);
 
   return (
     <header
@@ -118,12 +118,12 @@ export default function Navigation() {
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-5 xl:px-8 h-[76px] flex items-center justify-between gap-2 xl:gap-3">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center shrink-0 group">
-          <div className="sm:hidden relative w-9 h-9 rounded-full overflow-hidden bg-white border border-slate-200/80 shadow-[0_6px_16px_rgba(10,156,255,0.18)] flex items-center justify-center p-0.5">
+          <div className="sm:hidden relative w-11 h-11 rounded-full overflow-hidden bg-white border border-slate-200/80 shadow-[0_6px_16px_rgba(10,156,255,0.18)] flex items-center justify-center p-0.5">
             <Image
               src="/anexgate-emblem.jpg"
               alt="AnexGATE emblem"
-              width={32}
-              height={32}
+              width={40}
+              height={40}
               className="object-contain rounded-full group-hover:scale-105 transition-transform"
               priority
             />
@@ -132,9 +132,9 @@ export default function Navigation() {
             <Image
               src="/anexgate-logo-full.png"
               alt="AnexGATE"
-              width={180}
-              height={42}
-              className="h-9 w-auto object-contain group-hover:opacity-95 transition-opacity"
+              width={220}
+              height={52}
+              className="h-11 sm:h-12 w-auto object-contain group-hover:opacity-95 transition-opacity"
               priority
             />
           </div>

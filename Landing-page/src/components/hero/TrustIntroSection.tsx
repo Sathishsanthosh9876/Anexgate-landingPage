@@ -36,7 +36,7 @@ export default function TrustIntroSection() {
           <div className="lg:col-span-7 space-y-3.5 trust-manifesto">
             <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono uppercase tracking-[0.16em] text-[#1E3A8A] font-bold">
               <span className="w-6 h-px bg-[#1E3A8A]" />
-              <span>Who We Are &amp; Origin</span>
+              <span>Our Story &amp; Origin</span>
             </span>
             <h2 className="text-2xl sm:text-4xl font-bold text-slate-900 leading-tight">
               Cybersecurity Appliances &amp; Solutions Designed, Developed &amp; Manufactured in <span className="text-gradient-cyan">India</span>
@@ -51,7 +51,7 @@ export default function TrustIntroSection() {
                 href="/about"
                 className="inline-flex items-center gap-2 text-sm font-mono font-bold text-[#1E3A8A] hover:text-slate-900 transition-colors"
               >
-                <span>Explore Who We Are</span>
+                <span>Explore Our Story</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

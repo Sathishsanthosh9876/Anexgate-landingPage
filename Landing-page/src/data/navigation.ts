@@ -140,7 +140,7 @@ export const MAIN_NAVIGATION: NavMenuGroup[] = [
   },
   { label: 'Resources', href: '/resources' },
   {
-    label: 'Who We Are',
+    label: 'Our Story',
     href: '/about',
     items: [
       {

@@ -20,7 +20,7 @@ export default function GroupEcosystemSection() {
             href="/about"
             className="px-6 py-3 rounded-full bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white text-sm font-bold shrink-0 inline-flex items-center gap-2 transition-all glossy-btn-primary"
           >
-            <span>Who We Are</span>
+            <span>Our Story</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

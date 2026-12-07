@@ -129,7 +129,7 @@ export default function Footer() {
             © 2006–2026 ANEXGATE · ALL RIGHTS RESERVED
           </div>
           <div className="flex flex-wrap items-center justify-center gap-5">
-            <Link href="/about" className="hover:text-slate-900 transition-colors">Who We Are</Link>
+            <Link href="/about" className="hover:text-slate-900 transition-colors">Our Story</Link>
             <Link href="/ecosystem" className="hover:text-slate-900 transition-colors">Partner Program</Link>
             <Link href="/privacy-policy" className="hover:text-slate-900 transition-colors">Privacy Policy</Link>
             <Link href="/terms-and-conditions" className="hover:text-slate-900 transition-colors">Terms &amp; Conditions</Link>

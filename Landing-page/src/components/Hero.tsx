@@ -65,15 +65,15 @@ export default function Hero() {
           </div>
 
           <h1 className="hero-stagger text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.08]">
-            Secure Every Connection.{' '}
+            Understanding networks,{' '}
             <span className="bg-gradient-to-r from-[#1D4ED8] via-[#8B5CF6] to-[#EF4444] bg-clip-text text-transparent">
-              Empower Every Network.
+              Engineering security.
             </span>
           </h1>
 
           <p className="hero-stagger text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
-            Intelligent networking and cybersecurity appliances engineered to connect, protect, and
-            simplify modern digital infrastructure across branches, data centres, and remote teams.
+            Built on deep network intelligence and indigenous security engineering—AnexGATE delivers
+            unified firewalls, SD-WAN, and zero-trust OT/IT defense for resilient enterprise infrastructure.
           </p>
 
           <div className="hero-stagger flex flex-wrap items-center gap-4 pt-2">

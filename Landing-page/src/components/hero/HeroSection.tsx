@@ -204,16 +204,16 @@ export default function HeroSection() {
 
       {/* Centered Minimal Hero Copy */}
       <div className="relative z-10 max-w-4xl mx-auto w-full px-5 sm:px-8 text-center flex flex-col items-center space-y-6 sm:space-y-7">
-        <h1 className="text-4xl sm:text-6xl xl:text-[66px] font-extrabold tracking-tight text-slate-800 leading-[1.06]">
-          <span className="hero-mask-line block">Secure Every Connection.</span>
-          <span className="hero-mask-line block bg-gradient-to-r from-[#1E3A8A] via-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent mt-1.5">
-            Empower Every Network.
+        <h1 className="text-4xl sm:text-6xl xl:text-[66px] font-extrabold tracking-tight text-slate-800 leading-[1.14]">
+          <span className="hero-mask-line block pb-1.5">Understanding networks,</span>
+          <span className="hero-mask-line block bg-gradient-to-r from-[#1E3A8A] via-[#4F46E5] to-[#7C3AED] bg-clip-text text-transparent mt-1.5 pb-2">
+            Engineering security.
           </span>
         </h1>
 
         <p className="hero-fade-item text-base sm:text-xl text-slate-600/95 leading-relaxed max-w-2xl">
-          Intelligent networking and cybersecurity engineered for enterprises, dispersed branches,
-          and industrial networks.
+          Built on deep network intelligence and indigenous security engineering—AnexGATE delivers
+          unified firewalls, SD-WAN, and zero-trust OT/IT defense for resilient enterprise infrastructure.
         </p>
 
         {/* Minimal Primary & Secondary CTAs */}
@@ -230,7 +230,7 @@ export default function HeroSection() {
             className="px-7 py-3.5 rounded-xl glossy-surface hover:bg-white text-slate-800 font-semibold text-sm sm:text-base inline-flex items-center gap-2 hover:border-[#1D4ED8]/50 transition-all"
           >
             <ShieldCheck className="w-4 h-4 text-[#1E3A8A]" />
-            <span>Who We Are</span>
+            <span>Our Story</span>
           </Link>
         </div>
       </div>
