@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   },
   description:
     'Indigenous Make-in-India Unified Security Gateways (USG), ACE SD-WAN routers, VPN Concentrators, cloud network management, and interactive Learning Lab engineered since 2004.',
+  icons: {
+    icon: [{ url: '/anexgate-icon.jpg', type: 'image/jpeg' }],
+    shortcut: '/anexgate-icon.jpg',
+    apple: '/anexgate-icon.jpg',
+  },
   openGraph: {
     type: 'website',
     locale: 'en_IN',
