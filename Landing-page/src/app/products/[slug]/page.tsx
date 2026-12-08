@@ -7,6 +7,8 @@ import Footer from '@/components/Footer';
 import { PRODUCTS } from '@/data/products';
 import { SOLUTIONS } from '@/data/solutions';
 import { ANEXDRAW_URL } from '@/data/ecosystem';
+import VerifiedModelsSection from '@/components/products/VerifiedModelsSection';
+import DatasheetNoticeBox from '@/components/products/DatasheetNoticeBox';
 import { ArrowLeft, CheckCircle2, ShieldAlert, Cpu, Layers, ArrowRight, ArrowUpRight } from 'lucide-react';
 
 export function generateStaticParams() {
@@ -93,21 +95,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               <h2 className="text-lg font-bold text-slate-900">Product &amp; Architecture Overview</h2>
               <p className="text-sm text-slate-600 leading-relaxed">{product.description}</p>
 
-              <div className="pt-3 border-t border-slate-200/80">
-                <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-semibold mb-3">
-                  Verified Models &amp; Editions
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {product.models.map((model) => (
-                    <span
-                      key={model}
-                      className="px-3 py-1.5 rounded-lg glossy-inset text-xs font-mono text-slate-800 font-medium"
-                    >
-                      {model}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <VerifiedModelsSection productSlug={product.slug} models={product.models} />
             </div>
 
             <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl cyber-card cyber-card-purple space-y-4">
@@ -185,17 +173,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           )}
 
           {/* Datasheet & Hardware Transparency Notice */}
-          <div className="p-6 rounded-2xl glossy-surface flex items-start gap-3.5 mb-8">
-            <div className="p-2 rounded-lg bg-sky-100 text-[#1E3A8A] shrink-0">
-              <Cpu className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-slate-900">
-                Hardware Specifications &amp; Datasheet Confirmation
-              </h3>
-              <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{product.specsNote}</p>
-            </div>
-          </div>
+          <DatasheetNoticeBox productSlug={product.slug} specsNote={product.specsNote} />
 
           {/* CTAs */}
           <div className="flex flex-wrap items-center gap-4">

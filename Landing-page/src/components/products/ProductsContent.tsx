@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { PRODUCTS, ProductItem } from '@/data/products';
+import { getDatasheetsForProduct } from '@/data/datasheets';
 import FlipCard from '@/components/ui/FlipCard';
 import {
   ShieldCheck,
@@ -17,6 +18,7 @@ import {
   Layers,
   RotateCw,
   CheckCircle2,
+  FileDown,
 } from 'lucide-react';
 
 const FAMILIES = ['All', 'Firewalls & Gateways', 'SD-WAN & VPN', 'Cloud & Access', 'Industrial OT'] as const;
@@ -126,10 +128,11 @@ export default function ProductsContent() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((prod) => {
             const accentHex = getAccentHex(prod.accent);
+            const productDatasheets = getDatasheetsForProduct(prod.slug);
             return (
               <FlipCard
                 key={prod.slug}
-                heightClass={prod.image ? 'h-[370px]' : 'h-[310px]'}
+                heightClass={prod.image ? 'h-[400px]' : 'h-[325px]'}
                 accentColor={accentHex}
                 ariaLabel={`${prod.name} card. Flip for capabilities.`}
                 front={
@@ -169,6 +172,16 @@ export default function ProductsContent() {
                             {m}
                           </span>
                         ))}
+                        {productDatasheets.length > 0 && (
+                          <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded">
+                            <FileDown className="w-3 h-3" />
+                            <span>
+                              {productDatasheets.length === 1
+                                ? 'AWP PDF Datasheet'
+                                : `${productDatasheets.length} PDF Datasheets`}
+                            </span>
+                          </span>
+                        )}
                       </div>
                       <div className="pt-3 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono font-semibold text-[#1E3A8A]">
                         <span>Flip for specs &amp; architecture</span>
@@ -193,13 +206,26 @@ export default function ProductsContent() {
                         ))}
                       </ul>
                     </div>
-                    <Link
-                      href={`/products/${prod.slug}`}
-                      className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all glossy-btn-primary"
-                    >
-                      <span>Explore Product Details</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <div className="space-y-2">
+                      {productDatasheets.length > 0 && (
+                        <Link
+                          href={`/products/${prod.slug}#verified-models`}
+                          className="w-full py-2 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#059669] text-xs font-bold flex items-center justify-center gap-2 transition-all"
+                        >
+                          <FileDown className="w-3.5 h-3.5" />
+                          <span>
+                            Download Datasheets ({productDatasheets.length} PDF)
+                          </span>
+                        </Link>
+                      )}
+                      <Link
+                        href={`/products/${prod.slug}`}
+                        className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all glossy-btn-primary"
+                      >
+                        <span>Explore Product Details</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
                   </>
                 }
               />

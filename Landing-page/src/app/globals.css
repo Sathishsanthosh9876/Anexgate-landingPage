@@ -617,6 +617,21 @@ textarea:focus-visible,
   animation: heroHudScanline 6s linear infinite;
 }
 
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.modal-pop-enter {
+  animation: modalPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -14,8 +14,10 @@ import {
   ArrowRight,
   RotateCw,
   CheckCircle2,
+  FileDown,
 } from 'lucide-react';
 import { PRODUCTS, ProductItem } from '@/data/products';
+import { getDatasheetsForProduct } from '@/data/datasheets';
 import FlipCard from '@/components/ui/FlipCard';
 
 const FAMILIES = ['All', 'Firewalls & Gateways', 'SD-WAN & VPN', 'Cloud & Access', 'Industrial OT'] as const;
@@ -106,6 +108,7 @@ export default function ProductsSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {visibleProducts.map((prod) => {
             const accentHex = getAccentHex(prod.accent);
+            const productDatasheets = getDatasheetsForProduct(prod.slug);
             return (
               <div key={prod.slug} className="product-blade">
                 <FlipCard
@@ -164,7 +167,7 @@ export default function ProductsSection() {
                       </div>
 
                       <div className="space-y-3">
-                        <div className="flex flex-wrap gap-1.5 overflow-hidden max-h-[52px]">
+                        <div className="flex flex-wrap gap-1.5 overflow-hidden max-h-[54px]">
                           {prod.models.slice(0, 2).map((model) => (
                             <span
                               key={model}
@@ -173,6 +176,16 @@ export default function ProductsSection() {
                               {model}
                             </span>
                           ))}
+                          {productDatasheets.length > 0 && (
+                            <span className="inline-flex items-center gap-1 text-xs font-mono font-bold text-[#059669] bg-emerald-50 border border-emerald-200/80 px-2 py-0.5 rounded">
+                              <FileDown className="w-3 h-3" />
+                              <span>
+                                {productDatasheets.length === 1
+                                  ? 'AWP PDF'
+                                  : `${productDatasheets.length} PDFs`}
+                              </span>
+                            </span>
+                          )}
                         </div>
                         <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between text-xs sm:text-sm font-mono font-semibold text-[#1E3A8A]">
                           <span>Flip for architecture</span>
@@ -201,13 +214,26 @@ export default function ProductsSection() {
                         </ul>
                       </div>
 
-                      <Link
-                        href={`/products/${prod.slug}`}
-                        className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-all glossy-btn-primary"
-                      >
-                        <span>Explore Product</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
+                      <div className="space-y-2">
+                        {productDatasheets.length > 0 && (
+                          <Link
+                            href={`/products/${prod.slug}#verified-models`}
+                            className="w-full py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-[#059669] text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
+                          >
+                            <FileDown className="w-3.5 h-3.5" />
+                            <span>
+                              Datasheets ({productDatasheets.length} PDF)
+                            </span>
+                          </Link>
+                        )}
+                        <Link
+                          href={`/products/${prod.slug}`}
+                          className="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#1D4ED8] to-[#1E40AF] hover:brightness-110 text-white text-sm font-bold flex items-center justify-center gap-1.5 transition-all glossy-btn-primary"
+                        >
+                          <span>Explore Product</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Link>
+                      </div>
                     </>
                   }
                 />

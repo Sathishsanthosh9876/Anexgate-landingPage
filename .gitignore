@@ -26,6 +26,7 @@ build/
 
 # Runtime Storage & Logs
 AnexDraw/data/
+Landing-page/data/
 *.log
 **/*.log
 npm-debug.log*

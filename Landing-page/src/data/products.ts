@@ -40,6 +40,7 @@ export const PRODUCTS: ProductItem[] = [
       'AG1000 / AG1000 Plus',
       'AG2000',
       'AG5000 / AG5000 Plus',
+      'AWP',
     ],
     capabilities: [
       'Stateful packet inspection and deep application control',
@@ -62,7 +63,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     relatedSolutions: ['unified-threat-management', 'secure-branch-connectivity', 'data-loss-prevention'],
     specsNote:
-      'Exact per-model firewall throughput, concurrent sessions, and physical RJ45/SFP interface matrices are published in official model datasheets (request specific AG-series PDFs via our engineering desk). Compliance notations cited across AnexGATE appliance documentation include CE Emission, FCC Class B, RoHS, and UL/cUL.',
+      'Exact per-model firewall throughput, concurrent sessions, and physical RJ45/SFP interface matrices are published in official AG-series and AWP datasheets—click any model under Verified Models & Editions above to download its PDF datasheet directly. Compliance notations cited across AnexGATE appliance documentation include CE Emission, FCC Class B, RoHS, and UL/cUL.',
     image: '/products/usg-series-stack.jpg',
     gallery: [
       {
@@ -112,7 +113,7 @@ export const PRODUCTS: ProductItem[] = [
     ],
     relatedSolutions: ['sd-wan', 'secure-branch-connectivity', 'zero-touch-deployment'],
     specsNote:
-      'Interface counts, Gigabit port options, dual 4G LTE SIM failover, and Wi-Fi antenna arrays vary across Classic, Pro, Advanced, and AWP chassis editions. Refer to official ACE datasheets on anexgate.com or request confirmation from our sales engineers.',
+      'Interface counts, Gigabit port options, dual 4G LTE SIM failover, and Wi-Fi antenna arrays vary across Classic, Pro, Advanced, and AWP chassis editions. Download the official AWP datasheet directly from Verified Models & Editions above or request confirmation for other ACE editions from our sales engineers.',
     image: '/products/ace-sdwan-6ant.jpg',
     gallery: [
       {
